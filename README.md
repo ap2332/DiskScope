@@ -2,6 +2,8 @@
 
 DiskScope 是以 Rust 開發的 Windows 磁碟空間分析工具。它用互動式矩形圖顯示檔案與資料夾的大小，方便找出最佔空間的項目。
 
+<img width="1917" height="1020" alt="圖片" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+
 [**下載 DiskScope 0.6.0（Windows x64）**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
 
 ## 快速開始
