@@ -1,0 +1,295 @@
+use diskscope::scan::Tree;
+use eframe::egui::{pos2, Rect};
+use std::{cmp::Reverse, collections::HashMap};
+
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+pub enum SpaceKind {
+    Scanned,
+    Free,
+    Unread,
+}
+
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+pub struct SpaceTile {
+    pub kind: SpaceKind,
+    pub bytes: u64,
+}
+
+pub struct Tile {
+    pub rect: Rect,
+    pub id: Option<usize>,
+    pub space: Option<SpaceKind>,
+    pub bytes: u64,
+    pub depth: usize,
+    pub expanded: bool,
+}
+
+#[derive(Copy, Clone)]
+struct Weight {
+    id: Option<usize>,
+    space: Option<SpaceKind>,
+    bytes: u64,
+}
+
+pub fn visible(
+    tree: &Tree,
+    area: Rect,
+    matches: &[usize],
+    layers: usize,
+    overrides: &HashMap<usize, usize>,
+    space: &[SpaceTile],
+) -> Vec<Tile> {
+    let mut tiles = Vec::new();
+    let mut items = weights(tree, matches, 1400);
+    items.extend(
+        space
+            .iter()
+            .filter(|tile| tile.bytes > 0)
+            .map(|tile| Weight {
+                id: None,
+                space: Some(tile.kind),
+                bytes: tile.bytes,
+            }),
+    );
+    if !space.is_empty() {
+        items.sort_by_key(|tile| Reverse(tile.bytes));
+    }
+    let mut map = Map {
+        tree,
+        tiles: &mut tiles,
+        overrides,
+    };
+    map.partition(&items, area, 0, layers.saturating_sub(1));
+    tiles
+}
+
+fn weights(tree: &Tree, children: &[usize], limit: usize) -> Vec<Weight> {
+    let mut items: Vec<_> = children
+        .iter()
+        .copied()
+        .filter(|&id| tree.nodes[id].bytes != 0)
+        .collect();
+    let order = |&id: &usize| (Reverse(tree.nodes[id].bytes), id);
+    let mut rest = 0u64;
+    if items.len() > limit {
+        items.select_nth_unstable_by_key(limit, order);
+        rest = items
+            .drain(limit..)
+            .fold(0, |sum: u64, id| sum.saturating_add(tree.nodes[id].bytes));
+    }
+    items.sort_unstable_by_key(order);
+    let mut result: Vec<_> = items
+        .into_iter()
+        .map(|id| Weight {
+            id: Some(id),
+            space: None,
+            bytes: tree.nodes[id].bytes,
+        })
+        .collect();
+    if rest != 0 {
+        result.push(Weight {
+            id: None,
+            space: None,
+            bytes: rest,
+        });
+        result.sort_by_key(|item| Reverse(item.bytes));
+    }
+    result
+}
+
+struct Map<'a> {
+    tree: &'a Tree,
+    tiles: &'a mut Vec<Tile>,
+    overrides: &'a HashMap<usize, usize>,
+}
+
+impl Map<'_> {
+    fn partition(&mut self, items: &[Weight], area: Rect, depth: usize, limit: usize) {
+        if items.is_empty() || !area.is_positive() {
+            return;
+        }
+        if items.len() == 1 {
+            let Weight { id, bytes, space } = items[0];
+            let inset = area.shrink((area.width().min(area.height()) * 0.14).min(0.55));
+            let tile_index = self.tiles.len();
+            self.tiles.push(Tile {
+                rect: inset,
+                id,
+                space,
+                depth,
+                expanded: false,
+                bytes,
+            });
+            if let Some(id) = id {
+                let node = &self.tree.nodes[id];
+                let limit = self.overrides.get(&id).copied().unwrap_or(limit);
+                if depth < limit
+                    && area.width() > 24.0
+                    && area.height() > 20.0
+                    && !node.children.is_empty()
+                {
+                    let mut children = weights(self.tree, &node.children, 480);
+                    let represented = children
+                        .iter()
+                        .map(|child| child.bytes)
+                        .fold(0u64, u64::saturating_add);
+                    let remainder = bytes.saturating_sub(represented);
+                    if remainder != 0 {
+                        children.push(Weight {
+                            id: None,
+                            space: None,
+                            bytes: remainder,
+                        });
+                        children.sort_by_key(|child| Reverse(child.bytes));
+                    }
+                    let bounds = Rect::from_min_max(
+                        inset.min + eframe::egui::vec2(1.0, 12.0),
+                        inset.max - eframe::egui::vec2(1.0, 1.0),
+                    );
+                    self.partition(&children, bounds, depth + 1, limit);
+                    self.tiles[tile_index].expanded = self.tiles.len() > tile_index + 1;
+                }
+            }
+            return;
+        }
+        let total: f64 = items.iter().map(|item| item.bytes as f64).sum();
+        let mut split = 1;
+        let mut first = items[0].bytes as f64;
+        while split < items.len() - 1 && first + (items[split].bytes as f64) * 0.5 < total * 0.5 {
+            first += items[split].bytes as f64;
+            split += 1;
+        }
+        let fraction = (first / total) as f32;
+        let (a, b) = if area.width() >= area.height() {
+            let x = area.left() + area.width() * fraction;
+            (
+                Rect::from_min_max(area.min, pos2(x, area.bottom())),
+                Rect::from_min_max(pos2(x, area.top()), area.max),
+            )
+        } else {
+            let y = area.top() + area.height() * fraction;
+            (
+                Rect::from_min_max(area.min, pos2(area.right(), y)),
+                Rect::from_min_max(pos2(area.left(), y), area.max),
+            )
+        };
+        self.partition(&items[..split], a, depth, limit);
+        self.partition(&items[split..], b, depth, limit);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use diskscope::scan::Node;
+    use std::{ffi::OsString, path::PathBuf, time::Duration};
+
+    fn node(parent: Option<usize>, bytes: u64, children: Vec<usize>) -> Node {
+        Node {
+            name: OsString::from("fixture"),
+            parent,
+            dir: !children.is_empty(),
+            bytes,
+            children,
+            read_errors: 0,
+            pending: false,
+        }
+    }
+
+    #[test]
+    fn sibling_areas_follow_weights_and_nested_tiles_stay_inside() {
+        let tree = Tree {
+            root: PathBuf::new(),
+            nodes: vec![
+                node(None, 100, vec![1, 2]),
+                node(Some(0), 80, vec![3]),
+                node(Some(0), 20, vec![]),
+                node(Some(1), 80, vec![]),
+            ],
+            elapsed: Duration::ZERO,
+        };
+        let map = visible(
+            &tree,
+            Rect::from_min_max(pos2(0.0, 0.0), pos2(1000.0, 500.0)),
+            &[1, 2],
+            4,
+            &HashMap::new(),
+            &[],
+        );
+        let a = map.iter().find(|t| t.id == Some(1)).unwrap();
+        let b = map.iter().find(|t| t.id == Some(2)).unwrap();
+        let child = map.iter().find(|t| t.id == Some(3)).unwrap();
+        assert!((a.rect.area() / b.rect.area() - 4.0).abs() < 0.06);
+        assert!(!a.rect.intersects(b.rect));
+        assert!(a.rect.contains_rect(child.rect));
+        assert_eq!(child.depth, 1);
+        let area = Rect::from_min_max(pos2(0.0, 0.0), pos2(1000.0, 500.0));
+        let flat = visible(&tree, area, &[1, 2], 1, &HashMap::new(), &[]);
+        assert_eq!(flat.len(), 2);
+        let deeper = visible(&tree, area, &[1, 2], 1, &HashMap::from([(1, 1)]), &[]);
+        assert_eq!(deeper.len(), 3);
+        let shallower = visible(&tree, area, &[1, 2], 4, &HashMap::from([(1, 0)]), &[]);
+        assert_eq!(shallower.len(), 2);
+        let mixed = visible(
+            &tree,
+            area,
+            &[1, 2],
+            1,
+            &HashMap::new(),
+            &[
+                SpaceTile {
+                    kind: SpaceKind::Free,
+                    bytes: 80,
+                },
+                SpaceTile {
+                    kind: SpaceKind::Unread,
+                    bytes: 20,
+                },
+            ],
+        );
+        let file = mixed.iter().find(|t| t.id == Some(1)).unwrap();
+        let free = mixed
+            .iter()
+            .find(|t| t.space == Some(SpaceKind::Free))
+            .unwrap();
+        let unread = mixed
+            .iter()
+            .find(|t| t.space == Some(SpaceKind::Unread))
+            .unwrap();
+        assert!((file.rect.area() / free.rect.area() - 1.0).abs() < 0.04);
+        assert!((file.rect.area() / unread.rect.area() - 4.0).abs() < 0.10);
+    }
+
+    #[test]
+    fn expanding_one_branch_retains_all_unrelated_rectangles() {
+        let tree = Tree {
+            root: PathBuf::new(),
+            nodes: vec![
+                node(None, 100, vec![1, 2, 3]),
+                node(Some(0), 45, vec![4, 5]),
+                node(Some(0), 35, vec![6]),
+                node(Some(0), 20, vec![]),
+                node(Some(1), 25, vec![7]),
+                node(Some(1), 20, vec![]),
+                node(Some(2), 35, vec![]),
+                node(Some(4), 25, vec![]),
+            ],
+            elapsed: Duration::ZERO,
+        };
+        let area = Rect::from_min_max(pos2(0.0, 0.0), pos2(1000.0, 500.0));
+        let roots = &[1, 2, 3];
+        let flat = visible(&tree, area, roots, 1, &HashMap::new(), &[]);
+        let open = visible(&tree, area, roots, 1, &HashMap::from([(1, 1)]), &[]);
+        let deeper = visible(&tree, area, roots, 1, &HashMap::from([(1, 1), (4, 2)]), &[]);
+        let rect = |tiles: &[Tile], id| tiles.iter().find(|t| t.id == Some(id)).unwrap().rect;
+        for id in roots {
+            assert_eq!(rect(&flat, *id), rect(&open, *id));
+            assert_eq!(rect(&flat, *id), rect(&deeper, *id));
+        }
+        assert!(rect(&open, 1).contains_rect(rect(&open, 4)));
+        assert!(rect(&open, 1).contains_rect(rect(&open, 5)));
+        assert_eq!(rect(&open, 5), rect(&deeper, 5));
+        assert!(rect(&deeper, 4).contains_rect(rect(&deeper, 7)));
+        assert!(!deeper.iter().any(|tile| tile.id == Some(6)));
+    }
+}

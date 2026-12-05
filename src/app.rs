@@ -1,0 +1,763 @@
+mod chart;
+
+use std::{
+    collections::HashMap,
+    path::PathBuf,
+    sync::{atomic::Ordering::Relaxed, mpsc, Arc},
+    time::Duration,
+};
+
+use crate::map::{self, SpaceKind, SpaceTile, Tile};
+use crate::shell::{self, Target};
+use diskscope::scan::{self, Progress, Tree, Volume};
+use eframe::egui::{self, Color32, FontId, Rect, RichText, Sense, Stroke, StrokeKind};
+
+const BASE: Color32 = Color32::from_gray(22);
+const PANEL: Color32 = Color32::from_gray(35);
+const TEXT: Color32 = Color32::from_gray(244);
+const MUTED: Color32 = Color32::from_gray(178);
+const ACCENT: Color32 = Color32::from_gray(222);
+
+enum ScanEvent {
+    Volume(Option<Volume>),
+    Complete(Result<Tree, String>),
+}
+
+struct Job {
+    progress: Arc<Progress>,
+    receiver: mpsc::Receiver<ScanEvent>,
+}
+
+pub struct DiskScope {
+    root: PathBuf,
+    job: Option<Job>,
+    tree: Option<Tree>,
+    current: usize,
+    selected: Option<usize>,
+    query: String,
+    matches: Vec<usize>,
+    notice: String,
+    layers: usize,
+    depth_overrides: HashMap<usize, usize>,
+    context_tile: Option<(usize, usize)>,
+    confirm_recycle: Option<Target>,
+    recycling: Option<mpsc::Receiver<Result<(), String>>>,
+    volume: Option<Volume>,
+    show_free: bool,
+    free_choice: Option<bool>,
+    show_unknown: bool,
+    layout: Option<(Rect, Vec<SpaceTile>, Vec<Tile>)>,
+}
+
+impl DiskScope {
+    pub fn new(cc: &eframe::CreationContext<'_>, initial: Option<PathBuf>) -> Self {
+        let ctx = &cc.egui_ctx;
+        let mut visuals = egui::Visuals::dark();
+        visuals.panel_fill = PANEL;
+        visuals.window_fill = PANEL;
+        visuals.override_text_color = Some(TEXT);
+        visuals.selection.bg_fill = Color32::from_gray(85);
+        visuals.widgets.inactive.bg_fill = Color32::from_gray(53);
+        ctx.set_visuals(visuals);
+        load_fonts(ctx);
+
+        let root = initial.clone().unwrap_or_default();
+        let mut app = Self::with_root(root);
+        if initial.is_some() {
+            app.start(ctx, "準備掃描…");
+        }
+        app
+    }
+
+    fn with_root(root: PathBuf) -> Self {
+        Self {
+            root,
+            job: None,
+            tree: None,
+            current: 0,
+            selected: None,
+            query: String::new(),
+            matches: Vec::new(),
+            notice: "選擇磁碟機或資料夾即可開始掃描。".into(),
+            layers: 3,
+            depth_overrides: HashMap::new(),
+            context_tile: None,
+            confirm_recycle: None,
+            recycling: None,
+            volume: None,
+            show_free: false,
+            free_choice: None,
+            show_unknown: true,
+            layout: None,
+        }
+    }
+
+    fn start(&mut self, ctx: &egui::Context, started_notice: &str) {
+        if self.job.is_some() || self.recycling.is_some() {
+            return;
+        }
+        let root = self.root.clone();
+        let (sender, receiver) = mpsc::channel();
+        let progress = Arc::new(Progress::with_preview());
+        let worker = Arc::clone(&progress);
+        let repaint = ctx.clone();
+        let thread = std::thread::Builder::new()
+            .name("disk-scan".into())
+            .spawn(move || {
+                let _ = sender.send(ScanEvent::Volume(scan::volume(&root).ok()));
+                repaint.request_repaint();
+                let result =
+                    scan::scan(root.clone(), scan::workers(), &worker).map_err(|e| e.to_string());
+                if root.parent().is_none() && !worker.cancel.load(Relaxed) {
+                    if let Ok(volume) = scan::volume(&root) {
+                        let _ = sender.send(ScanEvent::Volume(Some(volume)));
+                    }
+                }
+                let _ = sender.send(ScanEvent::Complete(result));
+                repaint.request_repaint();
+            });
+        if let Err(error) = thread {
+            self.notice = format!("無法啟動掃描：{error}");
+            return;
+        }
+        self.tree = None;
+        self.volume = None;
+        self.context_tile = None;
+        self.depth_overrides.clear();
+        self.current = 0;
+        self.selected = None;
+        self.query.clear();
+        self.layout = None;
+        self.matches.clear();
+        self.job = Some(Job { progress, receiver });
+        self.notice = started_notice.into();
+    }
+
+    fn poll(&mut self, ctx: &egui::Context) {
+        let Some(job) = self.job.as_ref() else { return };
+        let p = &job.progress;
+        let summary = format!(
+            "{} 個檔案  ·  {} 個目錄  ·  略過 {}  ·  讀取錯誤 {}",
+            p.files.load(Relaxed),
+            p.dirs.load(Relaxed),
+            p.skipped.load(Relaxed),
+            p.errors.load(Relaxed)
+        );
+        let cancelled = p.cancel.load(Relaxed);
+        let event = loop {
+            match job.receiver.try_recv() {
+                Ok(ScanEvent::Volume(volume)) => {
+                    self.show_free = self
+                        .free_choice
+                        .unwrap_or_else(|| volume.as_ref().is_some_and(|v| v.whole_drive));
+                    self.volume = volume;
+                }
+                Ok(ScanEvent::Complete(result)) => break Ok(result),
+                Err(error) => break Err(error),
+            }
+        };
+        match event {
+            Ok(Ok(tree)) if !cancelled => {
+                self.notice = format!("掃描完成  ·  {summary}  ·  {} ms", tree.elapsed.as_millis());
+                self.tree = Some(tree);
+                self.job = None;
+                self.refresh();
+            }
+            Ok(Ok(_)) => {
+                self.notice = format!("掃描已取消  ·  {summary}");
+                self.job = None;
+                self.tree = None;
+            }
+            Ok(Err(error)) => {
+                self.notice = format!("掃描失敗：{error}");
+                self.job = None;
+                self.tree = None;
+            }
+            Err(mpsc::TryRecvError::Disconnected) => {
+                self.notice = "掃描工作未能完成。".into();
+                self.job = None;
+                self.tree = None;
+            }
+            Err(mpsc::TryRecvError::Empty) => {
+                self.notice = if cancelled {
+                    format!("正在取消  ·  {summary}")
+                } else {
+                    format!("掃描中  ·  {summary}")
+                };
+                if let Some(tree) = p.take_preview() {
+                    self.tree = Some(tree);
+                    self.refresh();
+                }
+                ctx.request_repaint_after(Duration::from_millis(120));
+            }
+        }
+    }
+
+    fn refresh(&mut self) {
+        self.layout = None;
+        let Some(tree) = &self.tree else { return };
+        let query = self.query.to_lowercase();
+        self.matches = tree.nodes[self.current]
+            .children
+            .iter()
+            .copied()
+            .filter(|&id| {
+                query.is_empty()
+                    || tree.nodes[id]
+                        .name
+                        .to_string_lossy()
+                        .to_lowercase()
+                        .contains(&query)
+            })
+            .collect();
+    }
+
+    fn enter(&mut self, id: usize) {
+        if self.job.is_some() || self.recycling.is_some() {
+            return;
+        }
+        let Some(node) = self.tree.as_ref().and_then(|tree| tree.nodes.get(id)) else {
+            return;
+        };
+        self.selected = Some(id);
+        if node.dir {
+            self.current = id;
+            self.context_tile = None;
+            self.depth_overrides.clear();
+            self.selected = None;
+            self.query.clear();
+            self.refresh();
+        }
+    }
+
+    fn scan_controls(&mut self, ui: &mut egui::Ui, owner: Option<isize>) {
+        let enabled = self.job.is_none() && self.recycling.is_none();
+        if ui
+            .add_enabled(
+                enabled,
+                egui::Button::new("選擇掃描位置…").fill(Color32::from_gray(70)),
+            )
+            .clicked()
+        {
+            match shell::choose_folder(owner) {
+                Ok(Some(path)) => {
+                    self.root = path;
+                    self.start(ui.ctx(), "準備掃描…");
+                }
+                Ok(None) => {}
+                Err(error) => self.notice = format!("無法開啟資料夾選擇視窗：{error}"),
+            }
+        }
+        if let Some(job) = &self.job {
+            ui.spinner();
+            if ui
+                .add_enabled(
+                    !job.progress.cancel.load(Relaxed),
+                    egui::Button::new("取消掃描"),
+                )
+                .clicked()
+            {
+                job.progress.cancel.store(true, Relaxed);
+            }
+        }
+    }
+
+    fn breadcrumbs(&mut self, ui: &mut egui::Ui) {
+        let Some(tree) = &self.tree else { return };
+        let mut paths = Vec::new();
+        let mut here = Some(self.current);
+        while let Some(id) = here {
+            let node = &tree.nodes[id];
+            paths.push((
+                id,
+                if id == 0 {
+                    tree.root.to_string_lossy().into_owned()
+                } else {
+                    node.name.to_string_lossy().into_owned()
+                },
+            ));
+            here = node.parent;
+        }
+        let mut destination = None;
+        ui.horizontal(|ui| {
+            let parent = paths.get(1).map(|(id, _)| *id);
+            if ui
+                .add_enabled(parent.is_some(), egui::Button::new("上一層"))
+                .clicked()
+            {
+                destination = parent;
+            }
+
+            for (id, name) in paths.into_iter().rev() {
+                if ui
+                    .add_enabled(id != self.current, egui::Button::new(name))
+                    .clicked()
+                {
+                    destination = Some(id);
+                }
+            }
+        });
+        if let Some(id) = destination {
+            self.enter(id);
+        }
+    }
+
+    fn controls(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            if ui
+                .add_enabled(self.layers > 1, egui::Button::new("更淺層"))
+                .clicked()
+            {
+                self.set_layers(self.layers - 1);
+            }
+
+            let mut layers = self.layers;
+            let depth_label = format!("顯示層數 {:02}", self.layers);
+            let chooser = egui::ComboBox::from_id_salt("treemap-depth")
+                .selected_text(&depth_label)
+                .show_ui(ui, |ui| {
+                    for level in 1..=32 {
+                        ui.selectable_value(&mut layers, level, format!("{level} 層"));
+                    }
+                });
+            ui.ctx()
+                .accesskit_node_builder(chooser.response.id, |node| node.set_label(depth_label));
+            if layers != self.layers {
+                self.set_layers(layers);
+            }
+
+            if ui
+                .add_enabled(self.layers < 32, egui::Button::new("更深層"))
+                .clicked()
+            {
+                self.set_layers(self.layers + 1);
+            }
+            ui.separator();
+            if ui.checkbox(&mut self.show_free, "顯示可用空間").changed() {
+                self.free_choice = Some(self.show_free);
+            }
+            ui.checkbox(&mut self.show_unknown, "顯示未讀取／無法讀取");
+            ui.separator();
+            let filter = ui.add(
+                egui::TextEdit::singleline(&mut self.query)
+                    .hint_text("依名稱篩選此層")
+                    .desired_width(155.0),
+            );
+            filter.widget_info(|| {
+                egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, "依名稱篩選此層")
+            });
+            if filter.changed() {
+                self.selected = None;
+                self.refresh();
+            }
+            if !self.depth_overrides.is_empty() && ui.button("重設局部深度").clicked() {
+                self.depth_overrides.clear();
+                self.layout = None;
+            }
+        });
+    }
+
+    fn set_layers(&mut self, layers: usize) {
+        if self.layers != layers {
+            self.depth_overrides.clear();
+            self.context_tile = None;
+        }
+        self.layers = layers;
+        self.layout = None;
+    }
+
+    fn path_for(tree: &Tree, id: usize) -> PathBuf {
+        let mut stack = Vec::new();
+        let mut item = id;
+        while let Some(parent) = tree.nodes[item].parent {
+            stack.push(&tree.nodes[item].name);
+            item = parent;
+        }
+        let mut path = tree.root.clone();
+        path.extend(stack.into_iter().rev());
+        path
+    }
+
+    fn confirmation(&mut self, ctx: &egui::Context, owner: Option<isize>) {
+        if let Some(rx) = &self.recycling {
+            match rx.try_recv() {
+                Ok(Ok(())) => {
+                    self.recycling = None;
+                    if let Some(tree) = &self.tree {
+                        self.root = tree.root.clone();
+                    }
+                    self.start(ctx, "已移至回收筒，正在重新掃描…");
+                }
+                Ok(Err(error)) => {
+                    self.recycling = None;
+                    self.notice = format!("回收失敗：{error}");
+                }
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.recycling = None;
+                    self.notice = "無法確認回收結果，請重新掃描。".into();
+                }
+                Err(mpsc::TryRecvError::Empty) => {
+                    ctx.request_repaint_after(Duration::from_millis(150))
+                }
+            }
+        }
+
+        let Some(target) = &self.confirm_recycle else {
+            return;
+        };
+        let mut accept = false;
+        let mut cancel = false;
+        egui::Modal::new(egui::Id::new("confirm-recycle")).show(ctx, |ui| {
+            ui.set_width(450.0);
+            ui.heading("移至回收筒？");
+            ui.label(target.path.to_string_lossy());
+            if target.directory {
+                ui.label("資料夾內的所有項目也會一起回收。");
+            }
+            ui.horizontal(|ui| {
+                if ui.button("取消").clicked() {
+                    cancel = true;
+                }
+                if ui.button("確認移至回收筒").clicked() {
+                    accept = true;
+                }
+            });
+        });
+        if cancel {
+            self.confirm_recycle = None;
+        }
+        if accept {
+            if let Some(target) = self.confirm_recycle.take() {
+                let (tx, rx) = mpsc::channel();
+                let repaint = ctx.clone();
+                if let Err(error) = std::thread::Builder::new()
+                    .name("shell-recycle".into())
+                    .spawn(move || {
+                        let _ = tx.send(target.recycle(owner));
+                        repaint.request_repaint();
+                    })
+                {
+                    self.notice = format!("無法啟動回收：{error}");
+                    return;
+                }
+                self.recycling = Some(rx);
+                self.notice = "正在移至回收筒…".into();
+            }
+        }
+    }
+
+    fn sizable_gap(&self) -> Option<u64> {
+        let volume = self.volume.as_ref()?;
+        let minimum = (volume.total / 1000).max(16 * 1024 * 1024);
+        volume
+            .unaccounted(self.observed_bytes())
+            .filter(|&gap| gap >= minimum)
+    }
+
+    fn space_tiles(&self) -> Vec<SpaceTile> {
+        let mut tiles = Vec::new();
+        if self.current != 0 {
+            return tiles;
+        }
+        if self.job.is_some() && self.query.is_empty() {
+            if let Some(tree) = &self.tree {
+                let represented = tree.nodes[0]
+                    .children
+                    .iter()
+                    .map(|&id| tree.nodes[id].bytes)
+                    .fold(0u64, u64::saturating_add);
+                let bytes = self.observed_bytes().saturating_sub(represented);
+                if bytes != 0 {
+                    tiles.push(SpaceTile {
+                        kind: SpaceKind::Scanned,
+                        bytes,
+                    });
+                }
+            }
+        }
+        let Some(volume) = self.volume.as_ref() else {
+            return tiles;
+        };
+        if self.show_free && volume.available != 0 {
+            tiles.push(SpaceTile {
+                kind: SpaceKind::Free,
+                bytes: volume.available,
+            });
+        }
+        if self.show_unknown {
+            if let Some(gap) = self.sizable_gap() {
+                tiles.push(SpaceTile {
+                    kind: SpaceKind::Unread,
+                    bytes: gap,
+                });
+            }
+        }
+        tiles
+    }
+
+    fn observed_bytes(&self) -> u64 {
+        self.job.as_ref().map_or_else(
+            || self.tree.as_ref().map_or(0, |tree| tree.nodes[0].bytes),
+            |job| job.progress.logical_bytes.load(Relaxed),
+        )
+    }
+}
+
+impl eframe::App for DiskScope {
+    fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        self.poll(ctx);
+        #[cfg(windows)]
+        let owner = {
+            use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+            frame
+                .window_handle()
+                .ok()
+                .and_then(|handle| match handle.as_raw() {
+                    RawWindowHandle::Win32(handle) => Some(handle.hwnd.get()),
+                    _ => None,
+                })
+        };
+        #[cfg(not(windows))]
+        let owner = {
+            let _ = frame;
+            None
+        };
+        self.confirmation(ctx, owner);
+
+        egui::TopBottomPanel::bottom("disk-status").show(ctx, |ui| {
+            ui.add_space(3.0);
+            ui.label(RichText::new(&self.notice).color(MUTED));
+            ui.add_space(3.0);
+        });
+        egui::CentralPanel::default().show(ctx, |ui| {
+            egui::ScrollArea::horizontal()
+                .id_salt("treemap-actions")
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        self.scan_controls(ui, owner);
+                        ui.separator();
+                        self.controls(ui);
+                        if self.tree.is_some() {
+                            ui.separator();
+                            self.breadcrumbs(ui);
+                        }
+                        if let Some(tree) = &self.tree {
+                            let node = &tree.nodes[self.selected.unwrap_or(self.current)];
+                            ui.separator();
+                            ui.label(
+                                RichText::new(format!(
+                                    "{} · {}",
+                                    node.name.to_string_lossy(),
+                                    bytes(node.bytes)
+                                ))
+                                .strong(),
+                            )
+                            .on_hover_text("單擊展開此分支 · 切換時收起前一分支 · 雙擊放大");
+                            if self.job.is_some() {
+                                ui.label(RichText::new("掃描預覽").color(MUTED));
+                            }
+                        }
+                    });
+                });
+            self.chart(ui);
+        });
+    }
+}
+
+fn hatch(painter: &egui::Painter, rect: Rect) {
+    if rect.width() < 3.0 {
+        return;
+    }
+    let painter = painter.with_clip_rect(rect);
+    let mut x = rect.left() - rect.height();
+    while x < rect.right() {
+        painter.line_segment(
+            [
+                egui::pos2(x, rect.bottom()),
+                egui::pos2(x + rect.height(), rect.top()),
+            ],
+            Stroke::new(1.0, Color32::from_gray(101)),
+        );
+        x += 7.0;
+    }
+}
+
+fn empty(ui: &mut egui::Ui, prompt: &str) {
+    let (_, rect) = ui.allocate_space(ui.available_size());
+    ui.painter().rect_filled(rect.shrink(3.0), 6.0, BASE);
+    ui.painter().text(
+        rect.center(),
+        egui::Align2::CENTER_CENTER,
+        prompt,
+        FontId::proportional(17.0),
+        MUTED,
+    );
+}
+
+fn bytes(value: u64) -> String {
+    let mut size = value as f64;
+    for unit in ["B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB"] {
+        if size < 1024.0 || unit == "EiB" {
+            if unit == "B" {
+                return format!("{value} B");
+            }
+            return format!("{size:.1} {unit}");
+        }
+        size /= 1024.0;
+    }
+    unreachable!()
+}
+
+fn load_fonts(ctx: &egui::Context) {
+    let Some(windows) = std::env::var_os("SystemRoot") else {
+        return;
+    };
+    let fonts = PathBuf::from(windows).join("Fonts");
+    for name in ["msjh.ttc", "mingliu.ttc", "msyh.ttc"] {
+        let Ok(data) = std::fs::read(fonts.join(name)) else {
+            continue;
+        };
+        let mut defs = egui::FontDefinitions::default();
+        defs.font_data
+            .insert("system-cjk".into(), egui::FontData::from_owned(data).into());
+        for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+            defs.families
+                .entry(family)
+                .or_default()
+                .push("system-cjk".into());
+        }
+        ctx.set_fonts(defs);
+        break;
+    }
+}
+
+#[cfg(test)]
+mod click_tests {
+    use super::*;
+    use diskscope::scan::Node;
+
+    #[test]
+    fn single_click_expands_only_clicked_folder_in_the_chart() {
+        let ctx = egui::Context::default();
+        let mut app = DiskScope::with_root("fixture".into());
+        assert_eq!(app.layers, 3);
+        app.layers = 1;
+        app.tree = Some(Tree {
+            root: PathBuf::from("fixture"),
+            nodes: [
+                ("root", None, 100, vec![1, 2]),
+                ("left", Some(0), 60, vec![3]),
+                ("right", Some(0), 40, vec![4]),
+                ("left child", Some(1), 60, vec![5]),
+                ("right file", Some(2), 40, vec![]),
+                ("deep file", Some(3), 60, vec![]),
+            ]
+            .into_iter()
+            .map(|(name, parent, bytes, children)| Node {
+                name: name.into(),
+                parent,
+                bytes,
+                dir: !children.is_empty(),
+                children,
+                pending: false,
+                read_errors: 0,
+            })
+            .collect(),
+            elapsed: Duration::ZERO,
+        });
+        app.refresh();
+        let time = std::cell::Cell::new(0.0);
+        let run = |app: &mut DiskScope, events| {
+            time.set(time.get() + 0.2);
+            let input = egui::RawInput {
+                screen_rect: Some(Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(800.0, 450.0),
+                )),
+                events,
+                time: Some(time.get()),
+                ..Default::default()
+            };
+            let _ = ctx.run(input, |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| app.chart(ui));
+            });
+        };
+        run(&mut app, vec![]);
+        let rect = |app: &DiskScope, id| {
+            app.layout
+                .as_ref()
+                .unwrap()
+                .2
+                .iter()
+                .find(|tile| tile.id == Some(id))
+                .unwrap()
+                .rect
+        };
+        let left = rect(&app, 1);
+        let right = rect(&app, 2);
+        let pos = left.center();
+        let button = |pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        run(&mut app, vec![egui::Event::PointerMoved(pos), button(true)]);
+        run(&mut app, vec![button(false)]);
+        run(&mut app, vec![]);
+        assert_eq!(app.current, 0);
+        assert_eq!(app.layers, 1);
+        assert_eq!(app.depth_overrides, HashMap::from([(1, 1)]));
+        assert_eq!(rect(&app, 1), left);
+        assert_eq!(rect(&app, 2), right);
+        assert!(left.contains_rect(rect(&app, 3)));
+        assert!(!app
+            .layout
+            .as_ref()
+            .unwrap()
+            .2
+            .iter()
+            .any(|tile| tile.id == Some(4)));
+
+        let click = |app: &mut DiskScope, pos| {
+            let event = |pressed| egui::Event::PointerButton {
+                pos,
+                button: egui::PointerButton::Primary,
+                pressed,
+                modifiers: egui::Modifiers::NONE,
+            };
+            run(app, vec![egui::Event::PointerMoved(pos), event(true)]);
+            run(app, vec![event(false)]);
+            run(app, vec![]);
+        };
+        let child_pos = rect(&app, 3).center();
+        click(&mut app, child_pos);
+        assert_eq!(app.depth_overrides, HashMap::from([(1, 1), (3, 2)]));
+        assert!(rect(&app, 3).contains_rect(rect(&app, 5)));
+        assert_eq!(rect(&app, 2), right);
+
+        click(&mut app, right.center());
+        assert_eq!(app.depth_overrides, HashMap::from([(2, 1)]));
+        assert_eq!(rect(&app, 1), left);
+        assert_eq!(rect(&app, 2), right);
+        assert!(right.contains_rect(rect(&app, 4)));
+        assert!(!app
+            .layout
+            .as_ref()
+            .unwrap()
+            .2
+            .iter()
+            .any(|tile| matches!(tile.id, Some(3 | 5))));
+        app.set_layers(2);
+        assert!(app.depth_overrides.is_empty());
+        assert!(app.layout.is_none());
+        app.depth_overrides.insert(1, 3);
+        app.enter(2);
+        assert_eq!(app.current, 2);
+        assert_eq!(app.layers, 2);
+        assert!(app.depth_overrides.is_empty());
+        app.enter(0);
+        assert_eq!(app.current, 0);
+        assert!(app.depth_overrides.is_empty());
+    }
+}
