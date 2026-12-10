@@ -41,4 +41,4 @@ cargo test --locked --release
 
 介面設計受 SpaceSniffer 啟發，多數程式碼由 AI 生成。
 
-[完整使用說明](使用說明.txt) · [專案授權](LICENSE) · [第三方授權](THIRD-PARTY-NOTICES.txt)
+[完整使用說明](使用說明.txt) · [專案授權](LICENSE.md) · [第三方授權](THIRD-PARTY-NOTICES.txt)
