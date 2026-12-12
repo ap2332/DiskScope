@@ -1,0 +1,46 @@
+# DiskScope
+
+[English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · **Türkçe**
+
+DiskScope, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidir. Etkileşimli ağaç haritası dosya ve klasörlerin boyutunu gösterir, böylece en çok yer kaplayan öğeleri bulmak kolaylaşır.
+
+<img width="1917" height="1020" alt="DiskScope ekran görüntüsü" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+
+[**DiskScope 0.6.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+
+## Hızlı başlangıç
+
+1. `DiskScope-0.6.0.exe` dosyasını açın.
+2. Araç çubuğunda **Tarama konumunu seç…** (選擇掃描位置…) düğmesine tıklayın.
+3. Bir sürücü veya klasör seçip **Tara** (掃描) düğmesine tıklayın.
+
+## Ağaç haritasını okuma
+
+Sıcak renkli dikdörtgenler klasörleri, mavi olanlar dosyaları gösterir. Dikdörtgen ne kadar büyükse öğenin mantıksal boyutu da o kadar büyüktür.
+
+| İşlem | Sonuç |
+| --- | --- |
+| Klasöre bir kez tıklama | Sonraki düzeyi yerinde açar. Başka dala geçildiğinde önceden açılmış dal kapanır. |
+| Klasöre çift tıklama | Klasörü yakınlaştırır. Geri dönmek için **Bir üst düzey** (上一層) veya yol çubuğunu kullanın. |
+| **Daha sığ** (更淺層) / **Daha derin** (更深層) | Haritanın tamamında gösterilen derinliği ayarlar. Varsayılan 3. düzeydir. |
+| Ada göre filtreleme | Geçerli düzeydeki öğeleri filtreler. |
+| Öğeye sağ tıklama | Öğeyi Dosya Gezgini’nde gösterin, tam yolunu kopyalayın veya onaydan sonra Geri Dönüşüm Kutusu’na taşıyın. |
+
+Boş alan ve okunmamış alan ayrı ayrı gösterilebilir veya gizlenebilir. Okunmamış alan, gösterim eşiğine ulaştığında tahmin olarak görüntülenir. Taramanın kendisi salt okunurdur.
+
+## Kaynaktan derleme
+
+Windows’a **Rust 1.85.1 veya daha yeni bir sürümünü** ve uygun Windows x64 araç zincirini yükleyin, ardından depo kökünde şu komutları çalıştırın:
+
+```powershell
+cargo build --locked --release
+cargo test --locked --release
+```
+
+Çalıştırılabilir dosya `target/release/diskscope.exe` konumunda oluşturulur. GNU hedefi için uyumlu bir MinGW-w64 birleştiricisi de kurun.
+
+## Proje hakkında
+
+Arayüz SpaceSniffer’dan esinlenmiştir. Kodun çoğu yapay zekâ ile üretilmiştir.
+
+[Tam kullanım kılavuzu](使用說明.txt) · [Proje lisansı](LICENSE.md) · [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.txt)

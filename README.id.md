@@ -1,0 +1,46 @@
+# DiskScope
+
+[English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
+
+DiskScope adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust. Peta pohon interaktif menampilkan ukuran berkas dan folder sehingga item yang paling banyak memakan ruang mudah ditemukan.
+
+<img width="1917" height="1020" alt="Tangkapan layar DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+
+[**Unduh DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+
+## Mulai cepat
+
+1. Buka `DiskScope-0.6.0.exe`.
+2. Klik **Pilih lokasi pemindaian…** (選擇掃描位置…) pada bilah alat.
+3. Pilih kandar atau folder, lalu klik **Pindai** (掃描).
+
+## Membaca peta pohon
+
+Persegi panjang berwarna hangat menandai folder, sedangkan yang berwarna biru menandai berkas. Makin besar persegi panjang, makin besar ukuran logis itemnya.
+
+| Tindakan | Hasil |
+| --- | --- |
+| Klik sekali pada folder | Membuka tingkat berikutnya di tempat. Saat beralih ke cabang lain, cabang yang sebelumnya dibuka akan diringkas. |
+| Klik ganda pada folder | Memperbesar tampilan folder. Gunakan **Naik satu tingkat** (上一層) atau bilah jalur untuk kembali. |
+| **Lebih dangkal** (更淺層) / **Lebih dalam** (更深層) | Menyesuaikan kedalaman tampilan seluruh peta. Bawaannya adalah tingkat 3. |
+| Saring menurut nama | Menyaring item pada tingkat saat ini. |
+| Klik kanan pada item | Temukan item di File Explorer, salin jalur lengkapnya, atau pindahkan ke Keranjang Sampah setelah konfirmasi. |
+
+Ruang kosong dan ruang yang tidak terbaca dapat ditampilkan atau disembunyikan secara terpisah. Ruang yang tidak terbaca ditampilkan sebagai perkiraan ketika mencapai ambang tampilan. Pemindaian itu sendiri hanya membaca data.
+
+## Kompilasi dari kode sumber
+
+Instal **Rust 1.85.1 atau lebih baru** beserta perangkat kompilasi Windows x64 yang sesuai di Windows, lalu jalankan perintah berikut di direktori utama repositori:
+
+```powershell
+cargo build --locked --release
+cargo test --locked --release
+```
+
+Berkas yang dapat dijalankan dihasilkan di `target/release/diskscope.exe`. Untuk target GNU, instal juga assembler MinGW-w64 yang kompatibel.
+
+## Tentang proyek
+
+Antarmukanya terinspirasi oleh SpaceSniffer. Sebagian besar kode dihasilkan oleh AI.
+
+[Panduan pengguna lengkap](使用說明.txt) · [Lisensi proyek](LICENSE.md) · [Pemberitahuan pihak ketiga](THIRD-PARTY-NOTICES.txt)

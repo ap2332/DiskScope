@@ -1,0 +1,46 @@
+# DiskScope
+
+[English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · **한국어** · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
+
+DiskScope는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니다. 대화형 트리맵에 파일과 폴더의 크기를 표시하여 공간을 많이 차지하는 항목을 쉽게 찾을 수 있습니다.
+
+<img width="1917" height="1020" alt="DiskScope 스크린샷" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+
+[**DiskScope 0.6.0 내려받기(Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+
+## 빠른 시작
+
+1. `DiskScope-0.6.0.exe`를 엽니다.
+2. 도구 모음에서 **스캔 위치 선택…**(選擇掃描位置…)을 클릭합니다.
+3. 드라이브나 폴더를 선택한 뒤 **스캔**(掃描)을 클릭합니다.
+
+## 트리맵 읽는 법
+
+따뜻한 색의 사각형은 폴더, 파란 사각형은 파일을 뜻합니다. 사각형이 클수록 항목의 논리적 크기가 큽니다.
+
+| 동작 | 결과 |
+| --- | --- |
+| 폴더 한 번 클릭 | 그 자리에서 다음 단계를 펼칩니다. 다른 분기로 옮기면 앞서 펼친 분기는 접힙니다. |
+| 폴더 두 번 클릭 | 폴더를 확대합니다. **한 단계 위로**(上一層) 또는 경로 표시줄을 눌러 돌아갑니다. |
+| **더 얕게**(更淺層) / **더 깊게**(更深層) | 전체 트리맵의 표시 깊이를 조정합니다. 기본값은 3단계입니다. |
+| 이름으로 필터링 | 현재 단계의 항목을 필터링합니다. |
+| 항목을 마우스 오른쪽 버튼으로 클릭 | 파일 탐색기에서 위치를 열거나 전체 경로를 복사할 수 있으며, 확인 후 휴지통으로 보낼 수 있습니다. |
+
+여유 공간과 읽지 못한 공간은 각각 표시 여부를 바꿀 수 있습니다. 읽지 못한 공간이 표시 기준에 도달하면 추정치로 표시합니다. 스캔 자체는 읽기 전용입니다.
+
+## 소스에서 빌드
+
+Windows에 **Rust 1.85.1 이상**과 해당 Windows x64 도구 체인을 설치하고 저장소 루트에서 다음을 실행합니다.
+
+```powershell
+cargo build --locked --release
+cargo test --locked --release
+```
+
+실행 파일은 `target/release/diskscope.exe`에 생성됩니다. GNU 대상을 사용할 경우 호환되는 MinGW-w64 어셈블러도 준비하세요.
+
+## 프로젝트 소개
+
+인터페이스는 SpaceSniffer에서 영감을 받았습니다. 코드의 대부분은 AI로 생성했습니다.
+
+[전체 사용 설명서](使用說明.txt) · [프로젝트 라이선스](LICENSE.md) · [타사 라이선스 고지](THIRD-PARTY-NOTICES.txt)

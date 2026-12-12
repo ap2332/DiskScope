@@ -1,0 +1,46 @@
+# DiskScope
+
+[English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · **Italiano** · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
+
+DiskScope è un analizzatore dello spazio su disco per Windows scritto in Rust. La mappa ad albero interattiva mostra le dimensioni di file e cartelle, aiutando a individuare gli elementi che occupano più spazio.
+
+<img width="1917" height="1020" alt="Schermata di DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+
+[**Scarica DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+
+## Avvio rapido
+
+1. Apri `DiskScope-0.6.0.exe`.
+2. Nella barra degli strumenti fai clic su **Scegli posizione da analizzare…** (選擇掃描位置…).
+3. Scegli un’unità o una cartella e fai clic su **Analizza** (掃描).
+
+## Come leggere la mappa ad albero
+
+I rettangoli dai colori caldi corrispondono alle cartelle, quelli blu ai file. Più è grande il rettangolo, maggiore è la dimensione logica dell’elemento.
+
+| Azione | Risultato |
+| --- | --- |
+| Clic singolo su una cartella | Espande il livello successivo sul posto. Passando a un altro ramo, si richiude quello precedentemente espanso. |
+| Doppio clic su una cartella | Ingrandisce la cartella. Usa **Sali di un livello** (上一層) o la barra del percorso per tornare indietro. |
+| **Meno profondità** (更淺層) / **Più profondità** (更深層) | Regola la profondità mostrata nell’intera mappa. L’impostazione predefinita è il livello 3. |
+| Filtra per nome | Filtra gli elementi del livello corrente. |
+| Clic destro su un elemento | Mostra l’elemento in Esplora file, copia il percorso completo o sposta l’elemento nel Cestino dopo conferma. |
+
+Lo spazio libero e quello non letto si possono mostrare o nascondere separatamente. Al raggiungimento della soglia di visualizzazione, lo spazio non letto viene mostrato come stima. L’analisi è di sola lettura.
+
+## Compilare dal codice sorgente
+
+Installa su Windows **Rust 1.85.1 o successivo** e la relativa toolchain per Windows x64, poi esegui questi comandi nella radice del repository:
+
+```powershell
+cargo build --locked --release
+cargo test --locked --release
+```
+
+Il file eseguibile si trova in `target/release/diskscope.exe`. Per un target GNU, installa anche un assemblatore MinGW-w64 compatibile.
+
+## Informazioni sul progetto
+
+L’interfaccia si ispira a SpaceSniffer. La maggior parte del codice è stata generata con l’IA.
+
+[Guida completa](使用說明.txt) · [Licenza del progetto](LICENSE.md) · [Avvisi di terze parti](THIRD-PARTY-NOTICES.txt)
