@@ -6,21 +6,22 @@ RustSizeSniffer est un analyseur d’espace disque pour Windows écrit en Rust. 
 
 [**Télécharger RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
+## ⚠️ Si Windows SmartScreen bloque le démarrage
+
+> [!WARNING]
+> **Sécurité** Avant de lancer le fichier, vérifiez qu’il provient des [versions officielles sur GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
+>
+> Cliquez sur **Informations complémentaires** → **Exécuter quand même**.
+>
+> L’application n’est pas signée. Je ne peux pas assumer les frais de signature d’environ 300 dollars américains (environ 280 €) par an. Merci pour votre compréhension et votre soutien !
+
+| Carte proportionnelle | Diagramme radial |
+| :---: | :---: |
+| [![Carte proportionnelle](assets/treemap.png)](assets/treemap.png) | [![Diagramme radial](assets/sunburst.png)](assets/sunburst.png) |
+
 Avec les droits nécessaires, l’analyse d’un volume NTFS entier lit la table de fichiers principale (MFT). Sinon, l’application parcourt automatiquement les dossiers. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
 
 Lors d’un [test antérieur](BENCHMARK.md), l’analyse en ligne de commande a pris environ 1/40 du temps nécessaire à SpaceSniffer pour analyser et enregistrer les résultats.
-
-### Si Windows SmartScreen bloque le démarrage
-
-Cliquez sur **Informations complémentaires** → **Exécuter quand même**.
-
-L’application n’est pas signée. Je ne peux pas assumer les frais de signature d’environ 10 000 dollars taïwanais par an.
-
-**Sécurité** Avant de lancer le fichier, vérifiez qu’il provient des [versions officielles sur GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
-
-Merci pour votre compréhension et votre soutien !
-
-![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Démarrage rapide
 

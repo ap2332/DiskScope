@@ -6,21 +6,22 @@ RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析�
 
 [**RustSizeSniffer 1.0.0 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
+## ⚠️ Windows SmartScreen でアプリを開けない場合
+
+> [!WARNING]
+> **安全のために** 実行前に、[公式 GitHub Releases](https://github.com/ap2332/RustSizeSniffer/releases/latest) からダウンロードしたファイルであることを確認してください。
+>
+> **「詳細情報」→「実行」を選択します。**
+>
+> このアプリは未署名です。年間約 300 米ドル（約 48,800 円）の署名費用を負担できないためです。 ご理解とご支援に感謝します。
+
+| ツリーマップ | サンバースト |
+| :---: | :---: |
+| [![ツリーマップ](assets/treemap.png)](assets/treemap.png) | [![サンバースト](assets/sunburst.png)](assets/sunburst.png) |
+
 十分な権限で NTFS ドライブ全体をスキャンすると、マスターファイルテーブル（MFT）を読み取ります。それ以外は自動でフォルダーを走査します。 **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
 
 [過去のテスト](BENCHMARK.md)では、コマンドラインスキャンの所要時間は SpaceSniffer でスキャンして保存する時間の約 40 分の 1 でした。
-
-### Windows SmartScreen でアプリを開けない場合
-
-「詳細情報」→「実行」を選択します。
-
-このアプリは未署名です。年間約 10,000 台湾ドルの署名費用を負担できないためです。
-
-**安全のために** 実行前に、[公式 GitHub Releases](https://github.com/ap2332/RustSizeSniffer/releases/latest) からダウンロードしたファイルであることを確認してください。
-
-ご理解とご支援に感謝します。
-
-![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## クイックスタート
 

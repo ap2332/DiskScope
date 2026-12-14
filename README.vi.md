@@ -6,21 +6,22 @@ RustSizeSniffer là công cụ phân tích dung lượng đĩa trên Windows đ�
 
 [**Tải RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
+## ⚠️ Nếu Windows SmartScreen chặn ứng dụng
+
+> [!WARNING]
+> **Bảo mật** Trước khi chạy, hãy xác nhận bạn đã tải tệp từ [trang phát hành chính thức trên GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
+>
+> Chọn **Thông tin thêm** → **Vẫn chạy**.
+>
+> Ứng dụng chưa có chữ ký số. Tôi không đủ khả năng chi trả phí ký khoảng 300 USD (khoảng 7.890.000 đồng) mỗi năm. Cảm ơn bạn đã thông cảm và ủng hộ!
+
+| Biểu đồ cây | Biểu đồ hướng tâm |
+| :---: | :---: |
+| [![Biểu đồ cây](assets/treemap.png)](assets/treemap.png) | [![Biểu đồ hướng tâm](assets/sunburst.png)](assets/sunburst.png) |
+
 Khi có đủ quyền, ứng dụng đọc bảng tệp chính (MFT) khi quét toàn bộ ổ NTFS. Trong các trường hợp khác, ứng dụng tự động duyệt thư mục. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
 
 Trong [thử nghiệm trước đây](BENCHMARK.md), quá trình quét bằng dòng lệnh mất khoảng 1/40 thời gian SpaceSniffer cần để quét và lưu kết quả.
-
-### Nếu Windows SmartScreen chặn ứng dụng
-
-Chọn **Thông tin thêm** → **Vẫn chạy**.
-
-Ứng dụng chưa có chữ ký số. Tôi không đủ khả năng chi trả phí ký khoảng 10.000 Đài tệ mỗi năm.
-
-**Bảo mật** Trước khi chạy, hãy xác nhận bạn đã tải tệp từ [trang phát hành chính thức trên GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
-
-Cảm ơn bạn đã thông cảm và ủng hộ!
-
-![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Bắt đầu nhanh
 

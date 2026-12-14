@@ -6,21 +6,22 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 
 [**下载 RustSizeSniffer 1.0.0（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
+## ⚠️ 如果 Windows SmartScreen 警告你无法打开此应用
+
+> [!WARNING]
+> **安全提醒：** 运行前，请确认下载的是本项目 [GitHub 官方发布页](https://github.com/ap2332/RustSizeSniffer/releases/latest)提供的版本。
+>
+> 确认来源后，请点击 **“更多信息”→“仍要运行”**。
+>
+> 应用尚未取得数字签名。我实在负担不起每年约 300 美元（约合人民币 2,020 元）的签名费用。感谢你的理解与支持！
+
+| 矩形树图 | 旭日图 |
+| :---: | :---: |
+| [![矩形树图](assets/treemap.png)](assets/treemap.png) | [![旭日图](assets/sunburst.png)](assets/sunburst.png) |
+
 扫描整个 NTFS 驱动器且权限足够时，优先读取主文件表（MFT）。其他情况自动使用目录扫描。 **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
 
 在[以往测试](BENCHMARK.md)中，命令行扫描约比 SpaceSniffer 扫描并保存快照的流程快 40 倍。
-
-### 如果 Windows SmartScreen 警告你无法打开此应用
-
-请点击“更多信息”→“仍要运行”。
-
-应用尚未取得数字签名。我实在负担不起每年约新台币 10,000 元的签名费用。
-
-**安全提醒：** 运行前，请确认下载的是本项目 [GitHub 官方发布页](https://github.com/ap2332/RustSizeSniffer/releases/latest)提供的版本。
-
-感谢你的理解与支持！
-
-![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## 快速入门
 

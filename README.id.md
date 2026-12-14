@@ -6,21 +6,22 @@ RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan
 
 [**Unduh RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
+## ⚠️ Jika Windows SmartScreen memblokir aplikasi
+
+> [!WARNING]
+> **Keamanan** Sebelum menjalankan berkas, pastikan Anda mengunduhnya dari [halaman rilis resmi GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
+>
+> Klik **Info selengkapnya** → **Tetap jalankan**.
+>
+> Aplikasi ini belum ditandatangani secara digital. Saya tidak mampu membayar biaya penandatanganan sekitar US$300 (sekitar Rp5.570.000) per tahun. Terima kasih atas pengertian dan dukungan Anda!
+
+| Peta pohon | Diagram radial |
+| :---: | :---: |
+| [![Peta pohon](assets/treemap.png)](assets/treemap.png) | [![Diagram radial](assets/sunburst.png)](assets/sunburst.png) |
+
 Jika izin memadai, pemindaian seluruh drive NTFS membaca tabel berkas utama (MFT). Dalam kondisi lain, aplikasi otomatis menelusuri folder. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
 
 Dalam [pengujian terdahulu](BENCHMARK.md), pemindaian lewat baris perintah memerlukan sekitar 1/40 waktu yang digunakan SpaceSniffer untuk memindai dan menyimpan hasil.
-
-### Jika Windows SmartScreen memblokir aplikasi
-
-Klik **Info selengkapnya** → **Tetap jalankan**.
-
-Aplikasi ini belum ditandatangani secara digital. Saya tidak mampu membayar biaya penandatanganan sekitar 10.000 dolar Taiwan per tahun.
-
-**Keamanan** Sebelum menjalankan berkas, pastikan Anda mengunduhnya dari [halaman rilis resmi GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
-
-Terima kasih atas pengertian dan dukungan Anda!
-
-![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Mulai cepat
 

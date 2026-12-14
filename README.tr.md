@@ -6,21 +6,22 @@ RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyi
 
 [**RustSizeSniffer 1.0.0’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
+## ⚠️ Windows SmartScreen uygulamayı engellerse
+
+> [!WARNING]
+> **Güvenlik** Çalıştırmadan önce dosyayı [resmî GitHub sürümlerinden](https://github.com/ap2332/RustSizeSniffer/releases/latest) indirdiğinizi doğrulayın.
+>
+> **Ek bilgi** → **Yine de çalıştır** seçeneklerine tıklayın.
+>
+> Uygulama dijital olarak imzalanmadı. Yıllık yaklaşık 300 ABD doları (yaklaşık 15.500 TL) tutarındaki imza ücretini karşılayamıyorum. Anlayışınız ve desteğiniz için teşekkürler!
+
+| Ağaç haritası | Halka grafik |
+| :---: | :---: |
+| [![Ağaç haritası](assets/treemap.png)](assets/treemap.png) | [![Halka grafik](assets/sunburst.png)](assets/sunburst.png) |
+
 Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. Diğer durumlarda klasörler otomatik olarak taranır. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
 
 [Önceki bir testte](BENCHMARK.md) komut satırı taraması, SpaceSniffer ile tarama ve kaydetme süresinin yaklaşık 1/40’ı kadar sürdü.
-
-### Windows SmartScreen uygulamayı engellerse
-
-**Ek bilgi** → **Yine de çalıştır** seçeneklerine tıklayın.
-
-Uygulama dijital olarak imzalanmadı. Yıllık yaklaşık 10.000 Tayvan doları tutarındaki imza ücretini karşılayamıyorum.
-
-**Güvenlik** Çalıştırmadan önce dosyayı [resmî GitHub sürümlerinden](https://github.com/ap2332/RustSizeSniffer/releases/latest) indirdiğinizi doğrulayın.
-
-Anlayışınız ve desteğiniz için teşekkürler!
-
-![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Hızlı başlangıç
 
