@@ -1,3 +1,5 @@
+#[cfg(windows)]
+mod mft;
 use crate::i18n::tr;
 use std::{
     collections::{HashMap, VecDeque},
@@ -12,6 +14,7 @@ use std::{
 };
 
 pub struct Progress {
+    pub mft: AtomicBool,
     pub cancel: AtomicBool,
     pub files: AtomicU64,
     pub dirs: AtomicU64,
@@ -21,9 +24,16 @@ pub struct Progress {
     pub pending_dirs: AtomicU64,
     preview: Option<Mutex<Option<Tree>>>,
 }
+impl Default for Progress {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Progress {
     pub fn new() -> Self {
         Self {
+            mft: false.into(),
             cancel: false.into(),
             files: 0.into(),
             dirs: 0.into(),
@@ -203,6 +213,17 @@ pub fn volume(root: &Path) -> io::Result<Volume> {
 pub fn scan(root: PathBuf, threads: usize, progress: &Progress) -> io::Result<Tree> {
     let start = Instant::now();
     validate_root(&root)?;
+    #[cfg(windows)]
+    if root.parent().is_none() && !progress.cancel.load(Relaxed) {
+        if let Some(nodes) = mft::scan(&root, progress) {
+            progress.mft.store(true, Relaxed);
+            return Ok(Tree {
+                root,
+                nodes,
+                elapsed: start.elapsed(),
+            });
+        }
+    }
     let first = list(&root, progress)?;
     let work = Mutex::new(Work {
         queue: VecDeque::new(),
@@ -378,7 +399,7 @@ fn publish_preview(work: &mut Work, root: &Path, start: Instant, progress: &Prog
             .saturating_sub(nodes.len() + queue.len())
             .min(if id == 0 { 2048 } else { 320 });
         if limit != 0 {
-            let mut children: Vec<_> = source.children.iter().copied().collect();
+            let mut children: Vec<_> = source.children.to_vec();
             let key = |&child: &usize| {
                 let row = &work.nodes[child];
                 let bytes = if row.dir {
@@ -422,7 +443,8 @@ pub fn command(mut args: impl Iterator<Item = OsString>) -> i32 {
         }
     };
     println!(
-        r#"{{"bytes":{},"files":{},"dirs":{},"skipped":{},"errors":{},"ms":{}}}"#,
+        r#"{{"mft":{},"bytes":{},"files":{},"dirs":{},"skipped":{},"errors":{},"ms":{}}}"#,
+        progress.mft.load(Relaxed),
         tree.nodes[0].bytes,
         progress.files.load(Relaxed),
         progress.dirs.load(Relaxed),
@@ -479,7 +501,8 @@ mod space_tests {
 
     #[test]
     fn parallel_scan_aggregates_directories_and_preserves_cancellation() {
-        let root = std::env::temp_dir().join(format!("diskscope-scan-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("rustsizesniffer-scan-{}", std::process::id()));
         let deep = root.join("a").join("b");
         fs::create_dir_all(&deep).unwrap();
         fs::write(root.join("top"), b"root").unwrap();
@@ -503,7 +526,7 @@ mod space_tests {
     #[test]
     fn scans_extended_local_paths_over_260_characters() {
         let temp = fs::canonicalize(std::env::temp_dir()).unwrap();
-        let root = temp.join(format!("diskscope-long-{}", std::process::id()));
+        let root = temp.join(format!("rustsizesniffer-long-{}", std::process::id()));
         let deep = (0..5).fold(root, |path, _| path.join("p".repeat(55)));
         fs::create_dir_all(&deep).unwrap();
         fs::write(deep.join("leaf.txt"), b"long").unwrap();

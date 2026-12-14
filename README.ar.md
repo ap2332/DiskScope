@@ -1,18 +1,32 @@
-# DiskScope
+<h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · **العربية** · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-DiskScope محلل لمساحة القرص على Windows، مكتوب بلغة Rust. يعرض المخطط الشجري التفاعلي أحجام الملفات والمجلدات لتسهيل العثور على العناصر الأكثر استهلاكًا للمساحة.
+RustSizeSniffer محلل لمساحة القرص على Windows، مكتوب بلغة Rust. يعرض المخطط الشجري التفاعلي أحجام الملفات والمجلدات لتسهيل العثور على العناصر الأكثر استهلاكًا للمساحة.
 
-<img width="1917" height="1020" alt="لقطة شاشة لـ DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+[**تنزيل RustSizeSniffer 1.0.0 ‏(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
-[**تنزيل DiskScope 0.12.0 ‏(Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
+عند توفر الأذونات اللازمة، يقرأ فحص وحدة NTFS كاملة جدول الملفات الرئيسي (MFT). وفي الحالات الأخرى يُجرى فحص المجلدات تلقائيًا. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+
+في [اختبار سابق](BENCHMARK.md)، استغرق الفحص عبر سطر الأوامر نحو جزء من أربعين من الوقت الذي استغرقه SpaceSniffer للفحص وحفظ النتائج.
+
+### إذا منع Windows SmartScreen فتح التطبيق
+
+انقر على «مزيد من المعلومات» ← «تشغيل على أي حال».
+
+التطبيق بلا توقيع رقمي لأنني لا أستطيع تحمّل رسوم التوقيع السنوية البالغة نحو 10,000 دولار تايواني.
+
+**تنبيه أمني** تأكد قبل التشغيل من تنزيل الملف من [صفحة الإصدارات الرسمية على GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
+
+شكرًا لتفهمك ودعمك!
+
+![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## البدء السريع
 
 اختر من بين 15 لغة من القائمة في أقصى يسار شريط الأدوات. يستخدم البرنامج لغة عرض ويندوز إن كانت مدعومة ويحفظ اختيارك.
 
-1. افتح `DiskScope-0.12.0.exe`.
+1. افتح `RustSizeSniffer-1.0.0.exe`.
 2. انقر على **اختيار موقع الفحص…** في شريط الأدوات.
 3. اختر محرك أقراص أو مجلدًا، ثم انقر على **فحص**.
 
@@ -34,7 +48,7 @@ DiskScope محلل لمساحة القرص على Windows، مكتوب بلغة 
 | التصفية بالاسم | تصفّي العناصر في المستوى الحالي. |
 | النقر بزر الفأرة الأيمن على عنصر | يتيح عرض موقعه في مستكشف الملفات أو نسخ مساره الكامل أو نقله إلى سلة المحذوفات بعد التأكيد. |
 
-يتحكم خيار واحد في عرض المساحة المتاحة وغير المقروءة عبر كل المستويات. افتح التصفية في الصف الثاني واضغط Enter لطيه أو × لمسح النص. معلومات البرنامج والتراخيص أسفل اليمين. تظهر المساحة غير المقروءة كتقدير عندما تبلغ حد العرض. الفحص نفسه للقراءة فقط.
+يتحكم خيار واحد في عرض المساحة المتاحة وغير المقروءة حتى العمق العام المحدد دون المستويات الموسعة محليًا. افتح التصفية في الصف الثاني واضغط Enter لطيه أو × لمسح النص. معلومات البرنامج والتراخيص أسفل اليمين. تظهر المساحة غير المقروءة كتقدير عندما تبلغ حد العرض. الفحص نفسه للقراءة فقط.
 
 ## البناء من الشيفرة المصدرية
 
@@ -45,10 +59,10 @@ cargo build --locked --release
 cargo test --locked --release
 ```
 
-يُنشأ الملف التنفيذي في `target/release/diskscope.exe`. عند استهداف GNU، ثبّت أيضًا مجمّع MinGW-w64 متوافقًا.
+يُنشأ الملف التنفيذي في `target/release/rustsizesniffer.exe`. عند استهداف GNU، ثبّت أيضًا مجمّع MinGW-w64 متوافقًا.
 
 ## حول المشروع
 
 الواجهة مستوحاة من SpaceSniffer وTDP x-Ray Lite. وُلّد معظم الشيفرة بالذكاء الاصطناعي.
 
-[دليل الاستخدام الكامل](使用說明.txt) · [ترخيص المشروع](LICENSE.md) · [إشعارات الجهات الخارجية](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
+[دليل الاستخدام الكامل](使用說明.txt) · [ترخيص المشروع](LICENSE.md) · [إشعارات الجهات الخارجية](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)

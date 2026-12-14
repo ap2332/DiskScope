@@ -1,18 +1,32 @@
-# DiskScope
+<h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-DiskScope adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust. Peta pohon interaktif menampilkan ukuran berkas dan folder sehingga item yang paling banyak memakan ruang mudah ditemukan.
+RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust. Peta pohon interaktif menampilkan ukuran berkas dan folder sehingga item yang paling banyak memakan ruang mudah ditemukan.
 
-<img width="1917" height="1020" alt="Tangkapan layar DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+[**Unduh RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
-[**Unduh DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
+Jika izin memadai, pemindaian seluruh drive NTFS membaca tabel berkas utama (MFT). Dalam kondisi lain, aplikasi otomatis menelusuri folder. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+
+Dalam [pengujian terdahulu](BENCHMARK.md), pemindaian lewat baris perintah memerlukan sekitar 1/40 waktu yang digunakan SpaceSniffer untuk memindai dan menyimpan hasil.
+
+### Jika Windows SmartScreen memblokir aplikasi
+
+Klik **Info selengkapnya** → **Tetap jalankan**.
+
+Aplikasi ini belum ditandatangani secara digital. Saya tidak mampu membayar biaya penandatanganan sekitar 10.000 dolar Taiwan per tahun.
+
+**Keamanan** Sebelum menjalankan berkas, pastikan Anda mengunduhnya dari [halaman rilis resmi GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
+
+Terima kasih atas pengertian dan dukungan Anda!
+
+![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Mulai cepat
 
-Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. DiskScope menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
+Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. RustSizeSniffer menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `DiskScope-0.12.0.exe`.
+1. Buka `RustSizeSniffer-1.0.0.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 
@@ -34,7 +48,7 @@ Menu jalur menampilkan satu nama per tingkat dari lokasi awal pemindaian hingga 
 | Saring menurut nama | Menyaring item pada tingkat saat ini. |
 | Klik kanan pada item | Temukan item di File Explorer, salin jalur lengkapnya, atau pindahkan ke Keranjang Sampah setelah konfirmasi. |
 
-Satu opsi menampilkan ruang kosong dan belum terbaca di semua tingkat. **Filter** membuka baris kedua. Tekan Enter untuk menutup atau × untuk menghapus filter. **Tentang dan lisensi** ada di kanan bawah. Ruang yang tidak terbaca ditampilkan sebagai perkiraan ketika mencapai ambang tampilan. Pemindaian itu sendiri hanya membaca data.
+Satu opsi menampilkan ruang kosong dan belum terbaca hingga kedalaman global tanpa mengikuti perluasan cabang. **Filter** membuka baris kedua. Tekan Enter untuk menutup atau × untuk menghapus filter. **Tentang dan lisensi** ada di kanan bawah. Ruang yang tidak terbaca ditampilkan sebagai perkiraan ketika mencapai ambang tampilan. Pemindaian itu sendiri hanya membaca data.
 
 ## Kompilasi dari kode sumber
 
@@ -45,10 +59,10 @@ cargo build --locked --release
 cargo test --locked --release
 ```
 
-Berkas yang dapat dijalankan dihasilkan di `target/release/diskscope.exe`. Untuk target GNU, instal juga assembler MinGW-w64 yang kompatibel.
+Berkas yang dapat dijalankan dihasilkan di `target/release/rustsizesniffer.exe`. Untuk target GNU, instal juga assembler MinGW-w64 yang kompatibel.
 
 ## Tentang proyek
 
 Antarmukanya terinspirasi oleh SpaceSniffer dan TDP x-Ray Lite. Sebagian besar kode dihasilkan oleh AI.
 
-[Panduan pengguna lengkap](使用說明.txt) · [Lisensi proyek](LICENSE.md) · [Pemberitahuan pihak ketiga](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
+[Panduan pengguna lengkap](使用說明.txt) · [Lisensi proyek](LICENSE.md) · [Pemberitahuan pihak ketiga](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)

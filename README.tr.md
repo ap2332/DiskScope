@@ -1,18 +1,32 @@
-# DiskScope
+<h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · **Türkçe**
 
-DiskScope, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidir. Etkileşimli ağaç haritası dosya ve klasörlerin boyutunu gösterir, böylece en çok yer kaplayan öğeleri bulmak kolaylaşır.
+RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidir. Etkileşimli ağaç haritası dosya ve klasörlerin boyutunu gösterir, böylece en çok yer kaplayan öğeleri bulmak kolaylaşır.
 
-<img width="1917" height="1020" alt="DiskScope ekran görüntüsü" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+[**RustSizeSniffer 1.0.0’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
-[**DiskScope 0.12.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
+Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. Diğer durumlarda klasörler otomatik olarak taranır. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+
+[Önceki bir testte](BENCHMARK.md) komut satırı taraması, SpaceSniffer ile tarama ve kaydetme süresinin yaklaşık 1/40’ı kadar sürdü.
+
+### Windows SmartScreen uygulamayı engellerse
+
+**Ek bilgi** → **Yine de çalıştır** seçeneklerine tıklayın.
+
+Uygulama dijital olarak imzalanmadı. Yıllık yaklaşık 10.000 Tayvan doları tutarındaki imza ücretini karşılayamıyorum.
+
+**Güvenlik** Çalıştırmadan önce dosyayı [resmî GitHub sürümlerinden](https://github.com/ap2332/RustSizeSniffer/releases/latest) indirdiğinizi doğrulayın.
+
+Anlayışınız ve desteğiniz için teşekkürler!
+
+![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Hızlı başlangıç
 
-Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. DiskScope destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
+Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. RustSizeSniffer destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `DiskScope-0.12.0.exe` dosyasını açın.
+1. `RustSizeSniffer-1.0.0.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 
@@ -34,7 +48,7 @@ Yol menüsü, tarama kökünden geçerli klasöre kadar her düzey için bir ad 
 | Ada göre filtreleme | Geçerli düzeydeki öğeleri filtreler. |
 | Öğeye sağ tıklama | Öğeyi Dosya Gezgini’nde gösterin, tam yolunu kopyalayın veya onaydan sonra Geri Dönüşüm Kutusu’na taşıyın. |
 
-Boş ve okunamayan alanlar tek seçenekle tüm düzeylerde gösterilir. **Filtre** ikinci satırı açar. Enter ile kapatın veya × ile temizleyin. **Hakkında ve lisanslar** sağ alttadır. Okunmamış alan, gösterim eşiğine ulaştığında tahmin olarak görüntülenir. Taramanın kendisi salt okunurdur.
+Boş ve okunamayan alanlar tek seçenekle dallar genişletilse bile genel derinlik sınırına kadar gösterilir. **Filtre** ikinci satırı açar. Enter ile kapatın veya × ile temizleyin. **Hakkında ve lisanslar** sağ alttadır. Okunmamış alan, gösterim eşiğine ulaştığında tahmin olarak görüntülenir. Taramanın kendisi salt okunurdur.
 
 ## Kaynaktan derleme
 
@@ -45,10 +59,10 @@ cargo build --locked --release
 cargo test --locked --release
 ```
 
-Çalıştırılabilir dosya `target/release/diskscope.exe` konumunda oluşturulur. GNU hedefi için uyumlu bir MinGW-w64 birleştiricisi de kurun.
+Çalıştırılabilir dosya `target/release/rustsizesniffer.exe` konumunda oluşturulur. GNU hedefi için uyumlu bir MinGW-w64 birleştiricisi de kurun.
 
 ## Proje hakkında
 
 Arayüz SpaceSniffer ve TDP x-Ray Lite’tan esinlenmiştir. Kodun çoğu yapay zekâ ile üretilmiştir.
 
-[Tam kullanım kılavuzu](使用說明.txt) · [Proje lisansı](LICENSE.md) · [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
+[Tam kullanım kılavuzu](使用說明.txt) · [Proje lisansı](LICENSE.md) · [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)

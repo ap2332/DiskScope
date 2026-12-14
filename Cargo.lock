@@ -664,16 +664,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "diskscope"
-version = "0.12.0"
-dependencies = [
- "eframe",
- "fs4",
- "raw-window-handle",
- "windows",
-]
-
-[[package]]
 name = "dispatch"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2270,6 +2260,17 @@ dependencies = [
  "libc",
  "linux-raw-sys 0.12.1",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "rustsizesniffer"
+version = "1.0.0"
+dependencies = [
+ "eframe",
+ "fs4",
+ "image",
+ "raw-window-handle",
+ "windows",
 ]
 
 [[package]]

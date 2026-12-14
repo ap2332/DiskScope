@@ -1,18 +1,32 @@
-# DiskScope
+<h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **日本語** · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-DiskScope は Rust で開発した Windows 向けディスク容量分析ツールです。インタラクティブなツリーマップにファイルやフォルダーのサイズを表示し、容量を多く使っている項目を簡単に見つけられます。
+RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析ツールです。インタラクティブなツリーマップにファイルやフォルダーのサイズを表示し、容量を多く使っている項目を簡単に見つけられます。
 
-<img width="1917" height="1020" alt="DiskScope のスクリーンショット" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+[**RustSizeSniffer 1.0.0 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
-[**DiskScope 0.12.0 をダウンロード（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
+十分な権限で NTFS ドライブ全体をスキャンすると、マスターファイルテーブル（MFT）を読み取ります。それ以外は自動でフォルダーを走査します。 **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+
+[過去のテスト](BENCHMARK.md)では、コマンドラインスキャンの所要時間は SpaceSniffer でスキャンして保存する時間の約 40 分の 1 でした。
+
+### Windows SmartScreen でアプリを開けない場合
+
+「詳細情報」→「実行」を選択します。
+
+このアプリは未署名です。年間約 10,000 台湾ドルの署名費用を負担できないためです。
+
+**安全のために** 実行前に、[公式 GitHub Releases](https://github.com/ap2332/RustSizeSniffer/releases/latest) からダウンロードしたファイルであることを確認してください。
+
+ご理解とご支援に感謝します。
+
+![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## クイックスタート
 
 ツールバー左端のメニューで15言語を切り替えられます。初回は対応する Windows の表示言語が使われ、変更すると選択が保存されます。
 
-1. `DiskScope-0.12.0.exe` を開きます。
+1. `RustSizeSniffer-1.0.0.exe` を開きます。
 2. ツールバーの **スキャン先を選択…**をクリックします。
 3. ドライブまたはフォルダーを選び、**スキャン**をクリックします。
 
@@ -34,7 +48,7 @@ DiskScope は Rust で開発した Windows 向けディスク容量分析ツー�
 | 名前で絞り込む | 現在の階層にある項目を絞り込みます。 |
 | 項目を右クリック | エクスプローラーで表示、フルパスのコピー、確認後のごみ箱への移動ができます。 |
 
-空き容量と未読込領域は一括で切り替え、全階層にまたがって表示します。**絞り込み** で2行目を開き、Enter で閉じ、× で入力を消去します。右下の **情報とライセンス** からライセンスを確認できます。 未読み取り領域が表示しきい値に達すると、推定値で表示されます。スキャン自体は読み取り専用です。
+空き容量と未読込領域は一括で切り替え、個別の展開にかかわらず全体設定の階層まで表示します。**絞り込み** で2行目を開き、Enter で閉じ、× で入力を消去します。右下の **情報とライセンス** からライセンスを確認できます。 未読み取り領域が表示しきい値に達すると、推定値で表示されます。スキャン自体は読み取り専用です。
 
 ## ソースからビルド
 
@@ -45,10 +59,10 @@ cargo build --locked --release
 cargo test --locked --release
 ```
 
-実行ファイルは `target/release/diskscope.exe` に生成されます。GNU ターゲットを使う場合は、互換性のある MinGW-w64 アセンブラーも用意してください。
+実行ファイルは `target/release/rustsizesniffer.exe` に生成されます。GNU ターゲットを使う場合は、互換性のある MinGW-w64 アセンブラーも用意してください。
 
 ## プロジェクトについて
 
 インターフェイスは SpaceSniffer と TDP x-Ray Lite に着想を得ています。コードの大半は AI で生成しました。
 
-[詳しい使い方](使用說明.txt) · [プロジェクトのライセンス](LICENSE.md) · [サードパーティーのライセンス](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
+[詳しい使い方](使用說明.txt) · [プロジェクトのライセンス](LICENSE.md) · [サードパーティーのライセンス](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)

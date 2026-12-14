@@ -1,18 +1,32 @@
-# DiskScope
+<h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · **Tiếng Việt** · [Türkçe](README.tr.md)
 
-DiskScope là công cụ phân tích dung lượng đĩa trên Windows được viết bằng Rust. Sơ đồ cây tương tác hiển thị kích thước của tệp và thư mục, giúp dễ tìm ra mục chiếm nhiều dung lượng nhất.
+RustSizeSniffer là công cụ phân tích dung lượng đĩa trên Windows được viết bằng Rust. Sơ đồ cây tương tác hiển thị kích thước của tệp và thư mục, giúp dễ tìm ra mục chiếm nhiều dung lượng nhất.
 
-<img width="1917" height="1020" alt="Ảnh chụp màn hình DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+[**Tải RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
-[**Tải DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
+Khi có đủ quyền, ứng dụng đọc bảng tệp chính (MFT) khi quét toàn bộ ổ NTFS. Trong các trường hợp khác, ứng dụng tự động duyệt thư mục. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+
+Trong [thử nghiệm trước đây](BENCHMARK.md), quá trình quét bằng dòng lệnh mất khoảng 1/40 thời gian SpaceSniffer cần để quét và lưu kết quả.
+
+### Nếu Windows SmartScreen chặn ứng dụng
+
+Chọn **Thông tin thêm** → **Vẫn chạy**.
+
+Ứng dụng chưa có chữ ký số. Tôi không đủ khả năng chi trả phí ký khoảng 10.000 Đài tệ mỗi năm.
+
+**Bảo mật** Trước khi chạy, hãy xác nhận bạn đã tải tệp từ [trang phát hành chính thức trên GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
+
+Cảm ơn bạn đã thông cảm và ủng hộ!
+
+![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Bắt đầu nhanh
 
-Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. DiskScope dùng ngôn ngữ hiển thị của Windows nếu được hỗ trợ và ghi nhớ lựa chọn của bạn.
+Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. RustSizeSniffer dùng ngôn ngữ hiển thị của Windows nếu được hỗ trợ và ghi nhớ lựa chọn của bạn.
 
-1. Mở `DiskScope-0.12.0.exe`.
+1. Mở `RustSizeSniffer-1.0.0.exe`.
 2. Trên thanh công cụ, nhấp **Chọn vị trí…**.
 3. Chọn ổ đĩa hoặc thư mục, rồi nhấp **Quét**.
 
@@ -34,7 +48,7 @@ Menu đường dẫn hiển thị một tên mỗi cấp từ gốc quét đến
 | Lọc theo tên | Lọc các mục ở cấp hiện tại. |
 | Nhấp chuột phải vào một mục | Mở vị trí mục trong File Explorer, sao chép đường dẫn đầy đủ hoặc xác nhận để chuyển vào Thùng rác. |
 
-Một tùy chọn hiển thị dung lượng trống và chưa đọc trên mọi cấp. **Lọc** mở hàng thứ hai. Nhấn Enter để thu gọn hoặc × để xóa. **Giới thiệu và giấy phép** nằm ở góc dưới bên phải. Khi đạt ngưỡng hiển thị, dung lượng chưa đọc được trình bày dưới dạng ước tính. Quá trình quét chỉ đọc dữ liệu.
+Một tùy chọn hiển thị dung lượng trống và chưa đọc đến độ sâu chung, kể cả khi mở rộng riêng một nhánh. **Lọc** mở hàng thứ hai. Nhấn Enter để thu gọn hoặc × để xóa. **Giới thiệu và giấy phép** nằm ở góc dưới bên phải. Khi đạt ngưỡng hiển thị, dung lượng chưa đọc được trình bày dưới dạng ước tính. Quá trình quét chỉ đọc dữ liệu.
 
 ## Biên dịch từ mã nguồn
 
@@ -45,10 +59,10 @@ cargo build --locked --release
 cargo test --locked --release
 ```
 
-Tệp thực thi được tạo ở `target/release/diskscope.exe`. Nếu dùng đích GNU, hãy cài thêm trình hợp dịch MinGW-w64 tương thích.
+Tệp thực thi được tạo ở `target/release/rustsizesniffer.exe`. Nếu dùng đích GNU, hãy cài thêm trình hợp dịch MinGW-w64 tương thích.
 
 ## Giới thiệu dự án
 
 Giao diện lấy cảm hứng từ SpaceSniffer và TDP x-Ray Lite. Phần lớn mã do AI tạo.
 
-[Hướng dẫn sử dụng đầy đủ](使用說明.txt) · [Giấy phép dự án](LICENSE.md) · [Thông báo của bên thứ ba](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
+[Hướng dẫn sử dụng đầy đủ](使用說明.txt) · [Giấy phép dự án](LICENSE.md) · [Thông báo của bên thứ ba](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)

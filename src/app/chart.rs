@@ -1,7 +1,10 @@
 use super::*;
 
-impl DiskScope {
+impl RustSizeSniffer {
     pub(super) fn chart(&mut self, ui: &mut egui::Ui) {
+        self.draw_chart(ui, egui::emath::TSTransform::IDENTITY);
+    }
+    pub(super) fn draw_chart(&mut self, ui: &mut egui::Ui, transform: egui::emath::TSTransform) {
         let Some(tree) = &self.tree else {
             empty(
                 ui,
@@ -53,12 +56,14 @@ impl DiskScope {
             );
             return;
         }
-        let pointer = ui.input(|input| input.pointer.hover_pos());
+        let pointer = ui
+            .input(|input| input.pointer.hover_pos())
+            .map(|pos| transform.inverse() * pos);
 
         let hit = ui.interact(area, ui.id().with("treemap"), Sense::click());
 
         let hovered = if self.view == View::Sunburst {
-            let chart = sunburst::Chart::new(area, tiles);
+            let chart = sunburst::Chart::new(area, tiles, self.layers);
             let hovered = pointer.and_then(|pos| chart.hit(tiles, pos));
             let center = pointer.is_some_and(|pos| chart.in_hub(pos));
             chart.draw(&painter, tree, self.current, tiles, hovered, self.selected);

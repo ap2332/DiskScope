@@ -1,4 +1,4 @@
-use diskscope::i18n::tr;
+use rustsizesniffer::i18n::tr;
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
 use std::{
@@ -174,42 +174,6 @@ pub fn reveal(path: &Path) -> io::Result<()> {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn rejects_drive_root_and_replacement() {
-        let directory =
-            std::env::temp_dir().join(format!("diskscope-identity-{}", std::process::id()));
-        std::fs::create_dir(&directory).unwrap();
-        let sample = directory.join("synthetic.txt");
-        std::fs::write(&sample, b"first").unwrap();
-        let root = directory.ancestors().last().unwrap();
-        assert!(Target::inspect(root.to_owned(), true).is_err());
-        let target = Target::inspect(sample.clone(), false).unwrap();
-        std::fs::write(&sample, b"a different payload").unwrap();
-        assert!(target.recycle(None).is_err());
-        assert!(sample.exists());
-    }
-
-    #[cfg(windows)]
-    #[test]
-    #[ignore = "Moves a synthetic temporary file to the Windows Recycle Bin"]
-    fn sends_synthetic_file_to_recycle_bin() {
-        let directory =
-            std::env::temp_dir().join(format!("diskscope-recycle-{}", std::process::id()));
-        std::fs::create_dir(&directory).unwrap();
-        let sample = directory.join("diskscope-synthetic-probe.txt");
-        std::fs::write(&sample, b"Generated test data").unwrap();
-        Target::inspect(sample.clone(), false)
-            .unwrap()
-            .recycle(None)
-            .unwrap();
-        assert!(!sample.exists());
-    }
-}
-
 #[cfg(windows)]
 #[allow(unsafe_code)]
 pub fn choose_folder(owner: Option<isize>) -> Result<Option<PathBuf>, String> {
@@ -304,5 +268,41 @@ pub fn system_language() -> &'static str {
     #[cfg(not(windows))]
     {
         "en"
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rejects_drive_root_and_replacement() {
+        let directory =
+            std::env::temp_dir().join(format!("rustsizesniffer-identity-{}", std::process::id()));
+        std::fs::create_dir(&directory).unwrap();
+        let sample = directory.join("synthetic.txt");
+        std::fs::write(&sample, b"first").unwrap();
+        let root = directory.ancestors().last().unwrap();
+        assert!(Target::inspect(root.to_owned(), true).is_err());
+        let target = Target::inspect(sample.clone(), false).unwrap();
+        std::fs::write(&sample, b"a different payload").unwrap();
+        assert!(target.recycle(None).is_err());
+        assert!(sample.exists());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    #[ignore = "Moves a synthetic temporary file to the Windows Recycle Bin"]
+    fn sends_synthetic_file_to_recycle_bin() {
+        let directory =
+            std::env::temp_dir().join(format!("rustsizesniffer-recycle-{}", std::process::id()));
+        std::fs::create_dir(&directory).unwrap();
+        let sample = directory.join("rustsizesniffer-synthetic-probe.txt");
+        std::fs::write(&sample, b"Generated test data").unwrap();
+        Target::inspect(sample.clone(), false)
+            .unwrap()
+            .recycle(None)
+            .unwrap();
+        assert!(!sample.exists());
     }
 }

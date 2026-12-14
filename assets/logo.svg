@@ -1,0 +1,29 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2070 640" width="2070" height="640" role="img" aria-labelledby="title">
+  <title id="title">RustSizeSniffer</title>
+  <rect width="2070" height="640" rx="54" fill="#fff"/>
+  <g transform="translate(36 32) scale(4.5)" fill="#1f1f1f">
+    <path d="M4 101V24l9-9h38l12 12h40l9 9v6H21L9.2 101Z"/>
+    <g transform="matrix(1 0 -.2 1 28 49)">
+      <path fill="#f66327" d="M0 0h43v64H0Z"/>
+      <path d="M50 0h46v26H50zm0 33h25v31H50zm32 0h14v24l-7 7h-7Z"/>
+    </g>
+  </g>
+  <!-- Outlines of the supplied BBH Bartle wordmark. -->
+  <g fill="#202020" transform="translate(612 62)">
+    <path id="r" fill-rule="evenodd" d="M16.5 25H166C187 25 199.5 35 199.5 51C199.5 65 191 73 175.5 75V78C193 79 202.5 88 202.5 103V130H154V105C154 101 152 98.5 147 98.5H63V130H16.5ZM63 57V70H145C153 70 153 57 145 57Z"/>
+    <path d="M213 25H259.5V71Q259.5 98 306 98T352.5 71V25H399V71Q399 132.5 306 132.5T213 71Z"/>
+    <path id="s" d="M10 296.5L24 272Q61 287 116 287C139 287 147.5 286 147.5 282C147.5 270 13.5 291 13.5 240C13.5 215 41 203.5 93 203.5Q149 203.5 194 219L180 244Q140 230 88 230C69 230 62 231.5 62 235C62 248 196 224 196 276C196 301 167 313.5 114 313.5Q58 313.5 10 296.5Z"/>
+    <use xlink:href="#s" x="397" y="-181"/>
+    <path d="M596 25H782.5V60H712.5V130H666V60H596Z"/>
+    <path id="i" d="M206 206H392V241H322V276H392V311H206V276H275.5V241H206Z"/>
+    <path d="M407.5 206H586.5V235L489 278H589.5V311H402V282L500 239H407.5Z"/>
+    <path id="e" d="M603 206H789V236H649.5V245.5H773V271.5H649.5V281H789V311H603Z"/>
+    <use xlink:href="#s" y="181"/>
+    <path d="M208 387H254L347.5 445V387H394V492H348L254.5 434V492H208Z"/>
+    <use xlink:href="#i" x="203.5" y="181"/>
+    <path id="f" d="M610 387H796V422H656.5V434H780V466H656.5V492H610Z"/>
+    <use xlink:href="#f" x="197.5"/>
+    <use xlink:href="#e" x="402.5" y="181"/>
+    <use xlink:href="#r" x="1189.5" y="362"/>
+  </g>
+</svg>

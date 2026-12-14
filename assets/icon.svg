@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">RustSizeSniffer — Folder map</title>
+  <path fill="#1f1f1f" d="M4 101V24l9-9h38l12 12h40l9 9v6H21L9.2 101Z"/>
+  <g transform="matrix(1 0 -.2 1 28 49)">
+    <path fill="#f66327" d="M0 0h43v64H0Z"/>
+    <path fill="#1f1f1f" d="M50 0h46v26H50zm0 33h25v31H50zm32 0h14v24l-7 7h-7Z"/>
+  </g>
+</svg>

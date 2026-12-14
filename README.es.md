@@ -1,18 +1,32 @@
-# DiskScope
+<h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · **Español** · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-DiskScope es un analizador de espacio en disco para Windows escrito en Rust. Su mapa de árbol interactivo muestra el tamaño de archivos y carpetas para localizar lo que más espacio ocupa.
+RustSizeSniffer es un analizador de espacio en disco para Windows escrito en Rust. Su mapa de árbol interactivo muestra el tamaño de archivos y carpetas para localizar lo que más espacio ocupa.
 
-<img width="1917" height="1020" alt="Captura de DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+[**Descargar RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
-[**Descargar DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
+Al analizar una unidad NTFS completa con permisos suficientes, se lee la tabla maestra de archivos (MFT). En los demás casos se recorren automáticamente las carpetas. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+
+En una [prueba anterior](BENCHMARK.md), el análisis por línea de comandos tardó aproximadamente 1/40 del tiempo que empleó SpaceSniffer en analizar y guardar los resultados.
+
+### Si Windows SmartScreen impide abrir la aplicación
+
+Selecciona **Más información** → **Ejecutar de todas formas**.
+
+La aplicación no tiene firma digital. No puedo asumir el coste anual de unos 10 000 dólares taiwaneses.
+
+**Seguridad** Antes de ejecutar el archivo, comprueba que procede de las [versiones oficiales de GitHub](https://github.com/ap2332/RustSizeSniffer/releases/latest).
+
+¡Gracias por tu comprensión y apoyo!
+
+![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## Inicio rápido
 
-El primer menú de la barra permite elegir entre 15 idiomas. DiskScope usa el idioma de Windows si está disponible y recuerda tu elección.
+El primer menú de la barra permite elegir entre 15 idiomas. RustSizeSniffer usa el idioma de Windows si está disponible y recuerda tu elección.
 
-1. Abre `DiskScope-0.12.0.exe`.
+1. Abre `RustSizeSniffer-1.0.0.exe`.
 2. En la barra de herramientas, haz clic en **Elegir ubicación…**.
 3. Selecciona una unidad o carpeta y haz clic en **Analizar**.
 
@@ -34,7 +48,7 @@ El menú de ruta muestra un nombre por nivel desde la raíz del análisis hasta 
 | Filtrar por nombre | Filtra los elementos del nivel actual. |
 | Clic derecho en un elemento | Localízalo en el Explorador de archivos, copia su ruta completa o envíalo a la Papelera de reciclaje tras confirmarlo. |
 
-Un solo control muestra el espacio libre y sin leer en todos los niveles. Pulsa **Filtrar** para abrir una segunda fila, Enter para cerrarla o × para borrar el filtro. **Acerca de y licencias** está abajo a la derecha. Si el espacio sin leer alcanza el umbral de visualización, se muestra como estimación. El análisis solo lee datos.
+Un solo control muestra el espacio libre y sin leer hasta la profundidad global, sin incluir los niveles expandidos localmente. Pulsa **Filtrar** para abrir una segunda fila, Enter para cerrarla o × para borrar el filtro. **Acerca de y licencias** está abajo a la derecha. Si el espacio sin leer alcanza el umbral de visualización, se muestra como estimación. El análisis solo lee datos.
 
 ## Compilar desde el código fuente
 
@@ -45,10 +59,10 @@ cargo build --locked --release
 cargo test --locked --release
 ```
 
-El ejecutable queda en `target/release/diskscope.exe`. Para un destino GNU, instala también un ensamblador MinGW-w64 compatible.
+El ejecutable queda en `target/release/rustsizesniffer.exe`. Para un destino GNU, instala también un ensamblador MinGW-w64 compatible.
 
 ## Acerca del proyecto
 
 La interfaz está inspirada en SpaceSniffer y TDP x-Ray Lite. La mayor parte del código se generó con IA.
 
-[Guía completa](使用說明.txt) · [Licencia del proyecto](LICENSE.md) · [Avisos de terceros](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
+[Guía completa](使用說明.txt) · [Licencia del proyecto](LICENSE.md) · [Avisos de terceros](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)

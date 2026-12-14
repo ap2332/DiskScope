@@ -1,8 +1,8 @@
-# DiskScope fonts
+# RustSizeSniffer fonts
 
-DiskScope bundles [Google Sans](https://fonts.google.com/specimen/Google+Sans) as its primary UI font. The [original variable font](https://github.com/google/fonts/tree/main/ofl/googlesans) is included unchanged under the [SIL Open Font License 1.1](GoogleSans-OFL.txt).
+RustSizeSniffer bundles [Google Sans](https://fonts.google.com/specimen/Google+Sans) as its primary UI font. The [original variable font](https://github.com/google/fonts/tree/main/ofl/googlesans) is included unchanged under the [SIL Open Font License 1.1](GoogleSans-OFL.txt).
 
-For characters missing from the primary font, DiskScope also uses installed Windows fonts and offline UI subsets served by the Google Fonts CSS API using the `text` parameter.
+For characters missing from the primary font, RustSizeSniffer also uses installed Windows fonts and offline UI subsets served by the Google Fonts CSS API using the `text` parameter.
 
 | Family | License |
 | --- | --- |
@@ -14,4 +14,6 @@ For characters missing from the primary font, DiskScope also uses installed Wind
 
 The app makes no network requests for fonts. Open **About & licenses** at the bottom right for license texts. File names containing characters beyond the bundled coverage depend on installed fonts.
 
-When changing translations, run `cargo test --locked --release --bin diskscope fonts_cover` to check the labels with and without system fonts.
+When changing translations, run `cargo test --locked --release --bin rustsizesniffer fonts_cover` to check the labels with and without system fonts.
+
+The wordmark uses [BBH Bartle](https://fonts.google.com/specimen/BBH+Bartle) ([OFL 1.1](BBHBartle-OFL.txt)). Only the rendered wordmark is included.

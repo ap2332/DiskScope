@@ -7,6 +7,7 @@ pub(super) struct Chart {
     hub: f32,
     radius: f32,
     pitch: f32,
+    space_radius: f32,
     legend: Vec<(usize, Rect)>,
     total: u64,
 }
@@ -62,7 +63,7 @@ fn text(p: &Painter, at: Pos2, width: f32, size: f32, s: String, color: Color32)
 }
 
 impl Chart {
-    pub(super) fn new(area: Rect, tiles: &[Tile]) -> Self {
+    pub(super) fn new(area: Rect, tiles: &[Tile], layers: usize) -> Self {
         let side = if area.width() - area.height() > 260.0 {
             (area.width() * 0.27).clamp(245.0, 360.0)
         } else {
@@ -93,6 +94,7 @@ impl Chart {
             hub,
             radius,
             pitch,
+            space_radius: hub + pitch * layers.min(levels) as f32,
             legend,
             total,
         }
@@ -105,7 +107,7 @@ impl Chart {
     fn radii(&self, t: &Tile) -> (f32, f32) {
         let inner = self.hub + self.pitch * t.depth as f32;
         let outer = if matches!(t.space, Some(SpaceKind::Free | SpaceKind::Unread)) {
-            self.radius
+            self.space_radius
         } else {
             inner + self.pitch
         };
@@ -205,7 +207,7 @@ impl Chart {
             (label(tree, t), t.bytes, self.percentage(t.bytes))
         } else {
             (
-                DiskScope::folder_label(tree, current),
+                RustSizeSniffer::folder_label(tree, current),
                 self.total,
                 if current == 0 {
                     "100%".into()
@@ -273,7 +275,7 @@ mod tests {
     use super::*;
     #[test]
     fn rounding_does_not_hide_nonzero_shares() {
-        let mut chart = Chart::new(Rect::from_min_size(Pos2::ZERO, vec2(500., 500.)), &[]);
+        let mut chart = Chart::new(Rect::from_min_size(Pos2::ZERO, vec2(500., 500.)), &[], 3);
         chart.total = 10000;
         assert_eq!(chart.percentage(9999), ">99.9%");
         assert_eq!(chart.percentage(1), "<0.1%");
@@ -296,7 +298,17 @@ mod tests {
             tile(Some(SpaceKind::Unread), 0, 1., 2.),
             tile(None, 2, 2., TAU),
         ];
-        let chart = Chart::new(area, &tiles);
+        let chart = Chart::new(area, &tiles, 3);
+        let local = Chart::new(area, &tiles, 2);
+        for angle in [0.5, 1.5] {
+            assert_eq!(
+                local.hit(
+                    &tiles,
+                    local.center + direction(angle) * (local.hub + 2.5 * local.pitch)
+                ),
+                None
+            );
+        }
         for (i, angle) in [0.5, 1.5].into_iter().enumerate() {
             for level in 0..3 {
                 let point = chart.center

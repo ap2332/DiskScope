@@ -1,18 +1,32 @@
-# DiskScope
+<h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · **한국어** · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-DiskScope는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니다. 대화형 트리맵에 파일과 폴더의 크기를 표시하여 공간을 많이 차지하는 항목을 쉽게 찾을 수 있습니다.
+RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니다. 대화형 트리맵에 파일과 폴더의 크기를 표시하여 공간을 많이 차지하는 항목을 쉽게 찾을 수 있습니다.
 
-<img width="1917" height="1020" alt="DiskScope 스크린샷" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
+[**RustSizeSniffer 1.0.0 내려받기(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
 
-[**DiskScope 0.12.0 내려받기(Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
+권한이 있으면 NTFS 드라이브 전체 검사 시 마스터 파일 테이블(MFT)을 읽습니다. 그 외에는 자동으로 디렉터리를 탐색합니다. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+
+[이전 테스트](BENCHMARK.md)에서 명령줄 검사 시간은 SpaceSniffer의 검사 및 저장 시간의 약 1/40이었습니다.
+
+### Windows SmartScreen이 앱 실행을 차단하는 경우
+
+‘추가 정보’ → ‘실행’을 선택하세요.
+
+앱에 디지털 서명이 없습니다. 매년 약 10,000 대만 달러의 서명 비용을 감당하기 어렵습니다.
+
+**보안 안내** 실행 전에 [공식 GitHub 릴리스](https://github.com/ap2332/RustSizeSniffer/releases/latest)에서 받은 파일인지 확인하세요.
+
+이해와 지원에 감사드립니다!
+
+![RustSizeSniffer 1.0.0](assets/sunburst.png)
 
 ## 빠른 시작
 
 도구 모음 왼쪽 메뉴에서 15개 언어 중 하나를 선택하세요. 처음에는 지원되는 Windows 표시 언어를 사용하며 이후에는 선택한 언어를 기억합니다.
 
-1. `DiskScope-0.12.0.exe`를 엽니다.
+1. `RustSizeSniffer-1.0.0.exe`를 엽니다.
 2. 도구 모음에서 **검사 위치 선택…**을 클릭합니다.
 3. 드라이브나 폴더를 선택한 뒤 **검사**을 클릭합니다.
 
@@ -34,7 +48,7 @@ DiskScope는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니�
 | 이름으로 필터링 | 현재 단계의 항목을 필터링합니다. |
 | 항목을 마우스 오른쪽 버튼으로 클릭 | 파일 탐색기에서 위치를 열거나 전체 경로를 복사할 수 있으며, 확인 후 휴지통으로 보낼 수 있습니다. |
 
-여유 공간과 미확인 공간은 하나의 옵션으로 모든 단계에 걸쳐 표시됩니다. **필터**로 두 번째 줄을 열고 Enter로 접거나 ×로 지우세요. 오른쪽 아래에 **정보 및 라이선스**가 있습니다. 읽지 못한 공간이 표시 기준에 도달하면 추정치로 표시합니다. 스캔 자체는 읽기 전용입니다.
+여유 공간과 미확인 공간은 하나의 옵션으로 개별 확장과 관계없이 전체 설정 깊이까지만 표시됩니다. **필터**로 두 번째 줄을 열고 Enter로 접거나 ×로 지우세요. 오른쪽 아래에 **정보 및 라이선스**가 있습니다. 읽지 못한 공간이 표시 기준에 도달하면 추정치로 표시합니다. 스캔 자체는 읽기 전용입니다.
 
 ## 소스에서 빌드
 
@@ -45,10 +59,10 @@ cargo build --locked --release
 cargo test --locked --release
 ```
 
-실행 파일은 `target/release/diskscope.exe`에 생성됩니다. GNU 대상을 사용할 경우 호환되는 MinGW-w64 어셈블러도 준비하세요.
+실행 파일은 `target/release/rustsizesniffer.exe`에 생성됩니다. GNU 대상을 사용할 경우 호환되는 MinGW-w64 어셈블러도 준비하세요.
 
 ## 프로젝트 소개
 
 인터페이스는 SpaceSniffer와 TDP x-Ray Lite에서 영감을 받았습니다. 코드의 대부분은 AI로 생성했습니다.
 
-[전체 사용 설명서](使用說明.txt) · [프로젝트 라이선스](LICENSE.md) · [타사 라이선스 고지](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
+[전체 사용 설명서](使用說明.txt) · [프로젝트 라이선스](LICENSE.md) · [타사 라이선스 고지](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)

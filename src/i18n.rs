@@ -1022,7 +1022,7 @@ impl Language {
         } else {
             self.title
         };
-        format!("DiskScope · {title}")
+        format!("RustSizeSniffer · {title}")
     }
 }
 pub fn tr() -> &'static Language {
@@ -1032,7 +1032,9 @@ pub fn tr() -> &'static Language {
 fn preference() -> std::io::Result<PathBuf> {
     let base =
         std::env::var_os("LOCALAPPDATA").ok_or_else(|| std::io::Error::other("LOCALAPPDATA"))?;
-    Ok(PathBuf::from(base).join("DiskScope").join("language.txt"))
+    Ok(PathBuf::from(base)
+        .join("RustSizeSniffer")
+        .join("language.txt"))
 }
 
 fn resolve(saved: Option<&str>, system: &str) -> usize {
@@ -1045,7 +1047,22 @@ fn resolve(saved: Option<&str>, system: &str) -> usize {
 }
 
 pub fn init(system: &str) {
-    let saved = preference().and_then(std::fs::read_to_string).ok();
+    let saved = preference()
+        .and_then(|path| {
+            std::fs::read_to_string(&path).or_else(|err| {
+                if err.kind() != std::io::ErrorKind::NotFound {
+                    return Err(err);
+                }
+                std::fs::read_to_string(
+                    path.parent()
+                        .unwrap()
+                        .parent()
+                        .unwrap()
+                        .join("DiskScope/language.txt"),
+                )
+            })
+        })
+        .ok();
     INDEX.store(resolve(saved.as_deref(), system), Ordering::Relaxed);
 }
 

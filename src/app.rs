@@ -1,4 +1,4 @@
-use diskscope::i18n::tr;
+use rustsizesniffer::i18n::tr;
 mod chart;
 mod sunburst;
 
@@ -11,8 +11,8 @@ use std::{
 
 use crate::map::{self, SpaceKind, SpaceTile, Tile};
 use crate::shell::{self, Target};
-use diskscope::scan::{self, Progress, Tree, Volume};
 use eframe::egui::{self, Color32, FontId, Rect, RichText, Sense, Stroke, StrokeKind};
+use rustsizesniffer::scan::{self, Progress, Tree, Volume};
 
 const BASE: Color32 = Color32::from_gray(22);
 const PANEL: Color32 = Color32::from_gray(35);
@@ -31,16 +31,16 @@ struct Job {
 }
 
 enum Notice {
-    Text(fn(&diskscope::i18n::Language) -> &'static str),
-    Error(fn(&diskscope::i18n::Language) -> &'static str, String),
+    Text(fn(&rustsizesniffer::i18n::Language) -> &'static str),
+    Error(fn(&rustsizesniffer::i18n::Language) -> &'static str, String),
     Progress(
-        fn(&diskscope::i18n::Language) -> &'static str,
+        fn(&rustsizesniffer::i18n::Language) -> &'static str,
         [u64; 4],
         Option<u128>,
     ),
 }
 impl Notice {
-    fn render(&self, l: &diskscope::i18n::Language) -> String {
+    fn render(&self, l: &rustsizesniffer::i18n::Language) -> String {
         match self {
             Self::Text(label) => label(l).into(),
             Self::Error(label, detail) => format!("{} · {detail}", label(l)),
@@ -67,11 +67,14 @@ enum View {
     Sunburst,
 }
 
-pub struct DiskScope {
+pub struct RustSizeSniffer {
     root: PathBuf,
     job: Option<Job>,
     tree: Option<Tree>,
     current: usize,
+    used_mft: bool,
+    transition: Option<(std::time::Instant, bool)>,
+    logo: Option<egui::TextureHandle>,
     selected: Option<usize>,
     query: String,
     filter_open: bool,
@@ -92,7 +95,7 @@ pub struct DiskScope {
     layout: Option<(Rect, Vec<SpaceTile>, Vec<Tile>)>,
 }
 
-impl DiskScope {
+impl RustSizeSniffer {
     pub fn new(cc: &eframe::CreationContext<'_>, initial: Option<PathBuf>) -> Self {
         let ctx = &cc.egui_ctx;
         let mut visuals = egui::Visuals::dark();
@@ -118,6 +121,9 @@ impl DiskScope {
             job: None,
             tree: None,
             current: 0,
+            used_mft: false,
+            transition: None,
+            logo: None,
             selected: None,
             query: String::new(),
             filter_open: false,
@@ -172,6 +178,8 @@ impl DiskScope {
         self.context_tile = None;
         self.depth_overrides.clear();
         self.current = 0;
+        self.used_mft = false;
+        self.transition = None;
         self.selected = None;
         self.query.clear();
         self.filter_open = false;
@@ -185,12 +193,14 @@ impl DiskScope {
     fn poll(&mut self, ctx: &egui::Context) {
         let Some(job) = self.job.as_ref() else { return };
         let p = &job.progress;
-        let summary = [
-            p.files.load(Relaxed),
-            p.dirs.load(Relaxed),
-            p.skipped.load(Relaxed),
-            p.errors.load(Relaxed),
-        ];
+        let summary = || {
+            [
+                p.files.load(Relaxed),
+                p.dirs.load(Relaxed),
+                p.skipped.load(Relaxed),
+                p.errors.load(Relaxed),
+            ]
+        };
         let cancelled = p.cancel.load(Relaxed);
         let event = loop {
             match job.receiver.try_recv() {
@@ -207,13 +217,14 @@ impl DiskScope {
         match event {
             Ok(Ok(tree)) if !cancelled => {
                 self.notice =
-                    Notice::Progress(|l| l.complete, summary, Some(tree.elapsed.as_millis()));
+                    Notice::Progress(|l| l.complete, summary(), Some(tree.elapsed.as_millis()));
+                self.used_mft = p.mft.load(Relaxed);
                 self.tree = Some(tree);
                 self.job = None;
                 self.refresh();
             }
             Ok(Ok(_)) => {
-                self.notice = Notice::Progress(|l| l.cancelled, summary, None);
+                self.notice = Notice::Progress(|l| l.cancelled, summary(), None);
                 self.job = None;
                 self.tree = None;
             }
@@ -229,9 +240,9 @@ impl DiskScope {
             }
             Err(mpsc::TryRecvError::Empty) => {
                 self.notice = if cancelled {
-                    Notice::Progress(|l| l.cancelling, summary, None)
+                    Notice::Progress(|l| l.cancelling, summary(), None)
                 } else {
-                    Notice::Progress(|l| l.scanning, summary, None)
+                    Notice::Progress(|l| l.scanning, summary(), None)
                 };
                 if let Some(tree) = p.take_preview() {
                     self.tree = Some(tree);
@@ -270,6 +281,10 @@ impl DiskScope {
         };
         self.selected = Some(id);
         if node.dir {
+            if self.current != id {
+                let up = Self::ancestors(self.tree.as_ref().unwrap(), self.current).contains(&id);
+                self.transition = Some((std::time::Instant::now(), up));
+            }
             self.current = id;
             self.context_tile = None;
             self.depth_overrides.clear();
@@ -675,7 +690,7 @@ impl DiskScope {
     }
 }
 
-impl eframe::App for DiskScope {
+impl eframe::App for RustSizeSniffer {
     fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         self.poll(ctx);
         #[cfg(windows)]
@@ -702,35 +717,45 @@ impl eframe::App for DiskScope {
                 .default_width(560.)
                 .vscroll(true)
                 .show(ctx, |ui| {
-                    ui.heading(concat!("DiskScope ", env!("CARGO_PKG_VERSION")));
+                    // Rasterize once at the physical display resolution, including fractional DPI.
+                    let dpi = ctx.pixels_per_point();
+                    let width = (ui.available_width().clamp(1., 480.) * dpi).round().max(1.) as u32;
+                    if self
+                        .logo
+                        .as_ref()
+                        .is_none_or(|image| image.size()[0] != width as usize)
+                    {
+                        let png = image::load_from_memory(include_bytes!("../assets/logo.png"))
+                            .expect("embedded logo");
+                        let height = (width as f32 * 640. / 2070.).round().max(1.) as u32;
+                        let rgba = png
+                            .resize_exact(width, height, image::imageops::FilterType::Lanczos3)
+                            .into_rgba8();
+                        self.logo = Some(ctx.load_texture(
+                            "brand",
+                            egui::ColorImage::from_rgba_unmultiplied(
+                                [width as usize, height as usize],
+                                &rgba,
+                            ),
+                            egui::TextureOptions::LINEAR,
+                        ));
+                    }
+                    if let Some(image) = &self.logo {
+                        ui.image((image.id(), image.size_vec2() / dpi));
+                    }
+                    ui.heading(concat!("RustSizeSniffer ", env!("CARGO_PKG_VERSION")));
                     ui.label("ap2332 · Codex");
-                    ui.hyperlink("https://github.com/ap2332/DiskScope");
-                    ui.hyperlink_to(
-                        tr().third_party,
-                        concat!(
-                            "https://github.com/ap2332/DiskScope/blob/v",
-                            env!("CARGO_PKG_VERSION"),
-                            "/THIRD-PARTY-NOTICES.txt"
-                        ),
-                    );
+                    ui.hyperlink("https://github.com/ap2332/RustSizeSniffer");
                     ui.separator();
                     for (family, license) in [
                         (
-                            "DiskScope · Apache 2.0 + No Attribution",
+                            "RustSizeSniffer · Apache 2.0 + No Attribution",
                             include_str!("../LICENSE.md"),
                         ),
-                        ("Google Sans", include_str!("../fonts/GoogleSans-OFL.txt")),
-                        (
-                            "Noto Sans TC / SC / JP / KR",
-                            include_str!("../fonts/notosanstc-OFL.txt"),
-                        ),
-                        (
-                            "Noto Sans Arabic",
-                            include_str!("../fonts/notosansarabic-OFL.txt"),
-                        ),
+                        (tr().third_party, include_str!("../THIRD-PARTY-NOTICES.txt")),
                     ] {
                         ui.collapsing(family, |ui| {
-                            ui.label(license);
+                            ui.add(egui::Label::new(license).wrap().selectable(true));
                         });
                     }
                 });
@@ -743,7 +768,10 @@ impl eframe::App for DiskScope {
                     if ui.button(tr().about).clicked() {
                         self.show_licenses = true;
                     }
-                    let notice = self.notice.render(tr());
+                    let mut notice = self.notice.render(tr());
+                    if self.used_mft {
+                        notice.push_str(" · NTFS MFT");
+                    }
                     ui.allocate_ui_with_layout(
                         egui::vec2(ui.available_width(), ui.spacing().interact_size.y),
                         egui::Layout::left_to_right(egui::Align::Center),
@@ -809,7 +837,7 @@ impl eframe::App for DiskScope {
                                         .selected_text(current.name)
                                         .height(420.0)
                                         .show_ui(ui, |ui| {
-                                            for lang in diskscope::i18n::LANGUAGES {
+                                            for lang in rustsizesniffer::i18n::LANGUAGES {
                                                 if ui
                                                     .selectable_label(
                                                         lang.code == current.code,
@@ -818,7 +846,7 @@ impl eframe::App for DiskScope {
                                                     .clicked()
                                                 {
                                                     if let Err(error) =
-                                                        diskscope::i18n::select(lang.code)
+                                                        rustsizesniffer::i18n::select(lang.code)
                                                     {
                                                         self.notice = Notice::Error(
                                                             |l| l.save_error,
@@ -879,7 +907,25 @@ impl eframe::App for DiskScope {
                 self.breadcrumbs(ui, field_width);
             });
             self.filter_row(ui);
-            self.chart(ui);
+            if let Some((when, up)) = self.transition {
+                let t = (when.elapsed().as_secs_f32() / 0.19).min(1.);
+                let left = (1. - t).powi(3);
+                let center = ui.available_rect_before_wrap().center();
+                let scale = 1. - 0.075 * left;
+                let offset = egui::vec2(0., if up { -10. } else { 10. }) * left;
+                let transform =
+                    egui::emath::TSTransform::new(center.to_vec2() * (1. - scale) + offset, scale);
+                ui.with_visual_transform(transform, |ui| {
+                    ui.set_opacity(1. - 0.45 * left);
+                    self.draw_chart(ui, transform);
+                });
+                if t >= 1. {
+                    self.transition = None;
+                }
+                ctx.request_repaint();
+            } else {
+                self.chart(ui);
+            }
         });
     }
 }
@@ -916,8 +962,8 @@ fn empty(ui: &mut egui::Ui, prompt: &str) {
 
 fn bytes(value: u64) -> String {
     let mut size = value as f64;
-    for unit in ["B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB"] {
-        if size < 1024.0 || unit == "EiB" {
+    for unit in ["B", "KB", "MB", "GB", "TB", "PB", "EB"] {
+        if size < 1024.0 || unit == "EB" {
             if unit == "B" {
                 return format!("{value} B");
             }
@@ -990,12 +1036,12 @@ fn font_definitions(system: Option<&std::path::Path>) -> egui::FontDefinitions {
 #[cfg(test)]
 mod click_tests {
     use super::*;
-    use diskscope::scan::Node;
+    use rustsizesniffer::scan::Node;
 
     #[test]
     fn status_relabels_without_losing_counts() {
         let notice = Notice::Progress(|l| l.complete, [123, 45, 6, 7], Some(89));
-        for lang in diskscope::i18n::LANGUAGES {
+        for lang in rustsizesniffer::i18n::LANGUAGES {
             let status = notice.render(lang);
             assert!(status.starts_with(lang.complete));
             assert!(status.contains(&format!("{} 123", lang.files)));
@@ -1025,8 +1071,8 @@ mod click_tests {
         let _ = ctx.run(Default::default(), |ctx| {
             ctx.fonts(|fonts| {
                 let id = FontId::proportional(13.0);
-                assert!(fonts.has_glyphs(&id, "› · ↑ … <0.1% 0123456789 GiB"));
-                for lang in diskscope::i18n::LANGUAGES {
+                assert!(fonts.has_glyphs(&id, "› · ↑ … <0.1% 0123456789 GB"));
+                for lang in rustsizesniffer::i18n::LANGUAGES {
                     for label in lang.labels() {
                         let missing: String = label
                             .chars()
@@ -1039,8 +1085,19 @@ mod click_tests {
         });
     }
 
-    fn fixture() -> DiskScope {
-        let mut app = DiskScope::with_root("fixture".into());
+    #[test]
+    fn base_1024_and_navigation_direction() {
+        assert_eq!(bytes(1024), "1.0 KB");
+        assert_eq!(bytes(1 << 20), "1.0 MB");
+        assert_eq!(bytes(1 << 30), "1.0 GB");
+        let mut app = fixture();
+        app.enter(1);
+        assert!(!app.transition.unwrap().1);
+        app.enter(0);
+        assert!(app.transition.unwrap().1);
+    }
+    fn fixture() -> RustSizeSniffer {
+        let mut app = RustSizeSniffer::with_root("fixture".into());
         assert_eq!(app.layers, 3);
         app.layers = 1;
         app.tree = Some(Tree {
@@ -1075,7 +1132,7 @@ mod click_tests {
     fn second_row_filter_focus_typing_and_collapse() {
         let ctx = egui::Context::default();
         let mut app = fixture();
-        let frame = |app: &mut DiskScope, events| {
+        let frame = |app: &mut RustSizeSniffer, events| {
             let _ = ctx.run(
                 egui::RawInput {
                     events,
@@ -1143,12 +1200,13 @@ mod click_tests {
     #[test]
     fn path_width_fits_short_names_and_caps_at_sixty_percent_of_old_field() {
         for (toolbar, old) in [(700., 105.), (1120., 140.), (1520., 252.), (1920., 360.)] {
-            assert_eq!(DiskScope::path_width(toolbar, 52., 22.), 52.);
+            assert_eq!(RustSizeSniffer::path_width(toolbar, 52., 22.), 52.);
             assert!(
-                (DiskScope::path_width(toolbar, 2000., 22.) - (old + 22.) * 0.60).abs() < 0.001
+                (RustSizeSniffer::path_width(toolbar, 2000., 22.) - (old + 22.) * 0.60).abs()
+                    < 0.001
             );
         }
-        assert_eq!(DiskScope::path_width(1920., 120., 22.), 120.);
+        assert_eq!(RustSizeSniffer::path_width(1920., 120., 22.), 120.);
     }
 
     #[test]
@@ -1156,17 +1214,17 @@ mod click_tests {
         let mut app = fixture();
         app.enter(3);
         let tree = app.tree.as_ref().unwrap();
-        let path = DiskScope::ancestors(tree, app.current);
+        let path = RustSizeSniffer::ancestors(tree, app.current);
         assert_eq!(path, vec![0, 1, 3]);
         assert_eq!(
             path.iter()
-                .map(|&id| DiskScope::folder_label(tree, id))
+                .map(|&id| RustSizeSniffer::folder_label(tree, id))
                 .collect::<Vec<_>>(),
             [r"\fixture", r"\left", r"\left child"]
         );
         app.enter(0);
         assert_eq!(
-            DiskScope::ancestors(app.tree.as_ref().unwrap(), app.current),
+            RustSizeSniffer::ancestors(app.tree.as_ref().unwrap(), app.current),
             vec![0]
         );
     }
@@ -1177,7 +1235,7 @@ mod click_tests {
         app.view = View::Sunburst;
         let ctx = egui::Context::default();
         let mut time = 0.0;
-        let mut draw = |app: &mut DiskScope, events| {
+        let mut draw = |app: &mut RustSizeSniffer, events| {
             time += 0.2;
             let input = egui::RawInput {
                 screen_rect: Some(Rect::from_min_size(
@@ -1194,7 +1252,7 @@ mod click_tests {
         };
         draw(&mut app, vec![]);
         let center = app.layout.as_ref().unwrap().0.center();
-        let mut click = |app: &mut DiskScope, pos| {
+        let mut click = |app: &mut RustSizeSniffer, pos| {
             for pressed in [true, false] {
                 draw(
                     app,
@@ -1225,7 +1283,7 @@ mod click_tests {
         let ctx = egui::Context::default();
         let mut app = fixture();
         let time = std::cell::Cell::new(0.0);
-        let run = |app: &mut DiskScope, events| {
+        let run = |app: &mut RustSizeSniffer, events| {
             time.set(time.get() + 0.2);
             let input = egui::RawInput {
                 screen_rect: Some(Rect::from_min_size(
@@ -1241,7 +1299,7 @@ mod click_tests {
             });
         };
         run(&mut app, vec![]);
-        let rect = |app: &DiskScope, id| {
+        let rect = |app: &RustSizeSniffer, id| {
             app.layout
                 .as_ref()
                 .unwrap()
@@ -1277,7 +1335,7 @@ mod click_tests {
             .iter()
             .any(|tile| tile.id == Some(4)));
 
-        let click = |app: &mut DiskScope, pos| {
+        let click = |app: &mut RustSizeSniffer, pos| {
             let event = |pressed| egui::Event::PointerButton {
                 pos,
                 button: egui::PointerButton::Primary,

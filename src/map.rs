@@ -1,5 +1,5 @@
-use diskscope::scan::Tree;
 use eframe::egui::{pos2, Rect};
+use rustsizesniffer::scan::Tree;
 use std::{cmp::Reverse, collections::HashMap};
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
@@ -334,7 +334,7 @@ impl Map<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use diskscope::scan::Node;
+    use rustsizesniffer::scan::Node;
     use std::{ffi::OsString, path::PathBuf, time::Duration};
 
     fn node(parent: Option<usize>, bytes: u64, children: Vec<usize>) -> Node {
