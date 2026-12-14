@@ -6,13 +6,13 @@ DiskScope ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Ei
 
 <img width="1917" height="1020" alt="Screenshot von DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.8.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
+[**DiskScope 0.9.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
 
 ## Schnellstart
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. DiskScope übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `DiskScope-0.8.0.exe`.
+1. Öffne `DiskScope-0.9.0.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 
@@ -21,6 +21,8 @@ Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. DiskScope über
 Warme Farben stehen für Ordner, blaue für Dateien. Je größer das Rechteck, desto größer die logische Größe des Elements.
 
 Wähle **Ringdiagramm** für einen Ring pro Ebene. Der Winkel zeigt den Anteil am dargestellten Gesamtvolumen. Mit der Maus siehst du Details, ein Doppelklick öffnet den Ordner und ein Klick in die Mitte führt zurück.
+
+Wähle **3D-Kugel** und ziehe zum Drehen. Die Breite in Längengraden zeigt den Speicheranteil. Tiefere Ebenen liegen weiter südlich. Über das Pfadmenü oben rechts gelangst du zu übergeordneten Ordnern und direkten Unterordnern.
 
 | Aktion | Ergebnis |
 | --- | --- |
@@ -47,4 +49,4 @@ Die ausführbare Datei liegt unter `target/release/diskscope.exe`. Für ein GNU-
 
 Die Oberfläche ist von SpaceSniffer inspiriert. Der Großteil des Codes wurde mit KI erzeugt.
 
-[Vollständige Anleitung](使用說明.txt) · [Projektlizenz](LICENSE.md) · [Hinweise zu Drittanbietern](THIRD-PARTY-NOTICES.txt)
+[Vollständige Anleitung](使用說明.txt) · [Projektlizenz](LICENSE.md) · [Hinweise zu Drittanbietern](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

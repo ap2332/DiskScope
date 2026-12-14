@@ -6,13 +6,13 @@ DiskScope는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니�
 
 <img width="1917" height="1020" alt="DiskScope 스크린샷" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.8.0 내려받기(Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
+[**DiskScope 0.9.0 내려받기(Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
 
 ## 빠른 시작
 
 도구 모음 왼쪽 메뉴에서 15개 언어 중 하나를 선택하세요. 처음에는 지원되는 Windows 표시 언어를 사용하며 이후에는 선택한 언어를 기억합니다.
 
-1. `DiskScope-0.8.0.exe`를 엽니다.
+1. `DiskScope-0.9.0.exe`를 엽니다.
 2. 도구 모음에서 **검사 위치 선택…**을 클릭합니다.
 3. 드라이브나 폴더를 선택한 뒤 **검사**을 클릭합니다.
 
@@ -21,6 +21,8 @@ DiskScope는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니�
 따뜻한 색의 사각형은 폴더, 파란 사각형은 파일을 뜻합니다. 사각형이 클수록 항목의 논리적 크기가 큽니다.
 
 **원형 차트**에서는 안쪽부터 한 단계씩 표시됩니다. 각도는 표시된 전체 용량에서 차지하는 비율입니다. 마우스를 올려 세부 정보를 보고 폴더를 두 번 클릭해 확대하거나 가운데를 클릭해 위로 이동하세요.
+
+**3D 구체**를 선택하고 드래그하여 회전하세요. 경도 폭은 용량 비율을 나타내며 남쪽으로 갈수록 더 깊은 단계가 표시됩니다. 오른쪽 위 경로 메뉴에서 상위 폴더 또는 바로 아래 폴더로 이동할 수 있습니다.
 
 | 동작 | 결과 |
 | --- | --- |
@@ -47,4 +49,4 @@ cargo test --locked --release
 
 인터페이스는 SpaceSniffer에서 영감을 받았습니다. 코드의 대부분은 AI로 생성했습니다.
 
-[전체 사용 설명서](使用說明.txt) · [프로젝트 라이선스](LICENSE.md) · [타사 라이선스 고지](THIRD-PARTY-NOTICES.txt)
+[전체 사용 설명서](使用說明.txt) · [프로젝트 라이선스](LICENSE.md) · [타사 라이선스 고지](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

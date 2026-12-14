@@ -6,13 +6,13 @@ DiskScope 是用 Rust 开发的 Windows 磁盘空间分析工具。它用交互�
 
 <img width="1917" height="1020" alt="DiskScope 截图" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**下载 DiskScope 0.8.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
+[**下载 DiskScope 0.9.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
 
 ## 快速入门
 
 使用工具栏最左侧的菜单切换 15 种语言。初次启动时默认使用 Windows 显示语言，之后会记住你的选择。
 
-1. 打开 `DiskScope-0.8.0.exe`。
+1. 打开 `DiskScope-0.9.0.exe`。
 2. 在工具栏点击 **选择扫描位置…**。
 3. 选择驱动器或文件夹，再点击 **扫描**。
 
@@ -22,10 +22,12 @@ DiskScope 是用 Rust 开发的 Windows 磁盘空间分析工具。它用交互�
 
 选择 **饼图**，从内向外查看各层文件夹。扇区角度表示占图中总容量的比例。悬停查看详情，双击文件夹放大，点击中心返回上一级。
 
+选择 **3D 球体** 并拖动旋转。经度跨度代表容量占比，越往南显示越深的层级。右上角的路径下拉菜单可跳转到任一上级或直接子文件夹。
+
 | 操作 | 效果 |
 | --- | --- |
 | 单击文件夹 | 在原位展开下一层。切换到另一分支时，之前局部展开的分支会收起。 |
-| 双击文件夹 | 放大该文件夹。点击 **上一级**或路径栏可以返回。 |
+| 双击文件夹 | 放大该文件夹。点击 **上一级**或路径下拉菜单可以返回。 |
 | **减少层级**／**增加层级** | 调整整张图的显示深度，默认显示到第 3 层。 |
 | 按名称筛选 | 筛选当前层的项目。 |
 | 右键单击项目 | 在文件资源管理器中定位、复制完整路径，或确认后移入回收站。 |
@@ -47,4 +49,4 @@ cargo test --locked --release
 
 界面设计受 SpaceSniffer 启发，大部分代码由 AI 生成。
 
-[完整使用说明](使用說明.txt) · [项目许可证](LICENSE.md) · [第三方许可证声明](THIRD-PARTY-NOTICES.txt)
+[完整使用说明](使用說明.txt) · [项目许可证](LICENSE.md) · [第三方许可证声明](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

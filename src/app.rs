@@ -1,5 +1,6 @@
 use diskscope::i18n::tr;
 mod chart;
+mod sphere;
 mod sunburst;
 
 use std::{
@@ -61,6 +62,13 @@ impl Notice {
         }
     }
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum View {
+    Treemap,
+    Sunburst,
+    Sphere,
+}
+
 pub struct DiskScope {
     root: PathBuf,
     job: Option<Job>,
@@ -70,7 +78,10 @@ pub struct DiskScope {
     query: String,
     matches: Vec<usize>,
     notice: Notice,
-    radial: bool,
+    show_licenses: bool,
+    view: View,
+    globe: sphere::Globe,
+    child_dirs: Vec<usize>,
     layers: usize,
     depth_overrides: HashMap<usize, usize>,
     context_tile: Option<(usize, usize)>,
@@ -113,7 +124,10 @@ impl DiskScope {
             query: String::new(),
             matches: Vec::new(),
             notice: Notice::Text(|l| l.welcome),
-            radial: false,
+            show_licenses: false,
+            view: View::Treemap,
+            globe: Default::default(),
+            child_dirs: Vec::new(),
             layers: 3,
             depth_overrides: HashMap::new(),
             context_tile: None,
@@ -231,6 +245,16 @@ impl DiskScope {
     fn refresh(&mut self) {
         self.layout = None;
         let Some(tree) = &self.tree else { return };
+        self.child_dirs.clear();
+        if self.job.is_none() {
+            self.child_dirs.extend(
+                tree.nodes[self.current]
+                    .children
+                    .iter()
+                    .copied()
+                    .filter(|&id| tree.nodes[id].dir),
+            );
+        }
         let query = self.query.to_lowercase();
         self.matches = tree.nodes[self.current]
             .children
@@ -299,38 +323,87 @@ impl DiskScope {
 
     fn breadcrumbs(&mut self, ui: &mut egui::Ui) {
         let Some(tree) = &self.tree else { return };
-        let mut paths = Vec::new();
-        let mut here = Some(self.current);
-        while let Some(id) = here {
-            let node = &tree.nodes[id];
-            paths.push((
-                id,
-                if id == 0 {
-                    tree.root.to_string_lossy().into_owned()
-                } else {
-                    node.name.to_string_lossy().into_owned()
-                },
-            ));
-            here = node.parent;
+        let mut path = Vec::new();
+        let mut cursor = Some(self.current);
+        while let Some(id) = cursor {
+            path.push(id);
+            cursor = tree.nodes[id].parent;
         }
         let mut destination = None;
-        ui.horizontal(|ui| {
-            let parent = paths.get(1).map(|(id, _)| *id);
+        let current = Self::path_for(tree, self.current);
+        let title = if self.current == 0 {
+            tree.root
+                .file_name()
+                .unwrap_or(tree.root.as_os_str())
+                .to_string_lossy()
+        } else {
+            tree.nodes[self.current].name.to_string_lossy()
+        };
+        ui.add_enabled_ui(self.job.is_none() && self.recycling.is_none(), |ui| {
             if ui
-                .add_enabled(parent.is_some(), egui::Button::new(tr().up))
+                .add_enabled(path.len() > 1, egui::Button::new(tr().up))
                 .clicked()
             {
-                destination = parent;
+                destination = path.get(1).copied();
             }
-
-            for (id, name) in paths.into_iter().rev() {
-                if ui
-                    .add_enabled(id != self.current, egui::Button::new(name))
-                    .clicked()
-                {
-                    destination = Some(id);
-                }
-            }
+            let chooser = egui::ComboBox::from_id_salt("folder-path")
+                .selected_text(title)
+                .width((ui.available_width() - 8.).max(60.))
+                .truncate()
+                .height(340.0)
+                .show_ui(ui, |ui| {
+                    ui.set_width(320.0);
+                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+                    ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
+                        for &id in path.iter().rev() {
+                            let full = Self::path_for(tree, id);
+                            if ui
+                                .selectable_label(id == self.current, full.to_string_lossy())
+                                .clicked()
+                            {
+                                if id != self.current {
+                                    destination = Some(id);
+                                }
+                                ui.close_menu();
+                            }
+                        }
+                        if !self.child_dirs.is_empty() {
+                            ui.separator();
+                            let height = ui
+                                .text_style_height(&egui::TextStyle::Button)
+                                .max(ui.spacing().interact_size.y);
+                            egui::ScrollArea::vertical().max_height(195.).show_rows(
+                                ui,
+                                height,
+                                self.child_dirs.len(),
+                                |ui, range| {
+                                    for i in range {
+                                        let id = self.child_dirs[i];
+                                        let node = &tree.nodes[id];
+                                        let name = format!(
+                                            "›  {}  ·  {}",
+                                            node.name.to_string_lossy(),
+                                            bytes(node.bytes)
+                                        );
+                                        if ui
+                                            .add(egui::Button::new(&name).frame(false).truncate())
+                                            .on_hover_text(&name)
+                                            .clicked()
+                                        {
+                                            destination = Some(id);
+                                            ui.close_menu();
+                                        }
+                                    }
+                                },
+                            );
+                        }
+                    });
+                })
+                .response
+                .on_hover_text(current.to_string_lossy());
+            ui.ctx().accesskit_node_builder(chooser.id, |node| {
+                node.set_label(current.to_string_lossy())
+            });
         });
         if let Some(id) = destination {
             self.enter(id);
@@ -349,6 +422,7 @@ impl DiskScope {
             let mut layers = self.layers;
             let depth_label = format!("{} {:02}", tr().depth, self.layers);
             let chooser = egui::ComboBox::from_id_salt("treemap-depth")
+                .width(82.)
                 .selected_text(&depth_label)
                 .show_ui(ui, |ui| {
                     for level in 1..=32 {
@@ -376,7 +450,7 @@ impl DiskScope {
             let filter = ui.add(
                 egui::TextEdit::singleline(&mut self.query)
                     .hint_text(tr().filter)
-                    .desired_width(155.0),
+                    .desired_width(110.0),
             );
             filter.widget_info(|| {
                 egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, tr().filter)
@@ -558,6 +632,28 @@ impl eframe::App for DiskScope {
             None
         };
         self.confirmation(ctx, owner);
+        if self.show_licenses {
+            egui::Window::new("Google Sans · Noto Sans · SIL OFL 1.1")
+                .open(&mut self.show_licenses)
+                .default_width(560.)
+                .vscroll(true)
+                .show(ctx, |ui| {
+                    for (family, license) in [
+                        ("Google Sans", include_str!("../fonts/GoogleSans-OFL.txt")),
+                        (
+                            "Noto Sans TC / SC / JP / KR",
+                            include_str!("../fonts/notosanstc-OFL.txt"),
+                        ),
+                        (
+                            "Noto Sans Arabic",
+                            include_str!("../fonts/notosansarabic-OFL.txt"),
+                        ),
+                    ] {
+                        ui.heading(family);
+                        ui.label(license);
+                    }
+                });
+        }
 
         egui::TopBottomPanel::bottom("disk-status").show(ctx, |ui| {
             ui.add_space(3.0);
@@ -565,63 +661,107 @@ impl eframe::App for DiskScope {
             ui.add_space(3.0);
         });
         egui::CentralPanel::default().show(ctx, |ui| {
-            egui::ScrollArea::horizontal()
-                .id_salt("treemap-actions")
-                .show(ui, |ui| {
-                    ui.horizontal(|ui| {
-                        let current = tr();
-                        egui::ComboBox::from_id_salt("language")
-                            .selected_text(current.name)
-                            .height(420.0)
-                            .show_ui(ui, |ui| {
-                                for lang in diskscope::i18n::LANGUAGES {
-                                    if ui
-                                        .selectable_label(lang.code == current.code, lang.name)
-                                        .clicked()
-                                    {
-                                        if let Err(error) = diskscope::i18n::select(lang.code) {
-                                            self.notice =
-                                                Notice::Error(|l| l.save_error, error.to_string());
+            ui.horizontal(|ui| {
+                let width = if self.tree.is_some() {
+                    (ui.available_width() * 0.13).clamp(100.0, 195.0)
+                        + ui.spacing().item_spacing.x * 3.
+                        + ui.painter()
+                            .layout_no_wrap(tr().up.into(), FontId::proportional(15.), TEXT)
+                            .size()
+                            .x
+                        + 14.
+                } else {
+                    0.
+                };
+                ui.allocate_ui(
+                    egui::vec2(
+                        (ui.available_width() - width).max(120.),
+                        ui.spacing().interact_size.y,
+                    ),
+                    |ui| {
+                        egui::ScrollArea::horizontal()
+                            .auto_shrink([false, true])
+                            .id_salt("treemap-actions")
+                            .show(ui, |ui| {
+                                ui.horizontal(|ui| {
+                                    ui.spacing_mut().item_spacing.x = 4.;
+                                    let current = tr();
+                                    egui::ComboBox::from_id_salt("language")
+                                        .width(75.)
+                                        .selected_text(current.name)
+                                        .height(420.0)
+                                        .show_ui(ui, |ui| {
+                                            for lang in diskscope::i18n::LANGUAGES {
+                                                if ui
+                                                    .selectable_label(
+                                                        lang.code == current.code,
+                                                        lang.name,
+                                                    )
+                                                    .clicked()
+                                                {
+                                                    if let Err(error) =
+                                                        diskscope::i18n::select(lang.code)
+                                                    {
+                                                        self.notice = Notice::Error(
+                                                            |l| l.save_error,
+                                                            error.to_string(),
+                                                        );
+                                                    }
+                                                    ui.ctx().send_viewport_cmd(
+                                                        egui::ViewportCommand::Title(
+                                                            tr().window_title(),
+                                                        ),
+                                                    );
+                                                    ui.close_menu();
+                                                }
+                                            }
+                                            ui.separator();
+                                            if ui.button("Google Sans · OFL").clicked() {
+                                                self.show_licenses = true;
+                                                ui.close_menu();
+                                            }
+                                        });
+                                    self.scan_controls(ui, owner);
+                                    ui.separator();
+                                    for (mode, label) in [
+                                        (View::Treemap, tr().treemap),
+                                        (View::Sunburst, tr().sunburst),
+                                        (View::Sphere, tr().sphere),
+                                    ] {
+                                        if ui
+                                            .selectable_value(&mut self.view, mode, label)
+                                            .changed()
+                                        {
+                                            self.context_tile = None;
+                                            self.layout = None;
                                         }
-                                        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Title(
-                                            tr().window_title(),
-                                        ));
-                                        ui.close_menu();
                                     }
-                                }
+                                    ui.separator();
+                                    self.controls(ui);
+
+                                    if let Some(tree) = &self.tree {
+                                        let node =
+                                            &tree.nodes[self.selected.unwrap_or(self.current)];
+                                        ui.separator();
+                                        ui.label(
+                                            RichText::new(format!(
+                                                "{} · {}",
+                                                node.name.to_string_lossy(),
+                                                bytes(node.bytes)
+                                            ))
+                                            .strong(),
+                                        )
+                                        .on_hover_text(tr().hint);
+                                        if self.job.is_some() {
+                                            ui.label(RichText::new(tr().preview).color(MUTED));
+                                        }
+                                    }
+                                });
                             });
-                        self.scan_controls(ui, owner);
-                        ui.separator();
-                        for (mode, label) in [(false, tr().treemap), (true, tr().sunburst)] {
-                            if ui.selectable_value(&mut self.radial, mode, label).changed() {
-                                self.context_tile = None;
-                                self.layout = None;
-                            }
-                        }
-                        ui.separator();
-                        self.controls(ui);
-                        if self.tree.is_some() {
-                            ui.separator();
-                            self.breadcrumbs(ui);
-                        }
-                        if let Some(tree) = &self.tree {
-                            let node = &tree.nodes[self.selected.unwrap_or(self.current)];
-                            ui.separator();
-                            ui.label(
-                                RichText::new(format!(
-                                    "{} · {}",
-                                    node.name.to_string_lossy(),
-                                    bytes(node.bytes)
-                                ))
-                                .strong(),
-                            )
-                            .on_hover_text(tr().hint);
-                            if self.job.is_some() {
-                                ui.label(RichText::new(tr().preview).color(MUTED));
-                            }
-                        }
-                    });
-                });
+                    },
+                );
+                self.breadcrumbs(ui);
+            });
             self.chart(ui);
         });
     }
@@ -672,31 +812,62 @@ fn bytes(value: u64) -> String {
 }
 
 fn load_fonts(ctx: &egui::Context) {
-    let Some(windows) = std::env::var_os("SystemRoot") else {
-        return;
-    };
-    let fonts = PathBuf::from(windows).join("Fonts");
+    let system = std::env::var_os("SystemRoot").map(|root| PathBuf::from(root).join("Fonts"));
+    ctx.set_fonts(font_definitions(system.as_deref()));
+}
+
+fn font_definitions(system: Option<&std::path::Path>) -> egui::FontDefinitions {
+    use egui::FontFamily::{Monospace, Proportional};
     let mut defs = egui::FontDefinitions::default();
-    for choices in [
-        &["arial.ttf"][..],
-        &["msjh.ttc", "mingliu.ttc"][..],
-        &["msyh.ttc"][..],
-        &["YuGothM.ttc", "meiryo.ttc"][..],
-        &["malgun.ttf"][..],
-    ] {
-        for &name in choices {
-            let Ok(data) = std::fs::read(fonts.join(name)) else {
-                continue;
-            };
-            defs.font_data
-                .insert(name.into(), egui::FontData::from_owned(data).into());
-            for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
-                defs.families.entry(family).or_default().push(name.into());
+    defs.font_data.insert(
+        "Google Sans".into(),
+        egui::FontData::from_static(include_bytes!("../fonts/GoogleSans.ttf")).into(),
+    );
+    defs.families
+        .entry(Proportional)
+        .or_default()
+        .insert(0, "Google Sans".into());
+    // Windows fonts cover user filenames beyond the bundled UI vocabulary.
+    if let Some(fonts) = system {
+        for choices in [
+            &["arial.ttf"][..],
+            &["msjh.ttc", "mingliu.ttc"][..],
+            &["msyh.ttc"][..],
+            &["YuGothM.ttc", "meiryo.ttc"][..],
+            &["malgun.ttf"][..],
+        ] {
+            for &name in choices {
+                let Ok(data) = std::fs::read(fonts.join(name)) else {
+                    continue;
+                };
+                defs.font_data
+                    .insert(name.into(), egui::FontData::from_owned(data).into());
+                for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+                    defs.families.entry(family).or_default().push(name.into());
+                }
+                break;
             }
-            break;
         }
     }
-    ctx.set_fonts(defs);
+    // Offline fallback for Windows installations without optional language packs.
+    let subsets: [(&str, &'static [u8]); 5] = [
+        ("Noto Sans TC", include_bytes!("../fonts/notosanstc.ttf")),
+        ("Noto Sans SC", include_bytes!("../fonts/notosanssc.ttf")),
+        ("Noto Sans JP", include_bytes!("../fonts/notosansjp.ttf")),
+        ("Noto Sans KR", include_bytes!("../fonts/notosanskr.ttf")),
+        (
+            "Noto Sans Arabic",
+            include_bytes!("../fonts/notosansarabic.ttf"),
+        ),
+    ];
+    for (name, data) in subsets {
+        defs.font_data
+            .insert(name.into(), egui::FontData::from_static(data).into());
+        for family in [Proportional, Monospace] {
+            defs.families.entry(family).or_default().push(name.into());
+        }
+    }
+    defs
 }
 
 #[cfg(test)]
@@ -715,18 +886,36 @@ mod click_tests {
         }
     }
 
-    #[cfg(windows)]
     #[test]
-    #[ignore = "Requires the Windows CJK font packs"]
+    fn bundled_fonts_cover_all_languages_without_os_fonts() {
+        let defs = font_definitions(None);
+        assert_eq!(
+            defs.families[&egui::FontFamily::Proportional][0],
+            "Google Sans"
+        );
+        check_coverage(defs);
+    }
+
+    #[test]
     fn installed_fonts_cover_localized_text() {
+        let system = std::env::var_os("SystemRoot").map(|root| PathBuf::from(root).join("Fonts"));
+        check_coverage(font_definitions(system.as_deref()));
+    }
+
+    fn check_coverage(defs: egui::FontDefinitions) {
         let ctx = egui::Context::default();
-        load_fonts(&ctx);
+        ctx.set_fonts(defs);
         let _ = ctx.run(Default::default(), |ctx| {
             ctx.fonts(|fonts| {
                 let id = FontId::proportional(13.0);
+                assert!(fonts.has_glyphs(&id, "› · ↑ … <0.1% 0123456789 GiB"));
                 for lang in diskscope::i18n::LANGUAGES {
                     for label in lang.labels() {
-                        assert!(fonts.has_glyphs(&id, label), "{} {label}", lang.code);
+                        let missing: String = label
+                            .chars()
+                            .filter(|&c| !fonts.has_glyph(&id, c))
+                            .collect();
+                        assert!(missing.is_empty(), "{} {label} {missing}", lang.code);
                     }
                 }
             });
@@ -766,9 +955,61 @@ mod click_tests {
     }
 
     #[test]
+    fn path_choices_and_globe_drag_preserve_navigation() {
+        let mut app = fixture();
+        assert_eq!(app.child_dirs, vec![1, 2]);
+        app.enter(1);
+        assert_eq!(app.child_dirs, vec![3]);
+        app.enter(0);
+        app.view = View::Sphere;
+        let ctx = egui::Context::default();
+        let mut time = 0.0;
+        let mut frame = |app: &mut DiskScope, events| {
+            time += 0.06;
+            let input = egui::RawInput {
+                screen_rect: Some(Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(600., 550.),
+                )),
+                events,
+                time: Some(time),
+                ..Default::default()
+            };
+            let _ = ctx.run(input, |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| app.chart(ui));
+            });
+        };
+        frame(&mut app, vec![]);
+        let center = app.layout.as_ref().unwrap().0.center();
+        let button = |pos, pressed| egui::Event::PointerButton {
+            pos,
+            pressed,
+            button: egui::PointerButton::Primary,
+            modifiers: egui::Modifiers::NONE,
+        };
+        let end = center + egui::vec2(150., 40.);
+        frame(
+            &mut app,
+            vec![egui::Event::PointerMoved(center), button(center, true)],
+        );
+        frame(&mut app, vec![egui::Event::PointerMoved(end)]);
+        frame(&mut app, vec![button(end, false)]);
+        assert_eq!(app.selected, None);
+        assert!(app.depth_overrides.is_empty());
+        assert_eq!(app.current, 0);
+        frame(
+            &mut app,
+            vec![egui::Event::PointerMoved(center), button(center, true)],
+        );
+        frame(&mut app, vec![button(center, false)]);
+        assert!(app.selected.is_some());
+        assert_eq!(app.depth_overrides.len(), 1);
+    }
+
+    #[test]
     fn radial_clicks_expand_switch_branches_and_go_up() {
         let mut app = fixture();
-        app.radial = true;
+        app.view = View::Sunburst;
         let ctx = egui::Context::default();
         let mut time = 0.0;
         let mut draw = |app: &mut DiskScope, events| {

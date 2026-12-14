@@ -6,13 +6,13 @@ DiskScope es un analizador de espacio en disco para Windows escrito en Rust. Su 
 
 <img width="1917" height="1020" alt="Captura de DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Descargar DiskScope 0.8.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
+[**Descargar DiskScope 0.9.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
 
 ## Inicio rápido
 
 El primer menú de la barra permite elegir entre 15 idiomas. DiskScope usa el idioma de Windows si está disponible y recuerda tu elección.
 
-1. Abre `DiskScope-0.8.0.exe`.
+1. Abre `DiskScope-0.9.0.exe`.
 2. En la barra de herramientas, haz clic en **Elegir ubicación…**.
 3. Selecciona una unidad o carpeta y haz clic en **Analizar**.
 
@@ -21,6 +21,8 @@ El primer menú de la barra permite elegir entre 15 idiomas. DiskScope usa el id
 Los bloques de colores cálidos representan carpetas y los azules, archivos. Cuanto mayor es el bloque, mayor es el tamaño lógico del elemento.
 
 Elige **Anillos** para ver un nivel por anillo. El ángulo indica la proporción del total mostrado. Pasa el cursor para ver detalles, haz doble clic en una carpeta para ampliarla y pulsa el centro para subir.
+
+Elige **Esfera 3D** y arrastra para girar. La amplitud longitudinal indica la proporción de espacio y los niveles más profundos aparecen hacia el sur. El menú de ruta superior derecho permite ir a una carpeta superior o a una subcarpeta directa.
 
 | Acción | Resultado |
 | --- | --- |
@@ -47,4 +49,4 @@ El ejecutable queda en `target/release/diskscope.exe`. Para un destino GNU, inst
 
 La interfaz está inspirada en SpaceSniffer. La mayor parte del código se generó con IA.
 
-[Guía completa](使用說明.txt) · [Licencia del proyecto](LICENSE.md) · [Avisos de terceros](THIRD-PARTY-NOTICES.txt)
+[Guía completa](使用說明.txt) · [Licencia del proyecto](LICENSE.md) · [Avisos de terceros](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

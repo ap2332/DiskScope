@@ -6,13 +6,13 @@ DiskScope 是以 Rust 開發的 Windows 磁碟空間分析工具。它用互動�
 
 <img width="1917" height="1020" alt="圖片" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**下載 DiskScope 0.8.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
+[**下載 DiskScope 0.9.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
 
 ## 快速開始
 
 用工具列最左側的選單切換 15 種語言。首次開啟時會跟隨 Windows 顯示語言，之後會記住你的選擇。
 
-1. 開啟 `DiskScope-0.8.0.exe`。
+1. 開啟 `DiskScope-0.9.0.exe`。
 2. 點選工具列上的 **選擇掃描位置…**。
 3. 選取磁碟機或資料夾，再按 **掃描**。
 
@@ -22,10 +22,12 @@ DiskScope 是以 Rust 開發的 Windows 磁碟空間分析工具。它用互動�
 
 選擇 **圓餅圖**，從內圈往外看每一層資料夾。扇區角度代表該項目占圖中總容量的比例。移入滑鼠查看詳情，雙擊資料夾放大，點中心返回上一層。
 
+選擇 **3D 球體**，拖曳即可旋轉。經度跨度代表容量占比，越往南顯示越深的層級。右上角的路徑下拉選單可直接跳至任一上層或下一層資料夾。
+
 | 操作 | 效果 |
 | --- | --- |
 | 單擊資料夾 | 在原位置展開下一層。切換到另一條分支時，先前的局部展開會收起。 |
-| 雙擊資料夾 | 放大該資料夾。按 **上一層** 或路徑列可以返回。 |
+| 雙擊資料夾 | 放大該資料夾。按 **上一層** 或路徑下拉選單可以返回。 |
 | **更淺層**／**更深層** | 調整全圖顯示深度，預設為第 3 層。 |
 | 依名稱篩選 | 篩選目前這一層的項目。 |
 | 右鍵點選項目 | 在檔案總管定位、複製完整路徑，或經確認後移至回收筒。 |
@@ -47,4 +49,4 @@ cargo test --locked --release
 
 介面設計受 SpaceSniffer 啟發，多數程式碼由 AI 生成。
 
-[完整使用說明](使用說明.txt) · [專案授權](LICENSE.md) · [第三方授權](THIRD-PARTY-NOTICES.txt)
+[完整使用說明](使用說明.txt) · [專案授權](LICENSE.md) · [第三方授權](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

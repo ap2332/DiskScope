@@ -3,7 +3,8 @@ use egui::{pos2, vec2, Align2, Mesh, Painter, Pos2, Vec2};
 use std::f32::consts::TAU;
 
 pub(super) struct Chart {
-    center: Pos2,
+    pub(super) center: Pos2,
+    pub(super) radius: f32,
     hub: f32,
     pitch: f32,
     legend: Vec<(usize, Rect)>,
@@ -14,7 +15,7 @@ fn direction(a: f32) -> Vec2 {
     vec2(a.sin(), -a.cos())
 }
 
-fn label(tree: &Tree, t: &Tile) -> String {
+pub(super) fn label(tree: &Tree, t: &Tile) -> String {
     match t.space {
         Some(SpaceKind::Free) => tr().free.into(),
         Some(SpaceKind::Scanned) => tr().scanned.into(),
@@ -26,7 +27,7 @@ fn label(tree: &Tree, t: &Tile) -> String {
     }
 }
 
-fn fill(tree: &Tree, t: &Tile) -> Color32 {
+pub(super) fn fill(tree: &Tree, t: &Tile) -> Color32 {
     match t.space {
         Some(SpaceKind::Free) => Color32::from_gray(167),
         Some(SpaceKind::Unread) => Color32::from_gray(82),
@@ -49,7 +50,7 @@ fn fill(tree: &Tree, t: &Tile) -> Color32 {
     }
 }
 
-fn text(p: &Painter, at: Pos2, width: f32, size: f32, s: String, color: Color32) {
+pub(super) fn text(p: &Painter, at: Pos2, width: f32, size: f32, s: String, color: Color32) {
     if width < 12.0 {
         return;
     }
@@ -89,6 +90,7 @@ impl Chart {
         }
         Self {
             center,
+            radius,
             hub,
             pitch,
             legend,
@@ -116,7 +118,7 @@ impl Chart {
         })
     }
 
-    fn percentage(&self, n: u64) -> String {
+    pub(super) fn percentage(&self, n: u64) -> String {
         let value = 100.0 * n as f64 / self.total.max(1) as f64;
         if value < 0.1 {
             "<0.1%".into()
@@ -212,6 +214,21 @@ impl Chart {
             TEXT,
         );
         text(p, self.center + vec2(0.0, 22.0), w, 12.0, detail, MUTED);
+        self.draw_legend(p, tree, tiles, active);
+    }
+    pub(super) fn legend_hit(&self, pos: Pos2) -> Option<usize> {
+        self.legend
+            .iter()
+            .find(|(_, r)| r.contains(pos))
+            .map(|(i, _)| *i)
+    }
+    pub(super) fn draw_legend(
+        &self,
+        p: &Painter,
+        tree: &Tree,
+        tiles: &[Tile],
+        active: Option<usize>,
+    ) {
         if let Some((_, r)) = self.legend.first() {
             p.text(
                 r.left_top() - vec2(0.0, 24.0),
