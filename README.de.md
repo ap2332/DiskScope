@@ -47,6 +47,6 @@ Die ausführbare Datei liegt unter `target/release/diskscope.exe`. Für ein GNU-
 
 ## Über das Projekt
 
-Die Oberfläche ist von SpaceSniffer inspiriert. Der Großteil des Codes wurde mit KI erzeugt.
+Die Oberfläche ist von SpaceSniffer und TDP x-Ray Lite inspiriert. Der Großteil des Codes wurde mit KI erzeugt.
 
 [Vollständige Anleitung](使用說明.txt) · [Projektlizenz](LICENSE.md) · [Hinweise zu Drittanbietern](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

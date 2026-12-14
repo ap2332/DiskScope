@@ -47,6 +47,6 @@ L’exécutable est généré dans `target/release/diskscope.exe`. Pour une cibl
 
 ## À propos du projet
 
-L’interface s’inspire de SpaceSniffer. La plupart du code a été générée par IA.
+L’interface s’inspire de SpaceSniffer et de TDP x-Ray Lite. La plupart du code a été générée par IA.
 
 [Guide complet](使用說明.txt) · [Licence du projet](LICENSE.md) · [Mentions relatives aux tiers](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

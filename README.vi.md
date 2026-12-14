@@ -47,6 +47,6 @@ Tệp thực thi được tạo ở `target/release/diskscope.exe`. Nếu dùng 
 
 ## Giới thiệu dự án
 
-Giao diện lấy cảm hứng từ SpaceSniffer. Phần lớn mã do AI tạo.
+Giao diện lấy cảm hứng từ SpaceSniffer và TDP x-Ray Lite. Phần lớn mã do AI tạo.
 
 [Hướng dẫn sử dụng đầy đủ](使用說明.txt) · [Giấy phép dự án](LICENSE.md) · [Thông báo của bên thứ ba](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

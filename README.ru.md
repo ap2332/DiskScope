@@ -47,6 +47,6 @@ cargo test --locked --release
 
 ## О проекте
 
-Интерфейс вдохновлён SpaceSniffer. Большая часть кода сгенерирована ИИ.
+Интерфейс вдохновлён SpaceSniffer и TDP x-Ray Lite. Большая часть кода сгенерирована ИИ.
 
 [Полное руководство](使用說明.txt) · [Лицензия проекта](LICENSE.md) · [Уведомления о сторонних компонентах](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

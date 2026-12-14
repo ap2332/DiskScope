@@ -47,6 +47,6 @@ cargo test --locked --release
 
 ## حول المشروع
 
-الواجهة مستوحاة من SpaceSniffer. وُلّد معظم الشيفرة بالذكاء الاصطناعي.
+الواجهة مستوحاة من SpaceSniffer وTDP x-Ray Lite. وُلّد معظم الشيفرة بالذكاء الاصطناعي.
 
 [دليل الاستخدام الكامل](使用說明.txt) · [ترخيص المشروع](LICENSE.md) · [إشعارات الجهات الخارجية](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

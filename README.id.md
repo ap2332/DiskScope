@@ -47,6 +47,6 @@ Berkas yang dapat dijalankan dihasilkan di `target/release/diskscope.exe`. Untuk
 
 ## Tentang proyek
 
-Antarmukanya terinspirasi oleh SpaceSniffer. Sebagian besar kode dihasilkan oleh AI.
+Antarmukanya terinspirasi oleh SpaceSniffer dan TDP x-Ray Lite. Sebagian besar kode dihasilkan oleh AI.
 
 [Panduan pengguna lengkap](使用說明.txt) · [Lisensi proyek](LICENSE.md) · [Pemberitahuan pihak ketiga](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

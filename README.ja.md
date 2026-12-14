@@ -47,6 +47,6 @@ cargo test --locked --release
 
 ## プロジェクトについて
 
-インターフェイスは SpaceSniffer に着想を得ています。コードの大半は AI で生成しました。
+インターフェイスは SpaceSniffer と TDP x-Ray Lite に着想を得ています。コードの大半は AI で生成しました。
 
 [詳しい使い方](使用說明.txt) · [プロジェクトのライセンス](LICENSE.md) · [サードパーティーのライセンス](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

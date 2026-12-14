@@ -47,6 +47,6 @@ El ejecutable queda en `target/release/diskscope.exe`. Para un destino GNU, inst
 
 ## Acerca del proyecto
 
-La interfaz está inspirada en SpaceSniffer. La mayor parte del código se generó con IA.
+La interfaz está inspirada en SpaceSniffer y TDP x-Ray Lite. La mayor parte del código se generó con IA.
 
 [Guía completa](使用說明.txt) · [Licencia del proyecto](LICENSE.md) · [Avisos de terceros](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)

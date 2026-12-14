@@ -47,6 +47,6 @@ cargo test --locked --release
 
 ## 关于项目
 
-界面设计受 SpaceSniffer 启发，大部分代码由 AI 生成。
+界面设计受 SpaceSniffer 和 TDP x-Ray Lite 启发，大部分代码由 AI 生成。
 
 [完整使用说明](使用說明.txt) · [项目许可证](LICENSE.md) · [第三方许可证声明](THIRD-PARTY-NOTICES.txt) · [Google Sans & Noto Sans (OFL)](fonts/README.md)
