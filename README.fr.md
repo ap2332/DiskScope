@@ -6,13 +6,13 @@ DiskScope est un analyseur d’espace disque pour Windows écrit en Rust. Sa car
 
 <img width="1917" height="1020" alt="Capture d’écran de DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Télécharger DiskScope 0.10.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.10.0/DiskScope-0.10.0.exe)
+[**Télécharger DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
 
 ## Démarrage rapide
 
 Le premier menu de la barre d’outils propose 15 langues. DiskScope utilise la langue de Windows si elle est prise en charge et mémorise votre choix.
 
-1. Ouvrez `DiskScope-0.10.0.exe`.
+1. Ouvrez `DiskScope-0.11.0.exe`.
 2. Dans la barre d’outils, cliquez sur **Choisir un emplacement…**.
 3. Sélectionnez un lecteur ou un dossier, puis cliquez sur **Analyser**.
 
@@ -22,7 +22,9 @@ Les rectangles aux couleurs chaudes représentent les dossiers et les rectangles
 
 Choisissez **Anneaux** pour afficher un niveau par anneau. L’angle indique la part du total affiché. Survolez pour voir les détails, double-cliquez sur un dossier pour l’agrandir et cliquez au centre pour remonter.
 
-Le menu du chemin en haut à droite donne accès aux dossiers parents et aux sous-dossiers directs.
+Le menu du chemin affiche un nom par niveau, du point de départ au dossier actuel. Sélectionnez un niveau pour y revenir.
+
+**Racine** revient au point de départ de l’analyse. Le filtre masque l’espace libre et non lu tant qu’il est actif. **Échelle log.** rend les petits éléments plus visibles dans les deux graphiques sans modifier les tailles ni les pourcentages.
 
 | Action | Résultat |
 | --- | --- |

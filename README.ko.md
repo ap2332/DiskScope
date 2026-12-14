@@ -6,13 +6,13 @@ DiskScope는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니�
 
 <img width="1917" height="1020" alt="DiskScope 스크린샷" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.10.0 내려받기(Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.10.0/DiskScope-0.10.0.exe)
+[**DiskScope 0.11.0 내려받기(Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
 
 ## 빠른 시작
 
 도구 모음 왼쪽 메뉴에서 15개 언어 중 하나를 선택하세요. 처음에는 지원되는 Windows 표시 언어를 사용하며 이후에는 선택한 언어를 기억합니다.
 
-1. `DiskScope-0.10.0.exe`를 엽니다.
+1. `DiskScope-0.11.0.exe`를 엽니다.
 2. 도구 모음에서 **검사 위치 선택…**을 클릭합니다.
 3. 드라이브나 폴더를 선택한 뒤 **검사**을 클릭합니다.
 
@@ -22,7 +22,9 @@ DiskScope는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니�
 
 **원형 차트**에서는 안쪽부터 한 단계씩 표시됩니다. 각도는 표시된 전체 용량에서 차지하는 비율입니다. 마우스를 올려 세부 정보를 보고 폴더를 두 번 클릭해 확대하거나 가운데를 클릭해 위로 이동하세요.
 
-오른쪽 위 경로 메뉴에서 상위 폴더 또는 바로 아래 폴더로 이동할 수 있습니다.
+오른쪽 위 경로 메뉴에는 검사 시작 위치부터 현재 폴더까지 단계별 폴더 이름만 표시됩니다. 원하는 단계를 선택하면 해당 위치로 돌아갑니다.
+
+**최상위**를 누르면 검사 시작 위치로 돌아갑니다. 필터를 적용하면 여유 공간과 읽지 못한 공간이 숨겨집니다. **로그 눈금**은 두 차트에서 작은 항목을 더 잘 보이게 하며 크기와 백분율은 그대로 유지됩니다.
 
 | 동작 | 결과 |
 | --- | --- |

@@ -78,7 +78,7 @@ pub struct DiskScope {
     notice: Notice,
     show_licenses: bool,
     view: View,
-    child_dirs: Vec<usize>,
+    scale: map::Scale,
     layers: usize,
     depth_overrides: HashMap<usize, usize>,
     context_tile: Option<(usize, usize)>,
@@ -123,7 +123,7 @@ impl DiskScope {
             notice: Notice::Text(|l| l.welcome),
             show_licenses: false,
             view: View::Treemap,
-            child_dirs: Vec::new(),
+            scale: map::Scale::Linear,
             layers: 3,
             depth_overrides: HashMap::new(),
             context_tile: None,
@@ -241,16 +241,6 @@ impl DiskScope {
     fn refresh(&mut self) {
         self.layout = None;
         let Some(tree) = &self.tree else { return };
-        self.child_dirs.clear();
-        if self.job.is_none() {
-            self.child_dirs.extend(
-                tree.nodes[self.current]
-                    .children
-                    .iter()
-                    .copied()
-                    .filter(|&id| tree.nodes[id].dir),
-            );
-        }
         let query = self.query.to_lowercase();
         self.matches = tree.nodes[self.current]
             .children
@@ -317,30 +307,45 @@ impl DiskScope {
         }
     }
 
-    fn breadcrumbs(&mut self, ui: &mut egui::Ui) {
-        let Some(tree) = &self.tree else { return };
+    fn ancestors(tree: &Tree, current: usize) -> Vec<usize> {
         let mut path = Vec::new();
-        let mut cursor = Some(self.current);
+        let mut cursor = Some(current);
         while let Some(id) = cursor {
             path.push(id);
             cursor = tree.nodes[id].parent;
         }
+        path.reverse();
+        path
+    }
+    fn folder_label(tree: &Tree, id: usize) -> String {
+        if id == 0 && tree.root.file_name().is_none() {
+            return tree.root.to_string_lossy().into_owned();
+        }
+        let name = if id == 0 {
+            tree.root.file_name().unwrap_or_default()
+        } else {
+            tree.nodes[id].name.as_os_str()
+        };
+        format!("\\{}", name.to_string_lossy())
+    }
+    fn breadcrumbs(&mut self, ui: &mut egui::Ui) {
+        let Some(tree) = &self.tree else { return };
+        let path = Self::ancestors(tree, self.current);
         let mut destination = None;
         let current = Self::path_for(tree, self.current);
-        let title = if self.current == 0 {
-            tree.root
-                .file_name()
-                .unwrap_or(tree.root.as_os_str())
-                .to_string_lossy()
-        } else {
-            tree.nodes[self.current].name.to_string_lossy()
-        };
+        let title = Self::folder_label(tree, self.current);
         ui.add_enabled_ui(self.job.is_none() && self.recycling.is_none(), |ui| {
+            if ui
+                .add_enabled(path.len() > 1, egui::Button::new(tr().root))
+                .clicked()
+            {
+                destination = Some(0);
+            }
             if ui
                 .add_enabled(path.len() > 1, egui::Button::new(tr().up))
                 .clicked()
             {
-                destination = path.get(1).copied();
+                destination = tree.nodes[self.current].parent;
             }
             let chooser = egui::ComboBox::from_id_salt("folder-path")
                 .selected_text(title)
@@ -348,52 +353,27 @@ impl DiskScope {
                 .truncate()
                 .height(340.0)
                 .show_ui(ui, |ui| {
-                    ui.set_width(320.0);
-                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
-                    ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
-                        for &id in path.iter().rev() {
-                            let full = Self::path_for(tree, id);
-                            if ui
-                                .selectable_label(id == self.current, full.to_string_lossy())
-                                .clicked()
-                            {
-                                if id != self.current {
-                                    destination = Some(id);
-                                }
-                                ui.close_menu();
+                    ui.set_width((ui.ctx().screen_rect().width() * 0.32).clamp(340., 620.));
+                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+                    for &id in &path {
+                        let row = ui
+                            .push_id(id, |ui| {
+                                ui.selectable_label(
+                                    id == self.current,
+                                    Self::folder_label(tree, id),
+                                )
+                            })
+                            .inner;
+                        if row
+                            .on_hover_text_at_pointer(Self::path_for(tree, id).to_string_lossy())
+                            .clicked()
+                        {
+                            if id != self.current {
+                                destination = Some(id);
                             }
+                            ui.memory_mut(|memory| memory.close_popup());
                         }
-                        if !self.child_dirs.is_empty() {
-                            ui.separator();
-                            let height = ui
-                                .text_style_height(&egui::TextStyle::Button)
-                                .max(ui.spacing().interact_size.y);
-                            egui::ScrollArea::vertical().max_height(195.).show_rows(
-                                ui,
-                                height,
-                                self.child_dirs.len(),
-                                |ui, range| {
-                                    for i in range {
-                                        let id = self.child_dirs[i];
-                                        let node = &tree.nodes[id];
-                                        let name = format!(
-                                            "›  {}  ·  {}",
-                                            node.name.to_string_lossy(),
-                                            bytes(node.bytes)
-                                        );
-                                        if ui
-                                            .add(egui::Button::new(&name).frame(false).truncate())
-                                            .on_hover_text(&name)
-                                            .clicked()
-                                        {
-                                            destination = Some(id);
-                                            ui.close_menu();
-                                        }
-                                    }
-                                },
-                            );
-                        }
-                    });
+                    }
                 })
                 .response
                 .on_hover_text(current.to_string_lossy());
@@ -402,14 +382,20 @@ impl DiskScope {
             });
         });
         if let Some(id) = destination {
+            ui.memory_mut(|memory| memory.close_popup());
             self.enter(id);
         }
     }
 
     fn controls(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
+            let compact = ui.ctx().screen_rect().width() < 1320.;
             if ui
-                .add_enabled(self.layers > 1, egui::Button::new(tr().less))
+                .add_enabled(
+                    self.layers > 1,
+                    egui::Button::new(if compact { "-" } else { tr().less }),
+                )
+                .on_hover_text(tr().less)
                 .clicked()
             {
                 self.set_layers(self.layers - 1);
@@ -432,21 +418,40 @@ impl DiskScope {
             }
 
             if ui
-                .add_enabled(self.layers < 32, egui::Button::new(tr().more))
+                .add_enabled(
+                    self.layers < 32,
+                    egui::Button::new(if compact { "+" } else { tr().more }),
+                )
+                .on_hover_text(tr().more)
                 .clicked()
             {
                 self.set_layers(self.layers + 1);
             }
             ui.separator();
-            if ui.checkbox(&mut self.show_free, tr().free).changed() {
-                self.free_choice = Some(self.show_free);
+            if ui
+                .selectable_label(self.scale == map::Scale::Log, tr().log_scale)
+                .clicked()
+            {
+                self.scale = match self.scale {
+                    map::Scale::Linear => map::Scale::Log,
+                    map::Scale::Log => map::Scale::Linear,
+                };
+                self.layout = None;
+                self.context_tile = None;
             }
-            ui.checkbox(&mut self.show_unknown, tr().unread);
+            ui.add_enabled_ui(self.query.is_empty(), |ui| {
+                if ui.checkbox(&mut self.show_free, tr().free).changed() {
+                    self.free_choice = Some(self.show_free);
+                }
+                ui.checkbox(&mut self.show_unknown, tr().unread);
+            });
             ui.separator();
             let filter = ui.add(
                 egui::TextEdit::singleline(&mut self.query)
                     .hint_text(tr().filter)
-                    .desired_width(110.0),
+                    .desired_width(
+                        ((ui.ctx().screen_rect().width() - 1120.) * 0.22 + 115.).clamp(110., 300.),
+                    ),
             );
             filter.widget_info(|| {
                 egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, tr().filter)
@@ -561,10 +566,10 @@ impl DiskScope {
 
     fn space_tiles(&self) -> Vec<SpaceTile> {
         let mut tiles = Vec::new();
-        if self.current != 0 {
+        if self.current != 0 || !self.query.is_empty() {
             return tiles;
         }
-        if self.job.is_some() && self.query.is_empty() {
+        if self.job.is_some() {
             if let Some(tree) = &self.tree {
                 let represented = tree.nodes[0]
                     .children
@@ -659,8 +664,13 @@ impl eframe::App for DiskScope {
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.horizontal(|ui| {
                 let width = if self.tree.is_some() {
-                    (ui.available_width() * 0.13).clamp(100.0, 195.0)
-                        + ui.spacing().item_spacing.x * 3.
+                    ((ui.available_width() - 1120.) * 0.28 + 140.).clamp(105., 360.)
+                        + ui.spacing().item_spacing.x * 4.
+                        + ui.painter()
+                            .layout_no_wrap(tr().root.into(), FontId::proportional(15.), TEXT)
+                            .size()
+                            .x
+                        + 10.
                         + ui.painter()
                             .layout_no_wrap(tr().up.into(), FontId::proportional(15.), TEXT)
                             .size()
@@ -950,13 +960,53 @@ mod click_tests {
     }
 
     #[test]
-    fn path_choices_follow_navigation() {
+    fn filtering_suppresses_space_without_changing_preferences() {
         let mut app = fixture();
-        assert_eq!(app.child_dirs, vec![1, 2]);
+        app.show_free = true;
+        app.show_unknown = true;
+        app.volume = Some(Volume {
+            total: 100_000_000,
+            free: 20_000_000,
+            available: 20_000_000,
+            whole_drive: true,
+        });
+        let original = app.space_tiles();
+        assert_eq!(original.len(), 2);
+        for view in [View::Treemap, View::Sunburst] {
+            app.view = view;
+            for query in ["left", "missing"] {
+                app.query = query.into();
+                app.refresh();
+                assert!(app.space_tiles().is_empty());
+                assert_eq!(app.matches.len(), usize::from(query == "left"));
+            }
+            app.query.clear();
+            app.refresh();
+            assert_eq!(app.space_tiles(), original);
+        }
+        app.show_free = false;
         app.enter(1);
-        assert_eq!(app.child_dirs, vec![3]);
         app.enter(0);
-        assert_eq!(app.child_dirs, vec![1, 2]);
+        assert_eq!(app.space_tiles().len(), 1);
+    }
+    #[test]
+    fn path_menu_only_shows_short_names_on_current_branch() {
+        let mut app = fixture();
+        app.enter(3);
+        let tree = app.tree.as_ref().unwrap();
+        let path = DiskScope::ancestors(tree, app.current);
+        assert_eq!(path, vec![0, 1, 3]);
+        assert_eq!(
+            path.iter()
+                .map(|&id| DiskScope::folder_label(tree, id))
+                .collect::<Vec<_>>(),
+            [r"\fixture", r"\left", r"\left child"]
+        );
+        app.enter(0);
+        assert_eq!(
+            DiskScope::ancestors(app.tree.as_ref().unwrap(), app.current),
+            vec![0]
+        );
     }
 
     #[test]

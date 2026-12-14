@@ -37,6 +37,7 @@ impl DiskScope {
                 self.layers,
                 &self.depth_overrides,
                 &extra,
+                self.scale,
             );
             self.layout = Some((area, extra, tiles));
         }

@@ -32,6 +32,23 @@ struct Weight {
     bytes: u64,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Scale {
+    Linear,
+    Log,
+}
+
+impl Scale {
+    // Transform only the display weight. Never feed it back into byte counts.
+    fn weight(self, item: &Weight) -> f64 {
+        let bytes = item.bytes as f64;
+        match self {
+            Self::Linear => bytes,
+            Self::Log => (bytes / 1024.).ln_1p(),
+        }
+    }
+}
+
 pub fn visible(
     tree: &Tree,
     area: Rect,
@@ -39,10 +56,12 @@ pub fn visible(
     layers: usize,
     overrides: &HashMap<usize, usize>,
     space: &[SpaceTile],
+    scale: Scale,
 ) -> Vec<Tile> {
     let mut tiles = Vec::new();
     let items = roots(tree, matches, space);
     let mut map = Map {
+        scale,
         tree,
         tiles: &mut tiles,
         overrides,
@@ -86,6 +105,7 @@ fn weights(tree: &Tree, children: &[usize], limit: usize) -> Vec<Weight> {
 }
 
 struct Map<'a> {
+    scale: Scale,
     tree: &'a Tree,
     tiles: &'a mut Vec<Tile>,
     overrides: &'a HashMap<usize, usize>,
@@ -128,11 +148,13 @@ impl Map<'_> {
             }
             return;
         }
-        let total: f64 = items.iter().map(|item| item.bytes as f64).sum();
+        let total: f64 = items.iter().map(|item| self.scale.weight(item)).sum();
         let mut split = 1;
-        let mut first = items[0].bytes as f64;
-        while split < items.len() - 1 && first + (items[split].bytes as f64) * 0.5 < total * 0.5 {
-            first += items[split].bytes as f64;
+        let mut first = self.scale.weight(&items[0]);
+        while split < items.len() - 1
+            && first + (self.scale.weight(&items[split])) * 0.5 < total * 0.5
+        {
+            first += self.scale.weight(&items[split]);
             split += 1;
         }
         let fraction = (first / total) as f32;
@@ -201,9 +223,11 @@ pub fn radial(
     layers: usize,
     overrides: &HashMap<usize, usize>,
     space: &[SpaceTile],
+    scale: Scale,
 ) -> Vec<Tile> {
     let mut tiles = Vec::new();
     let mut map = Map {
+        scale,
         tree,
         tiles: &mut tiles,
         overrides,
@@ -227,7 +251,7 @@ impl Map<'_> {
         depth: usize,
         limit: usize,
     ) {
-        let total: f64 = items.iter().map(|w| w.bytes as f64).sum();
+        let mut total: f64 = items.iter().map(|w| self.scale.weight(w)).sum();
         if total == 0.0 {
             return;
         }
@@ -235,7 +259,8 @@ impl Map<'_> {
         // Combine subpixel slices instead of drawing thousands of invisible wedges.
         let mut other = 0u64;
         items.retain(|w| {
-            if w.space.is_none() && (w.id.is_none() || pixels as f64 * (w.bytes as f64) < total) {
+            if w.space.is_none() && (w.id.is_none() || pixels as f64 * self.scale.weight(w) < total)
+            {
                 other = other.saturating_add(w.bytes);
                 false
             } else {
@@ -249,12 +274,14 @@ impl Map<'_> {
                 bytes: other,
             });
             items.sort_by_key(|w| Reverse(w.bytes));
+            // Merging tiny slices changes their combined log weight.
+            total = items.iter().map(|w| self.scale.weight(w)).sum();
         }
         let mut start = span.0;
         let mut sum = 0.0;
         let count = items.len();
         for (i, w) in items.into_iter().enumerate() {
-            sum += w.bytes as f64;
+            sum += self.scale.weight(&w);
             let end = if i + 1 == count {
                 span.1
             } else {
@@ -325,6 +352,7 @@ mod tests {
             4,
             &HashMap::new(),
             &[],
+            Scale::Linear,
         );
         let a = map.iter().find(|t| t.id == Some(1)).unwrap();
         let b = map.iter().find(|t| t.id == Some(2)).unwrap();
@@ -334,11 +362,27 @@ mod tests {
         assert!(a.rect.contains_rect(child.rect));
         assert_eq!(child.depth, 1);
         let area = Rect::from_min_max(pos2(0.0, 0.0), pos2(1000.0, 500.0));
-        let flat = visible(&tree, area, &[1, 2], 1, &HashMap::new(), &[]);
+        let flat = visible(&tree, area, &[1, 2], 1, &HashMap::new(), &[], Scale::Linear);
         assert_eq!(flat.len(), 2);
-        let deeper = visible(&tree, area, &[1, 2], 1, &HashMap::from([(1, 1)]), &[]);
+        let deeper = visible(
+            &tree,
+            area,
+            &[1, 2],
+            1,
+            &HashMap::from([(1, 1)]),
+            &[],
+            Scale::Linear,
+        );
         assert_eq!(deeper.len(), 3);
-        let shallower = visible(&tree, area, &[1, 2], 4, &HashMap::from([(1, 0)]), &[]);
+        let shallower = visible(
+            &tree,
+            area,
+            &[1, 2],
+            4,
+            &HashMap::from([(1, 0)]),
+            &[],
+            Scale::Linear,
+        );
         assert_eq!(shallower.len(), 2);
         let mixed = visible(
             &tree,
@@ -356,6 +400,7 @@ mod tests {
                     bytes: 20,
                 },
             ],
+            Scale::Linear,
         );
         let file = mixed.iter().find(|t| t.id == Some(1)).unwrap();
         let free = mixed
@@ -388,9 +433,25 @@ mod tests {
         };
         let area = Rect::from_min_max(pos2(0.0, 0.0), pos2(1000.0, 500.0));
         let roots = &[1, 2, 3];
-        let flat = visible(&tree, area, roots, 1, &HashMap::new(), &[]);
-        let open = visible(&tree, area, roots, 1, &HashMap::from([(1, 1)]), &[]);
-        let deeper = visible(&tree, area, roots, 1, &HashMap::from([(1, 1), (4, 2)]), &[]);
+        let flat = visible(&tree, area, roots, 1, &HashMap::new(), &[], Scale::Linear);
+        let open = visible(
+            &tree,
+            area,
+            roots,
+            1,
+            &HashMap::from([(1, 1)]),
+            &[],
+            Scale::Linear,
+        );
+        let deeper = visible(
+            &tree,
+            area,
+            roots,
+            1,
+            &HashMap::from([(1, 1), (4, 2)]),
+            &[],
+            Scale::Linear,
+        );
         let rect = |tiles: &[Tile], id| tiles.iter().find(|t| t.id == Some(id)).unwrap().rect;
         for id in roots {
             assert_eq!(rect(&flat, *id), rect(&open, *id));
@@ -427,7 +488,15 @@ mod tests {
                 bytes: 20,
             },
         ];
-        let tiles = radial(&tree, area, &[1, 2], 1, &HashMap::from([(1, 1)]), &space);
+        let tiles = radial(
+            &tree,
+            area,
+            &[1, 2],
+            1,
+            &HashMap::from([(1, 1)]),
+            &space,
+            Scale::Linear,
+        );
         let mut end = 0.;
         for t in tiles.iter().filter(|t| t.depth == 0) {
             let (a, b) = t.angles.unwrap();
@@ -448,8 +517,33 @@ mod tests {
         assert_eq!(children[1].angles.unwrap().1, parent.1);
         assert_eq!(children[1].bytes, 25);
         assert_eq!(children[1].id, None);
-        let filtered = radial(&tree, area, &[2], 3, &HashMap::new(), &[]);
+        let filtered = radial(&tree, area, &[2], 3, &HashMap::new(), &[], Scale::Linear);
         assert_eq!(filtered[0].angles, Some((0., TAU)));
-        assert!(radial(&tree, area, &[], 2, &HashMap::new(), &[]).is_empty());
+        assert!(radial(&tree, area, &[], 2, &HashMap::new(), &[], Scale::Linear).is_empty());
+    }
+
+    #[test]
+    fn log_scale_increases_visibility_without_changing_bytes() {
+        let tree = Tree {
+            root: PathBuf::new(),
+            elapsed: Duration::ZERO,
+            nodes: vec![
+                node(None, 1025 * 1024, vec![1, 2]),
+                node(Some(0), 1024 * 1024, vec![]),
+                node(Some(0), 1024, vec![]),
+            ],
+        };
+        let area = Rect::from_min_max(pos2(0., 0.), pos2(900., 600.));
+        for layout in [visible, radial] {
+            let tiles = layout(&tree, area, &[1, 2], 1, &HashMap::new(), &[], Scale::Log);
+            let small = tiles.iter().find(|t| t.id == Some(2)).unwrap();
+            assert_eq!(small.bytes, 1024);
+            assert_eq!(tiles.iter().map(|t| t.bytes).sum::<u64>(), 1025 * 1024);
+            let fraction = small.angles.map_or_else(
+                || small.rect.area() / area.area(),
+                |(a, b)| (b - a) / std::f32::consts::TAU,
+            );
+            assert!((0.085..0.10).contains(&fraction));
+        }
     }
 }

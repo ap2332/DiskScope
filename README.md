@@ -6,13 +6,13 @@ DiskScope is a Windows disk space analyzer written in Rust. Its interactive tree
 
 <img width="1917" height="1020" alt="DiskScope screenshot" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Download DiskScope 0.10.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.10.0/DiskScope-0.10.0.exe)
+[**Download DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
 
 ## Quick start
 
 Use the first menu on the toolbar to switch between 15 languages. DiskScope starts in your Windows display language when supported and remembers your choice.
 
-1. Open `DiskScope-0.10.0.exe`.
+1. Open `DiskScope-0.11.0.exe`.
 2. Click **Select scan location…** on the toolbar.
 3. Select a drive or folder, then click **Scan**.
 
@@ -22,7 +22,9 @@ Warm-colored rectangles represent folders; blue rectangles represent files. The 
 
 Choose **Sunburst** to see each folder level as a ring. The angle shows its share of the displayed total. Hover for details, double-click a folder to zoom in and click the center to go up.
 
-Open the path menu at the top right to jump to an ancestor or a direct subfolder.
+The path menu shows one folder name per level, from the scan root to the current folder. Select a level to go back.
+
+**Root** returns to the scan location. Filtering hides free and unread space until you clear the filter. **Log scale** makes small items easier to see in both charts. Sizes and percentages stay accurate.
 
 | Action | Result |
 | --- | --- |
