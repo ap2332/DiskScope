@@ -6,13 +6,13 @@ DiskScope, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidi
 
 <img width="1917" height="1020" alt="DiskScope ekran görüntüsü" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.9.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
+[**DiskScope 0.10.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.10.0/DiskScope-0.10.0.exe)
 
 ## Hızlı başlangıç
 
 Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. DiskScope destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `DiskScope-0.9.0.exe` dosyasını açın.
+1. `DiskScope-0.10.0.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 
@@ -22,7 +22,7 @@ Sıcak renkli dikdörtgenler klasörleri, mavi olanlar dosyaları gösterir. Dik
 
 Her düzeyi bir halkada görmek için **Halka grafik** seçeneğini seçin. Açı, gösterilen toplam içindeki payı belirtir. Ayrıntılar için imleci üzerine getirin, klasöre çift tıklayarak yakınlaştırın ve merkeze tıklayarak üst düzeye dönün.
 
-**3B küre** seçeneğini seçip döndürmek için sürükleyin. Boylam aralığı alan payını gösterir. Daha derin düzeyler güneydedir. Sağ üstteki yol menüsünden üst klasörlere veya doğrudan alt klasörlere geçin.
+Sağ üstteki yol menüsünden üst klasörlere veya doğrudan alt klasörlere geçin.
 
 | İşlem | Sonuç |
 | --- | --- |

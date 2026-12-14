@@ -6,13 +6,13 @@ DiskScope là công cụ phân tích dung lượng đĩa trên Windows được 
 
 <img width="1917" height="1020" alt="Ảnh chụp màn hình DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Tải DiskScope 0.9.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
+[**Tải DiskScope 0.10.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.10.0/DiskScope-0.10.0.exe)
 
 ## Bắt đầu nhanh
 
 Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. DiskScope dùng ngôn ngữ hiển thị của Windows nếu được hỗ trợ và ghi nhớ lựa chọn của bạn.
 
-1. Mở `DiskScope-0.9.0.exe`.
+1. Mở `DiskScope-0.10.0.exe`.
 2. Trên thanh công cụ, nhấp **Chọn vị trí…**.
 3. Chọn ổ đĩa hoặc thư mục, rồi nhấp **Quét**.
 
@@ -22,7 +22,7 @@ Các hình chữ nhật màu ấm đại diện cho thư mục, còn các hình 
 
 Chọn **Biểu đồ tròn** để xem mỗi cấp trên một vòng. Góc biểu thị tỷ lệ trong tổng dung lượng hiển thị. Di chuột để xem chi tiết, nhấp đúp để phóng to thư mục và nhấp vào tâm để quay lên.
 
-Chọn **Khối cầu 3D** và kéo để xoay. Độ rộng theo kinh độ thể hiện tỷ lệ dung lượng. Các cấp sâu hơn nằm về phía nam. Dùng menu đường dẫn ở góc trên bên phải để mở thư mục cấp trên hoặc thư mục con trực tiếp.
+Dùng menu đường dẫn ở góc trên bên phải để mở thư mục cấp trên hoặc thư mục con trực tiếp.
 
 | Thao tác | Kết quả |
 | --- | --- |

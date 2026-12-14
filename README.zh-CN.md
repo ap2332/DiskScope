@@ -6,13 +6,13 @@ DiskScope 是用 Rust 开发的 Windows 磁盘空间分析工具。它用交互�
 
 <img width="1917" height="1020" alt="DiskScope 截图" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**下载 DiskScope 0.9.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
+[**下载 DiskScope 0.10.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.10.0/DiskScope-0.10.0.exe)
 
 ## 快速入门
 
 使用工具栏最左侧的菜单切换 15 种语言。初次启动时默认使用 Windows 显示语言，之后会记住你的选择。
 
-1. 打开 `DiskScope-0.9.0.exe`。
+1. 打开 `DiskScope-0.10.0.exe`。
 2. 在工具栏点击 **选择扫描位置…**。
 3. 选择驱动器或文件夹，再点击 **扫描**。
 
@@ -22,7 +22,7 @@ DiskScope 是用 Rust 开发的 Windows 磁盘空间分析工具。它用交互�
 
 选择 **饼图**，从内向外查看各层文件夹。扇区角度表示占图中总容量的比例。悬停查看详情，双击文件夹放大，点击中心返回上一级。
 
-选择 **3D 球体** 并拖动旋转。经度跨度代表容量占比，越往南显示越深的层级。右上角的路径下拉菜单可跳转到任一上级或直接子文件夹。
+右上角的路径下拉菜单可跳转到任一上级或直接子文件夹。
 
 | 操作 | 效果 |
 | --- | --- |

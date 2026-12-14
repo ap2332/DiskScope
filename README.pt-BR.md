@@ -6,13 +6,13 @@ O DiskScope é um analisador de espaço em disco para Windows escrito em Rust. S
 
 <img width="1917" height="1020" alt="Captura de tela do DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Baixar DiskScope 0.9.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.9.0/DiskScope-0.9.0.exe)
+[**Baixar DiskScope 0.10.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.10.0/DiskScope-0.10.0.exe)
 
 ## Início rápido
 
 Escolha entre 15 idiomas no primeiro menu da barra de ferramentas. O DiskScope usa o idioma do Windows quando disponível e salva sua escolha.
 
-1. Abra `DiskScope-0.9.0.exe`.
+1. Abra `DiskScope-0.10.0.exe`.
 2. Na barra de ferramentas, clique em **Escolher local…**.
 3. Selecione uma unidade ou pasta e clique em **Analisar**.
 
@@ -22,7 +22,7 @@ Retângulos de cores quentes representam pastas; os azuis representam arquivos. 
 
 Selecione **Anéis** para ver um nível por anel. O ângulo indica a proporção do total exibido. Passe o mouse para ver detalhes, clique duas vezes na pasta para ampliar e clique no centro para subir.
 
-Selecione **Esfera 3D** e arraste para girar. A amplitude em longitude indica a proporção do espaço. Os níveis mais profundos ficam ao sul. Use o menu de caminho no canto superior direito para acessar pastas superiores ou subpastas diretas.
+Use o menu de caminho no canto superior direito para acessar pastas superiores ou subpastas diretas.
 
 | Ação | Resultado |
 | --- | --- |

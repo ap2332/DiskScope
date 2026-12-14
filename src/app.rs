@@ -1,6 +1,5 @@
 use diskscope::i18n::tr;
 mod chart;
-mod sphere;
 mod sunburst;
 
 use std::{
@@ -66,7 +65,6 @@ impl Notice {
 enum View {
     Treemap,
     Sunburst,
-    Sphere,
 }
 
 pub struct DiskScope {
@@ -80,7 +78,6 @@ pub struct DiskScope {
     notice: Notice,
     show_licenses: bool,
     view: View,
-    globe: sphere::Globe,
     child_dirs: Vec<usize>,
     layers: usize,
     depth_overrides: HashMap<usize, usize>,
@@ -126,7 +123,6 @@ impl DiskScope {
             notice: Notice::Text(|l| l.welcome),
             show_licenses: false,
             view: View::Treemap,
-            globe: Default::default(),
             child_dirs: Vec::new(),
             layers: 3,
             depth_overrides: HashMap::new(),
@@ -726,7 +722,6 @@ impl eframe::App for DiskScope {
                                     for (mode, label) in [
                                         (View::Treemap, tr().treemap),
                                         (View::Sunburst, tr().sunburst),
-                                        (View::Sphere, tr().sphere),
                                     ] {
                                         if ui
                                             .selectable_value(&mut self.view, mode, label)
@@ -955,55 +950,13 @@ mod click_tests {
     }
 
     #[test]
-    fn path_choices_and_globe_drag_preserve_navigation() {
+    fn path_choices_follow_navigation() {
         let mut app = fixture();
         assert_eq!(app.child_dirs, vec![1, 2]);
         app.enter(1);
         assert_eq!(app.child_dirs, vec![3]);
         app.enter(0);
-        app.view = View::Sphere;
-        let ctx = egui::Context::default();
-        let mut time = 0.0;
-        let mut frame = |app: &mut DiskScope, events| {
-            time += 0.06;
-            let input = egui::RawInput {
-                screen_rect: Some(Rect::from_min_size(
-                    egui::Pos2::ZERO,
-                    egui::vec2(600., 550.),
-                )),
-                events,
-                time: Some(time),
-                ..Default::default()
-            };
-            let _ = ctx.run(input, |ctx| {
-                egui::CentralPanel::default().show(ctx, |ui| app.chart(ui));
-            });
-        };
-        frame(&mut app, vec![]);
-        let center = app.layout.as_ref().unwrap().0.center();
-        let button = |pos, pressed| egui::Event::PointerButton {
-            pos,
-            pressed,
-            button: egui::PointerButton::Primary,
-            modifiers: egui::Modifiers::NONE,
-        };
-        let end = center + egui::vec2(150., 40.);
-        frame(
-            &mut app,
-            vec![egui::Event::PointerMoved(center), button(center, true)],
-        );
-        frame(&mut app, vec![egui::Event::PointerMoved(end)]);
-        frame(&mut app, vec![button(end, false)]);
-        assert_eq!(app.selected, None);
-        assert!(app.depth_overrides.is_empty());
-        assert_eq!(app.current, 0);
-        frame(
-            &mut app,
-            vec![egui::Event::PointerMoved(center), button(center, true)],
-        );
-        frame(&mut app, vec![button(center, false)]);
-        assert!(app.selected.is_some());
-        assert_eq!(app.depth_overrides.len(), 1);
+        assert_eq!(app.child_dirs, vec![1, 2]);
     }
 
     #[test]

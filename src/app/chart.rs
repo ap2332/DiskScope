@@ -25,8 +25,7 @@ impl DiskScope {
             .as_ref()
             .is_none_or(|(last, old, _)| *last != area || old != &extra)
         {
-            self.globe.invalidate();
-            let layout = if self.view != View::Treemap {
+            let layout = if self.view == View::Sunburst {
                 map::radial
             } else {
                 map::visible
@@ -55,28 +54,13 @@ impl DiskScope {
         }
         let pointer = ui.input(|input| input.pointer.hover_pos());
 
-        let hit = ui.interact(
-            area,
-            ui.id().with("treemap"),
-            if self.view == View::Sphere {
-                Sense::click_and_drag()
-            } else {
-                Sense::click()
-            },
-        );
+        let hit = ui.interact(area, ui.id().with("treemap"), Sense::click());
 
-        let hovered = if self.view != View::Treemap {
+        let hovered = if self.view == View::Sunburst {
             let chart = sunburst::Chart::new(area, tiles);
-            let center =
-                self.view == View::Sunburst && pointer.is_some_and(|pos| chart.in_hub(pos));
-            let hovered = if self.view == View::Sphere {
-                self.globe
-                    .draw(&painter, &chart, tree, tiles, &hit, self.selected)
-            } else {
-                let hovered = pointer.and_then(|pos| chart.hit(tiles, pos));
-                chart.draw(&painter, tree, self.current, tiles, hovered, self.selected);
-                hovered
-            };
+            let hovered = pointer.and_then(|pos| chart.hit(tiles, pos));
+            let center = pointer.is_some_and(|pos| chart.in_hub(pos));
+            chart.draw(&painter, tree, self.current, tiles, hovered, self.selected);
             if center && self.current != 0 && hit.hovered() {
                 ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                 hit.clone().on_hover_text(tr().up);
@@ -348,10 +332,6 @@ impl DiskScope {
             if hit.hovered() {
                 let mut description =
                     format!("{}\n{}", node.name.to_string_lossy(), bytes(node.bytes));
-                if self.view == View::Sphere {
-                    let share = sunburst::Chart::new(area, tiles).percentage(node.bytes);
-                    description.push_str(&format!(" · {share}"));
-                }
                 if self.show_unknown && node.pending {
                     description.push_str(&format!("\n{}", tr().unread));
                 }
@@ -361,7 +341,7 @@ impl DiskScope {
                 if node.dir && self.job.is_none() {
                     ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                 }
-                if self.view != View::Treemap {
+                if self.view == View::Sunburst {
                     hit.clone().on_hover_text_at_pointer(description);
                 } else if let Some(tile) = hovered.map(|index| &tiles[index]) {
                     ui.interact(
@@ -398,7 +378,7 @@ impl DiskScope {
                             let can_expand = !folder.children.is_empty()
                                 && !tile.expanded
                                 && tile.depth < 31
-                                && (self.view != View::Treemap
+                                && (self.view == View::Sunburst
                                     || (tile.rect.width() > 24.0 && tile.rect.height() > 20.0));
                             if can_expand {
                                 self.depth_overrides.insert(id, tile.depth + 1);
