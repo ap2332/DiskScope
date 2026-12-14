@@ -1,5 +1,5 @@
-## This Project is under the Apache 2.0 License with `No Attribution` additional permission: 
-```
+## This Project is under the Apache 2.0 License with the No Attribution additional permission: 
+```LICENSE
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -202,10 +202,8 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 ```
-## `No Attribution` additional permission to the Apache 2.0 License
+## No Attribution — Additional Permission to the Apache License, Version 2.0
 
-Notwithstanding Section 4 of the Apache License, Version 2.0, compliance with all requirements of that section is recommended but not required, to the extent that the copyright holders granting this additional permission have the authority to waive such requirements.
+Compliance with the requirements of Section 4 of the Apache License, Version 2.0 (the "License"), is encouraged but not required.
 
-All other terms and conditions of the License remain unchanged.
-
-This additional permission does not waive or modify any third-party license obligations. You must continue to comply with all applicable third-party license terms.
+This additional permission applies only to the extent that the copyright holders granting it have the legal authority to waive such requirements; except as expressly provided herein, all other terms and conditions of the License shall remain in full force and effect, and nothing herein shall be construed to waive, modify, supersede, or otherwise affect any applicable third-party license terms or obligations.
