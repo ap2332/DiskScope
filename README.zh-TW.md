@@ -6,19 +6,21 @@ DiskScope 是以 Rust 開發的 Windows 磁碟空間分析工具。它用互動�
 
 <img width="1917" height="1020" alt="圖片" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**下載 DiskScope 0.7.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
+[**下載 DiskScope 0.8.0（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
 
 ## 快速開始
 
 用工具列最左側的選單切換 15 種語言。首次開啟時會跟隨 Windows 顯示語言，之後會記住你的選擇。
 
-1. 開啟 `DiskScope-0.7.0.exe`。
+1. 開啟 `DiskScope-0.8.0.exe`。
 2. 點選工具列上的 **選擇掃描位置…**。
 3. 選取磁碟機或資料夾，再按 **掃描**。
 
-## 怎麼看矩形圖
+## 怎麼看圖表
 
 暖色方塊代表資料夾，藍色方塊代表檔案。方塊越大，代表該項目的邏輯大小越大。
+
+選擇 **圓餅圖**，從內圈往外看每一層資料夾。扇區角度代表該項目占圖中總容量的比例。移入滑鼠查看詳情，雙擊資料夾放大，點中心返回上一層。
 
 | 操作 | 效果 |
 | --- | --- |

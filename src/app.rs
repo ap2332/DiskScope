@@ -1,5 +1,6 @@
 use diskscope::i18n::tr;
 mod chart;
+mod sunburst;
 
 use std::{
     collections::HashMap,
@@ -69,6 +70,7 @@ pub struct DiskScope {
     query: String,
     matches: Vec<usize>,
     notice: Notice,
+    radial: bool,
     layers: usize,
     depth_overrides: HashMap<usize, usize>,
     context_tile: Option<(usize, usize)>,
@@ -111,6 +113,7 @@ impl DiskScope {
             query: String::new(),
             matches: Vec::new(),
             notice: Notice::Text(|l| l.welcome),
+            radial: false,
             layers: 3,
             depth_overrides: HashMap::new(),
             context_tile: None,
@@ -589,6 +592,13 @@ impl eframe::App for DiskScope {
                             });
                         self.scan_controls(ui, owner);
                         ui.separator();
+                        for (mode, label) in [(false, tr().treemap), (true, tr().sunburst)] {
+                            if ui.selectable_value(&mut self.radial, mode, label).changed() {
+                                self.context_tile = None;
+                                self.layout = None;
+                            }
+                        }
+                        ui.separator();
                         self.controls(ui);
                         if self.tree.is_some() {
                             ui.separator();
@@ -723,9 +733,7 @@ mod click_tests {
         });
     }
 
-    #[test]
-    fn single_click_expands_only_clicked_folder_in_the_chart() {
-        let ctx = egui::Context::default();
+    fn fixture() -> DiskScope {
         let mut app = DiskScope::with_root("fixture".into());
         assert_eq!(app.layers, 3);
         app.layers = 1;
@@ -753,6 +761,63 @@ mod click_tests {
             elapsed: Duration::ZERO,
         });
         app.refresh();
+
+        app
+    }
+
+    #[test]
+    fn radial_clicks_expand_switch_branches_and_go_up() {
+        let mut app = fixture();
+        app.radial = true;
+        let ctx = egui::Context::default();
+        let mut time = 0.0;
+        let mut draw = |app: &mut DiskScope, events| {
+            time += 0.2;
+            let input = egui::RawInput {
+                screen_rect: Some(Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(600., 550.),
+                )),
+                events,
+                time: Some(time),
+                ..Default::default()
+            };
+            let _ = ctx.run(input, |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| app.chart(ui));
+            });
+        };
+        draw(&mut app, vec![]);
+        let center = app.layout.as_ref().unwrap().0.center();
+        let mut click = |app: &mut DiskScope, pos| {
+            for pressed in [true, false] {
+                draw(
+                    app,
+                    vec![
+                        egui::Event::PointerMoved(pos),
+                        egui::Event::PointerButton {
+                            pos,
+                            pressed,
+                            button: egui::PointerButton::Primary,
+                            modifiers: egui::Modifiers::NONE,
+                        },
+                    ],
+                );
+            }
+            draw(app, vec![]);
+        };
+        click(&mut app, center + egui::vec2(100., 0.));
+        assert_eq!(app.depth_overrides, HashMap::from([(1, 1)]));
+        click(&mut app, center - egui::vec2(100., 0.));
+        assert_eq!(app.depth_overrides, HashMap::from([(2, 1)]));
+        app.enter(2);
+        click(&mut app, center);
+        assert_eq!(app.current, 0);
+        assert!(app.depth_overrides.is_empty());
+    }
+    #[test]
+    fn single_click_expands_only_clicked_folder_in_the_chart() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
         let time = std::cell::Cell::new(0.0);
         let run = |app: &mut DiskScope, events| {
             time.set(time.get() + 0.2);

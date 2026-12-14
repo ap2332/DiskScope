@@ -25,7 +25,12 @@ impl DiskScope {
             .as_ref()
             .is_none_or(|(last, old, _)| *last != area || old != &extra)
         {
-            let tiles = map::visible(
+            let layout = if self.radial {
+                map::radial
+            } else {
+                map::visible
+            };
+            let tiles = layout(
                 tree,
                 area,
                 &self.matches,
@@ -48,136 +53,176 @@ impl DiskScope {
             return;
         }
         let pointer = ui.input(|input| input.pointer.hover_pos());
-        let hovered =
-            pointer.and_then(|pos| tiles.iter().rposition(|tile| tile.rect.contains(pos)));
+
         let hit = ui.interact(area, ui.id().with("treemap"), Sense::click());
-        for (i, tile) in tiles.iter().enumerate() {
-            let node = tile.id.map(|id| &tree.nodes[id]);
-            let dir = node.is_some_and(|node| node.dir);
-            let color = if dir {
-                const WARM: [(u8, u8, u8); 8] = [
-                    (234, 192, 148),
-                    (220, 171, 124),
-                    (204, 151, 106),
-                    (185, 132, 91),
-                    (165, 112, 77),
-                    (145, 95, 66),
-                    (125, 81, 58),
-                    (108, 69, 51),
-                ];
-                let (r, g, b) = WARM[tile.depth.min(WARM.len() - 1)];
-                Color32::from_rgb(r, g, b)
-            } else {
-                Color32::from_rgb(60, 104, 147)
-            };
-            let (color, text_color) = match tile.space {
-                Some(SpaceKind::Free) => (Color32::from_gray(184), BASE),
-                Some(SpaceKind::Scanned) => (Color32::from_gray(76), TEXT),
-                Some(SpaceKind::Unread) => (Color32::from_gray(54), TEXT),
-                None if dir && tile.depth <= 4 => (color, BASE),
-                None => (color, TEXT),
-            };
 
-            let outline = if hovered == Some(i) || (tile.id.is_some() && tile.id == self.selected) {
-                ACCENT
-            } else {
-                BASE
-            };
-            painter.rect(
-                tile.rect,
-                1.0,
-                color,
-                Stroke::new(1.0, outline),
-                StrokeKind::Inside,
-            );
-            if extra.iter().any(|tile| tile.kind == SpaceKind::Unread)
-                && node.is_some_and(|n| n.pending || n.read_errors > 0)
-            {
-                let band = Rect::from_min_max(
-                    tile.rect.min,
-                    egui::pos2(
-                        tile.rect.right(),
-                        (tile.rect.top() + 3.0).min(tile.rect.bottom()),
-                    ),
-                );
-                hatch(&painter, band);
-            }
-
-            if tile.space == Some(SpaceKind::Unread) {
-                hatch(&painter, tile.rect);
-            }
-
-            if tile.rect.width() >= 23.0 && tile.rect.height() >= 11.0 {
-                let name = match tile.space {
-                    Some(SpaceKind::Free) => tr().free.into(),
-                    Some(SpaceKind::Scanned) => tr().scanned.into(),
-                    Some(SpaceKind::Unread) => tr().estimated.into(),
-                    None => node.map_or_else(|| tr().other.into(), |n| n.name.to_string_lossy()),
-                };
-                let clip = painter.with_clip_rect(tile.rect.shrink(1.0));
-                if tile.expanded {
-                    let height = 11.0;
-                    let at = tile.rect.left_top() + egui::vec2(2.0, 0.0);
-                    clip.text(
-                        at,
-                        egui::Align2::LEFT_TOP,
-                        format!("{name} · {}", bytes(tile.bytes)),
-                        FontId::proportional(height),
-                        text_color,
-                    );
-                } else {
-                    let lines = tile.rect.height() >= 27.0;
-                    let font = FontId::proportional(
-                        if tile.rect.width() >= 105.0 && tile.rect.height() >= 45.0 {
-                            13.0
-                        } else {
-                            10.0
-                        },
-                    );
-                    let mut job = egui::text::LayoutJob::simple(
-                        name.into_owned(),
-                        font.clone(),
-                        text_color,
-                        tile.rect.width() - 4.0,
-                    );
-                    job.wrap.max_rows = 1;
-                    job.wrap.break_anywhere = true;
-                    let name = clip.layout_job(job);
-                    let size =
-                        lines.then(|| clip.layout_no_wrap(bytes(tile.bytes), font, text_color));
-                    let center = tile.rect.center();
-                    let size_height = size.as_ref().map_or(0.0, |v| v.size().y);
-                    let top = center.y - (name.size().y + size_height) / 2.0;
-                    clip.galley(
-                        egui::pos2(center.x - name.size().x / 2.0, top),
-                        name.clone(),
-                        text_color,
-                    );
-                    if let Some(size) = size {
-                        clip.galley(
-                            egui::pos2(center.x - size.size().x / 2.0, top + name.size().y),
-                            size,
-                            text_color,
-                        );
+        let hovered = if self.radial {
+            let chart = sunburst::Chart::new(area, tiles);
+            let hovered = pointer.and_then(|pos| chart.hit(tiles, pos));
+            let center = pointer.is_some_and(|pos| chart.in_hub(pos));
+            chart.draw(&painter, tree, self.current, tiles, hovered, self.selected);
+            if center && self.current != 0 && hit.hovered() {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                hit.clone().on_hover_text(tr().up);
+                if hit.clicked() {
+                    if let Some(parent) = tree.nodes[self.current].parent {
+                        self.enter(parent);
                     }
+                    return;
                 }
             }
-
-            if let Some(kind) = tile.space {
-                let (label, hint) = match kind {
-                    SpaceKind::Scanned => (tr().scanned, tr().scan_tip),
-                    SpaceKind::Free => (tr().free, tr().free_tip),
-                    SpaceKind::Unread => (tr().estimated, tr().gap_tip),
-                };
-                let id = ui.id().with(("space-patch", kind as u8));
-                let name = format!("{label} · {}", bytes(tile.bytes));
-                let info = ui.interact(tile.rect, id, Sense::hover());
-                info.widget_info(|| {
-                    egui::WidgetInfo::labeled(egui::WidgetType::Label, true, &name)
-                });
-                info.on_hover_text(hint);
+            if let Some(i) = hovered {
+                let tile = &tiles[i];
+                if tile.id.is_none() {
+                    let hint = match tile.space {
+                        Some(SpaceKind::Free) => tr().free_tip,
+                        Some(SpaceKind::Unread) => tr().gap_tip,
+                        Some(SpaceKind::Scanned) => tr().scan_tip,
+                        None => tr().other,
+                    };
+                    hit.clone().on_hover_text_at_pointer(format!(
+                        "{}\n{}",
+                        hint,
+                        bytes(tile.bytes)
+                    ));
+                }
             }
-        }
+            hovered
+        } else {
+            let hovered =
+                pointer.and_then(|pos| tiles.iter().rposition(|tile| tile.rect.contains(pos)));
+            for (i, tile) in tiles.iter().enumerate() {
+                let node = tile.id.map(|id| &tree.nodes[id]);
+                let dir = node.is_some_and(|node| node.dir);
+                let color = if dir {
+                    const WARM: [(u8, u8, u8); 8] = [
+                        (234, 192, 148),
+                        (220, 171, 124),
+                        (204, 151, 106),
+                        (185, 132, 91),
+                        (165, 112, 77),
+                        (145, 95, 66),
+                        (125, 81, 58),
+                        (108, 69, 51),
+                    ];
+                    let (r, g, b) = WARM[tile.depth.min(WARM.len() - 1)];
+                    Color32::from_rgb(r, g, b)
+                } else {
+                    Color32::from_rgb(60, 104, 147)
+                };
+                let (color, text_color) = match tile.space {
+                    Some(SpaceKind::Free) => (Color32::from_gray(184), BASE),
+                    Some(SpaceKind::Scanned) => (Color32::from_gray(76), TEXT),
+                    Some(SpaceKind::Unread) => (Color32::from_gray(54), TEXT),
+                    None if dir && tile.depth <= 4 => (color, BASE),
+                    None => (color, TEXT),
+                };
+
+                let outline =
+                    if hovered == Some(i) || (tile.id.is_some() && tile.id == self.selected) {
+                        ACCENT
+                    } else {
+                        BASE
+                    };
+                painter.rect(
+                    tile.rect,
+                    1.0,
+                    color,
+                    Stroke::new(1.0, outline),
+                    StrokeKind::Inside,
+                );
+                if extra.iter().any(|tile| tile.kind == SpaceKind::Unread)
+                    && node.is_some_and(|n| n.pending || n.read_errors > 0)
+                {
+                    let band = Rect::from_min_max(
+                        tile.rect.min,
+                        egui::pos2(
+                            tile.rect.right(),
+                            (tile.rect.top() + 3.0).min(tile.rect.bottom()),
+                        ),
+                    );
+                    hatch(&painter, band);
+                }
+
+                if tile.space == Some(SpaceKind::Unread) {
+                    hatch(&painter, tile.rect);
+                }
+
+                if tile.rect.width() >= 23.0 && tile.rect.height() >= 11.0 {
+                    let name = match tile.space {
+                        Some(SpaceKind::Free) => tr().free.into(),
+                        Some(SpaceKind::Scanned) => tr().scanned.into(),
+                        Some(SpaceKind::Unread) => tr().estimated.into(),
+                        None => {
+                            node.map_or_else(|| tr().other.into(), |n| n.name.to_string_lossy())
+                        }
+                    };
+                    let clip = painter.with_clip_rect(tile.rect.shrink(1.0));
+                    if tile.expanded {
+                        let height = 11.0;
+                        let at = tile.rect.left_top() + egui::vec2(2.0, 0.0);
+                        clip.text(
+                            at,
+                            egui::Align2::LEFT_TOP,
+                            format!("{name} · {}", bytes(tile.bytes)),
+                            FontId::proportional(height),
+                            text_color,
+                        );
+                    } else {
+                        let lines = tile.rect.height() >= 27.0;
+                        let font = FontId::proportional(
+                            if tile.rect.width() >= 105.0 && tile.rect.height() >= 45.0 {
+                                13.0
+                            } else {
+                                10.0
+                            },
+                        );
+                        let mut job = egui::text::LayoutJob::simple(
+                            name.into_owned(),
+                            font.clone(),
+                            text_color,
+                            tile.rect.width() - 4.0,
+                        );
+                        job.wrap.max_rows = 1;
+                        job.wrap.break_anywhere = true;
+                        let name = clip.layout_job(job);
+                        let size =
+                            lines.then(|| clip.layout_no_wrap(bytes(tile.bytes), font, text_color));
+                        let center = tile.rect.center();
+                        let size_height = size.as_ref().map_or(0.0, |v| v.size().y);
+                        let top = center.y - (name.size().y + size_height) / 2.0;
+                        clip.galley(
+                            egui::pos2(center.x - name.size().x / 2.0, top),
+                            name.clone(),
+                            text_color,
+                        );
+                        if let Some(size) = size {
+                            clip.galley(
+                                egui::pos2(center.x - size.size().x / 2.0, top + name.size().y),
+                                size,
+                                text_color,
+                            );
+                        }
+                    }
+                }
+
+                if let Some(kind) = tile.space {
+                    let (label, hint) = match kind {
+                        SpaceKind::Scanned => (tr().scanned, tr().scan_tip),
+                        SpaceKind::Free => (tr().free, tr().free_tip),
+                        SpaceKind::Unread => (tr().estimated, tr().gap_tip),
+                    };
+                    let id = ui.id().with(("space-patch", kind as u8));
+                    let name = format!("{label} · {}", bytes(tile.bytes));
+                    let info = ui.interact(tile.rect, id, Sense::hover());
+                    info.widget_info(|| {
+                        egui::WidgetInfo::labeled(egui::WidgetType::Label, true, &name)
+                    });
+                    info.on_hover_text(hint);
+                }
+            }
+            hovered
+        };
         if hit.secondary_clicked() && self.job.is_none() && self.recycling.is_none() {
             self.context_tile = hovered.and_then(|i| tiles[i].id.map(|id| (id, tiles[i].depth)));
         }
@@ -296,7 +341,9 @@ impl DiskScope {
                 if node.dir && self.job.is_none() {
                     ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                 }
-                if let Some(tile) = hovered.map(|index| &tiles[index]) {
+                if self.radial {
+                    hit.clone().on_hover_text_at_pointer(description);
+                } else if let Some(tile) = hovered.map(|index| &tiles[index]) {
                     ui.interact(
                         tile.rect,
                         ui.id().with(("treemap-tooltip", id)),
@@ -331,8 +378,8 @@ impl DiskScope {
                             let can_expand = !folder.children.is_empty()
                                 && !tile.expanded
                                 && tile.depth < 31
-                                && tile.rect.width() > 24.0
-                                && tile.rect.height() > 20.0;
+                                && (self.radial
+                                    || (tile.rect.width() > 24.0 && tile.rect.height() > 20.0));
                             if can_expand {
                                 self.depth_overrides.insert(id, tile.depth + 1);
                             }

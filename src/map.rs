@@ -16,6 +16,7 @@ pub struct SpaceTile {
 }
 
 pub struct Tile {
+    pub angles: Option<(f32, f32)>,
     pub rect: Rect,
     pub id: Option<usize>,
     pub space: Option<SpaceKind>,
@@ -40,20 +41,7 @@ pub fn visible(
     space: &[SpaceTile],
 ) -> Vec<Tile> {
     let mut tiles = Vec::new();
-    let mut items = weights(tree, matches, 1400);
-    items.extend(
-        space
-            .iter()
-            .filter(|tile| tile.bytes > 0)
-            .map(|tile| Weight {
-                id: None,
-                space: Some(tile.kind),
-                bytes: tile.bytes,
-            }),
-    );
-    if !space.is_empty() {
-        items.sort_by_key(|tile| Reverse(tile.bytes));
-    }
+    let items = roots(tree, matches, space);
     let mut map = Map {
         tree,
         tiles: &mut tiles,
@@ -114,6 +102,7 @@ impl Map<'_> {
             let tile_index = self.tiles.len();
             self.tiles.push(Tile {
                 rect: inset,
+                angles: None,
                 id,
                 space,
                 depth,
@@ -128,20 +117,7 @@ impl Map<'_> {
                     && area.height() > 20.0
                     && !node.children.is_empty()
                 {
-                    let mut children = weights(self.tree, &node.children, 480);
-                    let represented = children
-                        .iter()
-                        .map(|child| child.bytes)
-                        .fold(0u64, u64::saturating_add);
-                    let remainder = bytes.saturating_sub(represented);
-                    if remainder != 0 {
-                        children.push(Weight {
-                            id: None,
-                            space: None,
-                            bytes: remainder,
-                        });
-                        children.sort_by_key(|child| Reverse(child.bytes));
-                    }
+                    let children = descendants(self.tree, id);
                     let bounds = Rect::from_min_max(
                         inset.min + eframe::egui::vec2(1.0, 12.0),
                         inset.max - eframe::egui::vec2(1.0, 1.0),
@@ -175,6 +151,140 @@ impl Map<'_> {
         };
         self.partition(&items[..split], a, depth, limit);
         self.partition(&items[split..], b, depth, limit);
+    }
+}
+
+fn roots(tree: &Tree, matches: &[usize], space: &[SpaceTile]) -> Vec<Weight> {
+    let mut items = weights(tree, matches, 1400);
+    items.extend(
+        space
+            .iter()
+            .filter(|tile| tile.bytes > 0)
+            .map(|tile| Weight {
+                id: None,
+                space: Some(tile.kind),
+                bytes: tile.bytes,
+            }),
+    );
+    if !space.is_empty() {
+        items.sort_by_key(|tile| Reverse(tile.bytes));
+    }
+
+    items
+}
+fn descendants(tree: &Tree, id: usize) -> Vec<Weight> {
+    let node = &tree.nodes[id];
+    let bytes = node.bytes;
+    let mut children = weights(tree, &node.children, 480);
+    let represented = children
+        .iter()
+        .map(|child| child.bytes)
+        .fold(0u64, u64::saturating_add);
+    let remainder = bytes.saturating_sub(represented);
+    if remainder != 0 {
+        children.push(Weight {
+            id: None,
+            space: None,
+            bytes: remainder,
+        });
+        children.sort_by_key(|child| Reverse(child.bytes));
+    }
+
+    children
+}
+// Angles are clockwise from twelve o'clock. A child's interval is always
+// inside its parent's interval, even when a preview omits some children.
+pub fn radial(
+    tree: &Tree,
+    area: Rect,
+    matches: &[usize],
+    layers: usize,
+    overrides: &HashMap<usize, usize>,
+    space: &[SpaceTile],
+) -> Vec<Tile> {
+    let mut tiles = Vec::new();
+    let mut map = Map {
+        tree,
+        tiles: &mut tiles,
+        overrides,
+    };
+    map.ring(
+        roots(tree, matches, space),
+        area,
+        (0.0, std::f32::consts::TAU),
+        0,
+        layers.saturating_sub(1),
+    );
+    tiles
+}
+
+impl Map<'_> {
+    fn ring(
+        &mut self,
+        mut items: Vec<Weight>,
+        area: Rect,
+        span: (f32, f32),
+        depth: usize,
+        limit: usize,
+    ) {
+        let total: f64 = items.iter().map(|w| w.bytes as f64).sum();
+        if total == 0.0 {
+            return;
+        }
+        let pixels = (span.1 - span.0) * area.height().min(area.width()) * 0.5;
+        // Combine subpixel slices instead of drawing thousands of invisible wedges.
+        let mut other = 0u64;
+        items.retain(|w| {
+            if w.space.is_none() && (w.id.is_none() || pixels as f64 * (w.bytes as f64) < total) {
+                other = other.saturating_add(w.bytes);
+                false
+            } else {
+                true
+            }
+        });
+        if other > 0 {
+            items.push(Weight {
+                id: None,
+                space: None,
+                bytes: other,
+            });
+            items.sort_by_key(|w| Reverse(w.bytes));
+        }
+        let mut start = span.0;
+        let mut sum = 0.0;
+        let count = items.len();
+        for (i, w) in items.into_iter().enumerate() {
+            sum += w.bytes as f64;
+            let end = if i + 1 == count {
+                span.1
+            } else {
+                span.0 + (span.1 - span.0) * (sum / total) as f32
+            };
+            let index = self.tiles.len();
+            self.tiles.push(Tile {
+                rect: area,
+                angles: Some((start, end)),
+                id: w.id,
+                bytes: w.bytes,
+                space: w.space,
+                depth,
+                expanded: false,
+            });
+            if let Some(id) = w.id {
+                let levels = self.overrides.get(&id).copied().unwrap_or(limit);
+                if depth < levels && !self.tree.nodes[id].children.is_empty() {
+                    self.ring(
+                        descendants(self.tree, id),
+                        area,
+                        (start, end),
+                        depth + 1,
+                        levels,
+                    );
+                    self.tiles[index].expanded = self.tiles.len() > index + 1;
+                }
+            }
+            start = end;
+        }
     }
 }
 
@@ -291,5 +401,55 @@ mod tests {
         assert_eq!(rect(&open, 5), rect(&deeper, 5));
         assert!(rect(&deeper, 4).contains_rect(rect(&deeper, 7)));
         assert!(!deeper.iter().any(|tile| tile.id == Some(6)));
+    }
+
+    #[test]
+    fn radial_shares_respect_depth_space_and_incomplete_previews() {
+        use std::f32::consts::TAU;
+        let tree = Tree {
+            root: PathBuf::new(),
+            elapsed: Duration::ZERO,
+            nodes: vec![
+                node(None, 100, vec![1, 2]),
+                node(Some(0), 75, vec![3]),
+                node(Some(0), 25, vec![]),
+                node(Some(1), 50, vec![]),
+            ],
+        };
+        let area = Rect::from_min_max(pos2(0., 0.), pos2(800., 500.));
+        let space = [
+            SpaceTile {
+                kind: SpaceKind::Free,
+                bytes: 80,
+            },
+            SpaceTile {
+                kind: SpaceKind::Unread,
+                bytes: 20,
+            },
+        ];
+        let tiles = radial(&tree, area, &[1, 2], 1, &HashMap::from([(1, 1)]), &space);
+        let mut end = 0.;
+        for t in tiles.iter().filter(|t| t.depth == 0) {
+            let (a, b) = t.angles.unwrap();
+            assert_eq!(a, end);
+            assert!(((b - a) / TAU - t.bytes as f32 / 200.).abs() < 0.00001);
+            end = b;
+        }
+        assert_eq!(end, TAU);
+        let parent = tiles
+            .iter()
+            .find(|t| t.id == Some(1))
+            .unwrap()
+            .angles
+            .unwrap();
+        let children = tiles.iter().filter(|t| t.depth == 1).collect::<Vec<_>>();
+        assert_eq!(children.len(), 2);
+        assert_eq!(children[0].angles.unwrap().0, parent.0);
+        assert_eq!(children[1].angles.unwrap().1, parent.1);
+        assert_eq!(children[1].bytes, 25);
+        assert_eq!(children[1].id, None);
+        let filtered = radial(&tree, area, &[2], 3, &HashMap::new(), &[]);
+        assert_eq!(filtered[0].angles, Some((0., TAU)));
+        assert!(radial(&tree, area, &[], 2, &HashMap::new(), &[]).is_empty());
     }
 }

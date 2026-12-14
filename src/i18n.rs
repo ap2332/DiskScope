@@ -19,6 +19,8 @@ macro_rules! catalog {
     };
 }
 catalog!(
+    treemap,
+    sunburst,
     name,
     title,
     choose,
@@ -75,6 +77,8 @@ catalog!(
 pub static LANGUAGES: &[Language] = &[
     Language {
         code: "en",
+        treemap: "Treemap",
+        sunburst: "Sunburst",
         name: "English",
         title: "Disk space analyzer",
         choose: "Select scan location…",
@@ -129,6 +133,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "zh-TW",
+        treemap: "矩形圖",
+        sunburst: "圓餅圖",
         name: "繁體中文",
         title: "磁碟空間分析",
         choose: "選擇掃描位置…",
@@ -183,6 +189,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "zh-CN",
+        treemap: "矩形图",
+        sunburst: "饼图",
         name: "简体中文",
         title: "磁盘空间分析",
         choose: "选择扫描位置…",
@@ -237,6 +245,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "es",
+        treemap: "Rectángulos",
+        sunburst: "Anillos",
         name: "Español",
         title: "Análisis de disco",
         choose: "Elegir ubicación…",
@@ -291,6 +301,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "de",
+        treemap: "Baumkarte",
+        sunburst: "Ringdiagramm",
         name: "Deutsch",
         title: "Speicherplatzanalyse",
         choose: "Scanort wählen…",
@@ -345,6 +357,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "ja",
+        treemap: "矩形図",
+        sunburst: "円グラフ",
         name: "日本語",
         title: "ディスク使用量",
         choose: "スキャン先を選択…",
@@ -399,6 +413,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "ko",
+        treemap: "트리맵",
+        sunburst: "원형 차트",
         name: "한국어",
         title: "디스크 공간 분석",
         choose: "검사 위치 선택…",
@@ -453,6 +469,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "fr",
+        treemap: "Rectangles",
+        sunburst: "Anneaux",
         name: "Français",
         title: "Analyse du disque",
         choose: "Choisir un emplacement…",
@@ -507,6 +525,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "pt-BR",
+        treemap: "Retângulos",
+        sunburst: "Anéis",
         name: "Português (BR)",
         title: "Análise de disco",
         choose: "Escolher local…",
@@ -561,6 +581,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "ru",
+        treemap: "Карта",
+        sunburst: "Кольца",
         name: "Русский",
         title: "Анализ диска",
         choose: "Выбрать папку…",
@@ -615,6 +637,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "it",
+        treemap: "Rettangoli",
+        sunburst: "Anelli",
         name: "Italiano",
         title: "Analisi disco",
         choose: "Scegli percorso…",
@@ -669,6 +693,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "ar",
+        treemap: "ﺕﻼﻴﻄﺘﺴﻣ",
+        sunburst: "ﺕﺎﻘﻠﺣ",
         name: "ﺔﻴﺑﺮﻌﻟﺍ", // العربية
         title: "ﺹﺮﻘﻟﺍ ﺔﺣﺎﺴﻣ ﻞﻴﻠﺤﺗ", // تحليل مساحة القرص
         choose: "…ﺺﺤﻔﻟﺍ ﻊﻗﻮﻣ ﺭﺎﻴﺘﺧﺍ", // اختيار موقع الفحص…
@@ -723,6 +749,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "id",
+        treemap: "Peta pohon",
+        sunburst: "Cincin",
         name: "Bahasa Indonesia",
         title: "Analisis ruang disk",
         choose: "Pilih lokasi…",
@@ -777,6 +805,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "vi",
+        treemap: "Bản đồ cây",
+        sunburst: "Biểu đồ tròn",
         name: "Tiếng Việt",
         title: "Phân tích ổ đĩa",
         choose: "Chọn vị trí…",
@@ -831,6 +861,8 @@ pub static LANGUAGES: &[Language] = &[
     },
     Language {
         code: "tr",
+        treemap: "Ağaç haritası",
+        sunburst: "Halka grafik",
         name: "Türkçe",
         title: "Disk alanı analizi",
         choose: "Konum seç…",

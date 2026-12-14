@@ -6,19 +6,21 @@ DiskScope adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust.
 
 <img width="1917" height="1020" alt="Tangkapan layar DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Unduh DiskScope 0.7.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
+[**Unduh DiskScope 0.8.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
 
 ## Mulai cepat
 
 Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. DiskScope menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `DiskScope-0.7.0.exe`.
+1. Buka `DiskScope-0.8.0.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 
-## Membaca peta pohon
+## Membaca diagram
 
 Persegi panjang berwarna hangat menandai folder, sedangkan yang berwarna biru menandai berkas. Makin besar persegi panjang, makin besar ukuran logis itemnya.
+
+Pilih **Cincin** untuk melihat satu tingkat per cincin. Sudut menunjukkan bagian dari total yang ditampilkan. Arahkan penunjuk untuk melihat detail, klik dua kali untuk memperbesar folder dan klik tengah diagram untuk naik.
 
 | Tindakan | Hasil |
 | --- | --- |

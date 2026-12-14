@@ -6,19 +6,21 @@ DiskScope ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Ei
 
 <img width="1917" height="1020" alt="Screenshot von DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.7.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
+[**DiskScope 0.8.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
 
 ## Schnellstart
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. DiskScope übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `DiskScope-0.7.0.exe`.
+1. Öffne `DiskScope-0.8.0.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 
-## Die Treemap lesen
+## Diagramme lesen
 
 Warme Farben stehen für Ordner, blaue für Dateien. Je größer das Rechteck, desto größer die logische Größe des Elements.
+
+Wähle **Ringdiagramm** für einen Ring pro Ebene. Der Winkel zeigt den Anteil am dargestellten Gesamtvolumen. Mit der Maus siehst du Details, ein Doppelklick öffnet den Ordner und ein Klick in die Mitte führt zurück.
 
 | Aktion | Ergebnis |
 | --- | --- |

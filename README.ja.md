@@ -6,19 +6,21 @@ DiskScope は Rust で開発した Windows 向けディスク容量分析ツー�
 
 <img width="1917" height="1020" alt="DiskScope のスクリーンショット" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.7.0 をダウンロード（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
+[**DiskScope 0.8.0 をダウンロード（Windows x64）**](https://github.com/ap2332/DiskScope/releases/download/v0.8.0/DiskScope-0.8.0.exe)
 
 ## クイックスタート
 
 ツールバー左端のメニューで15言語を切り替えられます。初回は対応する Windows の表示言語が使われ、変更すると選択が保存されます。
 
-1. `DiskScope-0.7.0.exe` を開きます。
+1. `DiskScope-0.8.0.exe` を開きます。
 2. ツールバーの **スキャン先を選択…**をクリックします。
 3. ドライブまたはフォルダーを選び、**スキャン**をクリックします。
 
-## ツリーマップの見方
+## グラフの見方
 
 暖色の四角はフォルダー、青色の四角はファイルを示します。四角が大きいほど、項目の論理サイズが大きくなります。
+
+**円グラフ** では内側から順に各階層を表示します。扇形の角度は表示総量に対する割合です。マウスを合わせて詳細を確認し、ダブルクリックでフォルダーを拡大、中央をクリックして上の階層に戻ります。
 
 | 操作 | 結果 |
 | --- | --- |
