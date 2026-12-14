@@ -1,6 +1,6 @@
 [package]
 name = "diskscope"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2021"
 rust-version = "1.85"
 default-run = "diskscope"
@@ -16,7 +16,7 @@ lto = "thin"
 
 [target.'cfg(windows)'.dependencies]
 raw-window-handle = "0.6.2"
-windows = { version = "0.58.0", features = ["Win32_System_Com", "Win32_UI_Shell", "Win32_Storage_FileSystem"] }
+windows = { version = "0.58.0", features = ["Win32_Globalization", "Win32_System_Com", "Win32_UI_Shell", "Win32_Storage_FileSystem"] }
 
 
 

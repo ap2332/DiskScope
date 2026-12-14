@@ -1,3 +1,4 @@
+use diskscope::i18n::tr;
 mod chart;
 
 use std::{
@@ -28,6 +29,37 @@ struct Job {
     receiver: mpsc::Receiver<ScanEvent>,
 }
 
+enum Notice {
+    Text(fn(&diskscope::i18n::Language) -> &'static str),
+    Error(fn(&diskscope::i18n::Language) -> &'static str, String),
+    Progress(
+        fn(&diskscope::i18n::Language) -> &'static str,
+        [u64; 4],
+        Option<u128>,
+    ),
+}
+impl Notice {
+    fn render(&self, l: &diskscope::i18n::Language) -> String {
+        match self {
+            Self::Text(label) => label(l).into(),
+            Self::Error(label, detail) => format!("{} · {detail}", label(l)),
+            Self::Progress(label, [files, dirs, skipped, errors], ms) => {
+                let mut text = format!(
+                    "{}  ·  {} {files}  ·  {} {dirs}  ·  {} {skipped}  ·  {} {errors}",
+                    label(l),
+                    l.files,
+                    l.folders,
+                    l.skipped,
+                    l.errors
+                );
+                if let Some(ms) = ms {
+                    text.push_str(&format!("  ·  {ms} ms"));
+                }
+                text
+            }
+        }
+    }
+}
 pub struct DiskScope {
     root: PathBuf,
     job: Option<Job>,
@@ -36,7 +68,7 @@ pub struct DiskScope {
     selected: Option<usize>,
     query: String,
     matches: Vec<usize>,
-    notice: String,
+    notice: Notice,
     layers: usize,
     depth_overrides: HashMap<usize, usize>,
     context_tile: Option<(usize, usize)>,
@@ -64,7 +96,7 @@ impl DiskScope {
         let root = initial.clone().unwrap_or_default();
         let mut app = Self::with_root(root);
         if initial.is_some() {
-            app.start(ctx, "準備掃描…");
+            app.start(ctx, Notice::Text(|l| l.scanning));
         }
         app
     }
@@ -78,7 +110,7 @@ impl DiskScope {
             selected: None,
             query: String::new(),
             matches: Vec::new(),
-            notice: "選擇磁碟機或資料夾即可開始掃描。".into(),
+            notice: Notice::Text(|l| l.welcome),
             layers: 3,
             depth_overrides: HashMap::new(),
             context_tile: None,
@@ -92,7 +124,7 @@ impl DiskScope {
         }
     }
 
-    fn start(&mut self, ctx: &egui::Context, started_notice: &str) {
+    fn start(&mut self, ctx: &egui::Context, started_notice: Notice) {
         if self.job.is_some() || self.recycling.is_some() {
             return;
         }
@@ -117,7 +149,7 @@ impl DiskScope {
                 repaint.request_repaint();
             });
         if let Err(error) = thread {
-            self.notice = format!("無法啟動掃描：{error}");
+            self.notice = Notice::Error(|l| l.failed, error.to_string());
             return;
         }
         self.tree = None;
@@ -130,19 +162,18 @@ impl DiskScope {
         self.layout = None;
         self.matches.clear();
         self.job = Some(Job { progress, receiver });
-        self.notice = started_notice.into();
+        self.notice = started_notice;
     }
 
     fn poll(&mut self, ctx: &egui::Context) {
         let Some(job) = self.job.as_ref() else { return };
         let p = &job.progress;
-        let summary = format!(
-            "{} 個檔案  ·  {} 個目錄  ·  略過 {}  ·  讀取錯誤 {}",
+        let summary = [
             p.files.load(Relaxed),
             p.dirs.load(Relaxed),
             p.skipped.load(Relaxed),
-            p.errors.load(Relaxed)
-        );
+            p.errors.load(Relaxed),
+        ];
         let cancelled = p.cancel.load(Relaxed);
         let event = loop {
             match job.receiver.try_recv() {
@@ -158,31 +189,32 @@ impl DiskScope {
         };
         match event {
             Ok(Ok(tree)) if !cancelled => {
-                self.notice = format!("掃描完成  ·  {summary}  ·  {} ms", tree.elapsed.as_millis());
+                self.notice =
+                    Notice::Progress(|l| l.complete, summary, Some(tree.elapsed.as_millis()));
                 self.tree = Some(tree);
                 self.job = None;
                 self.refresh();
             }
             Ok(Ok(_)) => {
-                self.notice = format!("掃描已取消  ·  {summary}");
+                self.notice = Notice::Progress(|l| l.cancelled, summary, None);
                 self.job = None;
                 self.tree = None;
             }
             Ok(Err(error)) => {
-                self.notice = format!("掃描失敗：{error}");
+                self.notice = Notice::Error(|l| l.failed, error.to_string());
                 self.job = None;
                 self.tree = None;
             }
             Err(mpsc::TryRecvError::Disconnected) => {
-                self.notice = "掃描工作未能完成。".into();
+                self.notice = Notice::Text(|l| l.failed);
                 self.job = None;
                 self.tree = None;
             }
             Err(mpsc::TryRecvError::Empty) => {
                 self.notice = if cancelled {
-                    format!("正在取消  ·  {summary}")
+                    Notice::Progress(|l| l.cancelling, summary, None)
                 } else {
-                    format!("掃描中  ·  {summary}")
+                    Notice::Progress(|l| l.scanning, summary, None)
                 };
                 if let Some(tree) = p.take_preview() {
                     self.tree = Some(tree);
@@ -235,17 +267,17 @@ impl DiskScope {
         if ui
             .add_enabled(
                 enabled,
-                egui::Button::new("選擇掃描位置…").fill(Color32::from_gray(70)),
+                egui::Button::new(tr().choose).fill(Color32::from_gray(70)),
             )
             .clicked()
         {
             match shell::choose_folder(owner) {
                 Ok(Some(path)) => {
                     self.root = path;
-                    self.start(ui.ctx(), "準備掃描…");
+                    self.start(ui.ctx(), Notice::Text(|l| l.scanning));
                 }
                 Ok(None) => {}
-                Err(error) => self.notice = format!("無法開啟資料夾選擇視窗：{error}"),
+                Err(error) => self.notice = Notice::Error(|l| l.shell_error, error.to_string()),
             }
         }
         if let Some(job) = &self.job {
@@ -253,7 +285,7 @@ impl DiskScope {
             if ui
                 .add_enabled(
                     !job.progress.cancel.load(Relaxed),
-                    egui::Button::new("取消掃描"),
+                    egui::Button::new(tr().cancel),
                 )
                 .clicked()
             {
@@ -282,7 +314,7 @@ impl DiskScope {
         ui.horizontal(|ui| {
             let parent = paths.get(1).map(|(id, _)| *id);
             if ui
-                .add_enabled(parent.is_some(), egui::Button::new("上一層"))
+                .add_enabled(parent.is_some(), egui::Button::new(tr().up))
                 .clicked()
             {
                 destination = parent;
@@ -305,19 +337,19 @@ impl DiskScope {
     fn controls(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             if ui
-                .add_enabled(self.layers > 1, egui::Button::new("更淺層"))
+                .add_enabled(self.layers > 1, egui::Button::new(tr().less))
                 .clicked()
             {
                 self.set_layers(self.layers - 1);
             }
 
             let mut layers = self.layers;
-            let depth_label = format!("顯示層數 {:02}", self.layers);
+            let depth_label = format!("{} {:02}", tr().depth, self.layers);
             let chooser = egui::ComboBox::from_id_salt("treemap-depth")
                 .selected_text(&depth_label)
                 .show_ui(ui, |ui| {
                     for level in 1..=32 {
-                        ui.selectable_value(&mut layers, level, format!("{level} 層"));
+                        ui.selectable_value(&mut layers, level, level.to_string());
                     }
                 });
             ui.ctx()
@@ -327,30 +359,30 @@ impl DiskScope {
             }
 
             if ui
-                .add_enabled(self.layers < 32, egui::Button::new("更深層"))
+                .add_enabled(self.layers < 32, egui::Button::new(tr().more))
                 .clicked()
             {
                 self.set_layers(self.layers + 1);
             }
             ui.separator();
-            if ui.checkbox(&mut self.show_free, "顯示可用空間").changed() {
+            if ui.checkbox(&mut self.show_free, tr().free).changed() {
                 self.free_choice = Some(self.show_free);
             }
-            ui.checkbox(&mut self.show_unknown, "顯示未讀取／無法讀取");
+            ui.checkbox(&mut self.show_unknown, tr().unread);
             ui.separator();
             let filter = ui.add(
                 egui::TextEdit::singleline(&mut self.query)
-                    .hint_text("依名稱篩選此層")
+                    .hint_text(tr().filter)
                     .desired_width(155.0),
             );
             filter.widget_info(|| {
-                egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, "依名稱篩選此層")
+                egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, tr().filter)
             });
             if filter.changed() {
                 self.selected = None;
                 self.refresh();
             }
-            if !self.depth_overrides.is_empty() && ui.button("重設局部深度").clicked() {
+            if !self.depth_overrides.is_empty() && ui.button(tr().reset).clicked() {
                 self.depth_overrides.clear();
                 self.layout = None;
             }
@@ -386,15 +418,15 @@ impl DiskScope {
                     if let Some(tree) = &self.tree {
                         self.root = tree.root.clone();
                     }
-                    self.start(ctx, "已移至回收筒，正在重新掃描…");
+                    self.start(ctx, Notice::Text(|l| l.rescan));
                 }
                 Ok(Err(error)) => {
                     self.recycling = None;
-                    self.notice = format!("回收失敗：{error}");
+                    self.notice = Notice::Error(|l| l.recycle_error, error.to_string());
                 }
                 Err(mpsc::TryRecvError::Disconnected) => {
                     self.recycling = None;
-                    self.notice = "無法確認回收結果，請重新掃描。".into();
+                    self.notice = Notice::Text(|l| l.unknown);
                 }
                 Err(mpsc::TryRecvError::Empty) => {
                     ctx.request_repaint_after(Duration::from_millis(150))
@@ -409,16 +441,16 @@ impl DiskScope {
         let mut cancel = false;
         egui::Modal::new(egui::Id::new("confirm-recycle")).show(ctx, |ui| {
             ui.set_width(450.0);
-            ui.heading("移至回收筒？");
+            ui.heading(tr().confirm);
             ui.label(target.path.to_string_lossy());
             if target.directory {
-                ui.label("資料夾內的所有項目也會一起回收。");
+                ui.label(tr().warning);
             }
             ui.horizontal(|ui| {
-                if ui.button("取消").clicked() {
+                if ui.button(tr().cancel).clicked() {
                     cancel = true;
                 }
-                if ui.button("確認移至回收筒").clicked() {
+                if ui.button(tr().recycle).clicked() {
                     accept = true;
                 }
             });
@@ -437,11 +469,11 @@ impl DiskScope {
                         repaint.request_repaint();
                     })
                 {
-                    self.notice = format!("無法啟動回收：{error}");
+                    self.notice = Notice::Error(|l| l.recycle_error, error.to_string());
                     return;
                 }
                 self.recycling = Some(rx);
-                self.notice = "正在移至回收筒…".into();
+                self.notice = Notice::Text(|l| l.recycling);
             }
         }
     }
@@ -526,7 +558,7 @@ impl eframe::App for DiskScope {
 
         egui::TopBottomPanel::bottom("disk-status").show(ctx, |ui| {
             ui.add_space(3.0);
-            ui.label(RichText::new(&self.notice).color(MUTED));
+            ui.label(RichText::new(self.notice.render(tr())).color(MUTED));
             ui.add_space(3.0);
         });
         egui::CentralPanel::default().show(ctx, |ui| {
@@ -534,6 +566,27 @@ impl eframe::App for DiskScope {
                 .id_salt("treemap-actions")
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
+                        let current = tr();
+                        egui::ComboBox::from_id_salt("language")
+                            .selected_text(current.name)
+                            .height(420.0)
+                            .show_ui(ui, |ui| {
+                                for lang in diskscope::i18n::LANGUAGES {
+                                    if ui
+                                        .selectable_label(lang.code == current.code, lang.name)
+                                        .clicked()
+                                    {
+                                        if let Err(error) = diskscope::i18n::select(lang.code) {
+                                            self.notice =
+                                                Notice::Error(|l| l.save_error, error.to_string());
+                                        }
+                                        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Title(
+                                            tr().window_title(),
+                                        ));
+                                        ui.close_menu();
+                                    }
+                                }
+                            });
                         self.scan_controls(ui, owner);
                         ui.separator();
                         self.controls(ui);
@@ -552,9 +605,9 @@ impl eframe::App for DiskScope {
                                 ))
                                 .strong(),
                             )
-                            .on_hover_text("單擊展開此分支 · 切換時收起前一分支 · 雙擊放大");
+                            .on_hover_text(tr().hint);
                             if self.job.is_some() {
-                                ui.label(RichText::new("掃描預覽").color(MUTED));
+                                ui.label(RichText::new(tr().preview).color(MUTED));
                             }
                         }
                     });
@@ -613,28 +666,62 @@ fn load_fonts(ctx: &egui::Context) {
         return;
     };
     let fonts = PathBuf::from(windows).join("Fonts");
-    for name in ["msjh.ttc", "mingliu.ttc", "msyh.ttc"] {
-        let Ok(data) = std::fs::read(fonts.join(name)) else {
-            continue;
-        };
-        let mut defs = egui::FontDefinitions::default();
-        defs.font_data
-            .insert("system-cjk".into(), egui::FontData::from_owned(data).into());
-        for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
-            defs.families
-                .entry(family)
-                .or_default()
-                .push("system-cjk".into());
+    let mut defs = egui::FontDefinitions::default();
+    for choices in [
+        &["arial.ttf"][..],
+        &["msjh.ttc", "mingliu.ttc"][..],
+        &["msyh.ttc"][..],
+        &["YuGothM.ttc", "meiryo.ttc"][..],
+        &["malgun.ttf"][..],
+    ] {
+        for &name in choices {
+            let Ok(data) = std::fs::read(fonts.join(name)) else {
+                continue;
+            };
+            defs.font_data
+                .insert(name.into(), egui::FontData::from_owned(data).into());
+            for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+                defs.families.entry(family).or_default().push(name.into());
+            }
+            break;
         }
-        ctx.set_fonts(defs);
-        break;
     }
+    ctx.set_fonts(defs);
 }
 
 #[cfg(test)]
 mod click_tests {
     use super::*;
     use diskscope::scan::Node;
+
+    #[test]
+    fn status_relabels_without_losing_counts() {
+        let notice = Notice::Progress(|l| l.complete, [123, 45, 6, 7], Some(89));
+        for lang in diskscope::i18n::LANGUAGES {
+            let status = notice.render(lang);
+            assert!(status.starts_with(lang.complete));
+            assert!(status.contains(&format!("{} 123", lang.files)));
+            assert!(status.ends_with("89 ms"));
+        }
+    }
+
+    #[cfg(windows)]
+    #[test]
+    #[ignore = "Requires the Windows CJK font packs"]
+    fn installed_fonts_cover_localized_text() {
+        let ctx = egui::Context::default();
+        load_fonts(&ctx);
+        let _ = ctx.run(Default::default(), |ctx| {
+            ctx.fonts(|fonts| {
+                let id = FontId::proportional(13.0);
+                for lang in diskscope::i18n::LANGUAGES {
+                    for label in lang.labels() {
+                        assert!(fonts.has_glyphs(&id, label), "{} {label}", lang.code);
+                    }
+                }
+            });
+        });
+    }
 
     #[test]
     fn single_click_expands_only_clicked_folder_in_the_chart() {

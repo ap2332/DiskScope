@@ -6,13 +6,15 @@ O DiskScope é um analisador de espaço em disco para Windows escrito em Rust. S
 
 <img width="1917" height="1020" alt="Captura de tela do DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Baixar DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**Baixar DiskScope 0.7.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Início rápido
 
-1. Abra `DiskScope-0.6.0.exe`.
-2. Na barra de ferramentas, clique em **Selecionar local para verificar…** (選擇掃描位置…).
-3. Selecione uma unidade ou pasta e clique em **Verificar** (掃描).
+Escolha entre 15 idiomas no primeiro menu da barra de ferramentas. O DiskScope usa o idioma do Windows quando disponível e salva sua escolha.
+
+1. Abra `DiskScope-0.7.0.exe`.
+2. Na barra de ferramentas, clique em **Escolher local…**.
+3. Selecione uma unidade ou pasta e clique em **Analisar**.
 
 ## Como ler o mapa de árvore
 
@@ -21,8 +23,8 @@ Retângulos de cores quentes representam pastas; os azuis representam arquivos. 
 | Ação | Resultado |
 | --- | --- |
 | Clique simples em uma pasta | Expande o nível seguinte no mesmo lugar. Ao mudar de ramo, o ramo expandido anteriormente é recolhido. |
-| Clique duplo em uma pasta | Amplia a pasta. Use **Subir um nível** (上一層) ou a barra de caminho para voltar. |
-| **Menor profundidade** (更淺層) / **Maior profundidade** (更深層) | Ajusta a profundidade exibida em todo o mapa. O padrão é o nível 3. |
+| Clique duplo em uma pasta | Amplia a pasta. Use **Subir** ou a barra de caminho para voltar. |
+| **Menos detalhes** / **Mais detalhes** | Ajusta a profundidade exibida em todo o mapa. O padrão é o nível 3. |
 | Filtrar por nome | Filtra os itens do nível atual. |
 | Clique com o botão direito em um item | Localize-o no Explorador de Arquivos, copie seu caminho completo ou confirme o envio para a Lixeira. |
 

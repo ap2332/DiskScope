@@ -1,3 +1,4 @@
+use diskscope::i18n::tr;
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
 use std::{
@@ -19,10 +20,7 @@ pub struct Target {
 impl Target {
     pub fn inspect(path: PathBuf, directory: bool) -> io::Result<Self> {
         if !path.is_absolute() || path.parent().is_none() {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "目標須為磁碟下的檔案或資料夾",
-            ));
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, tr().invalid));
         }
         use std::path::Component;
         if path.components().any(|part| match part {
@@ -33,19 +31,13 @@ impl Target {
             }
             _ => false,
         }) {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "Windows Shell 無法安全處理這個路徑",
-            ));
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, tr().invalid));
         }
         let ancestors: Vec<_> = path.ancestors().collect();
         for ancestor in ancestors.into_iter().rev() {
             let meta = fs::symlink_metadata(ancestor)?;
             if is_redirect(&meta) || (ancestor != path && !meta.is_dir()) {
-                return Err(io::Error::new(
-                    io::ErrorKind::InvalidInput,
-                    "路徑包含連結或無效的上層資料夾",
-                ));
+                return Err(io::Error::new(io::ErrorKind::InvalidInput, tr().linked));
             }
         }
         let meta = fs::symlink_metadata(&path)?;
@@ -56,10 +48,7 @@ impl Target {
                 !meta.is_file()
             }
         {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "檔案或資料夾已變更",
-            ));
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, tr().changed));
         }
         Ok(Self {
             path,
@@ -74,7 +63,7 @@ impl Target {
     pub fn recycle(&self, owner: Option<isize>) -> Result<(), String> {
         let latest = Self::inspect(self.path.clone(), self.directory).map_err(|e| e.to_string())?;
         if latest != *self {
-            return Err("項目在確認期間發生變更，請重新掃描。".into());
+            return Err(tr().changed.into());
         }
         #[cfg(windows)]
         {
@@ -90,12 +79,12 @@ impl Target {
                     unsafe { CoUninitialize() };
                 }
             }
-            let drive = self.path.ancestors().last().ok_or("找不到來源磁碟。")?;
+            let drive = self.path.ancestors().last().ok_or(tr().invalid)?;
             let drive_wide: Vec<_> = drive.as_os_str().encode_wide().chain(Some(0)).collect();
             const DRIVE_FIXED: u32 = 3;
             // The terminated drive name is owned for the duration of the Win32 call.
             if unsafe { GetDriveTypeW(PCWSTR(drive_wide.as_ptr())) } != DRIVE_FIXED {
-                return Err("只有本機固定磁碟可以從這裡移至回收筒。".into());
+                return Err(tr().fixed.into());
             }
             let wide: Vec<_> = self.path.as_os_str().encode_wide().chain(Some(0)).collect();
             // The worker owns COM and the terminated path for the duration of this call.
@@ -127,19 +116,19 @@ impl Target {
                     .map_err(|e| e.to_string())?
                     .as_bool()
                 {
-                    return Err("已取消回收。".into());
+                    return Err(tr().aborted.into());
                 }
             }
 
             if fs::symlink_metadata(&self.path).is_ok() {
-                return Err("Windows 未將此項目移到回收筒。".into());
+                return Err(tr().recycle_error.into());
             }
             Ok(())
         }
         #[cfg(not(windows))]
         {
             let _ = owner;
-            Err("此操作需要 Windows。".into())
+            Err("Windows required".into())
         }
     }
 }
@@ -157,18 +146,15 @@ fn is_redirect(meta: &fs::Metadata) -> bool {
 pub fn reveal(path: &Path) -> io::Result<()> {
     #[cfg(windows)]
     {
-        let windows = std::env::var_os("SystemRoot")
-            .ok_or_else(|| io::Error::other("找不到 Windows 路徑"))?;
+        let windows =
+            std::env::var_os("SystemRoot").ok_or_else(|| io::Error::other(tr().invalid))?;
         use std::os::windows::ffi::OsStrExt;
         if path
             .as_os_str()
             .encode_wide()
             .any(|unit| matches!(unit, 0 | 34))
         {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "路徑含無效字元",
-            ));
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, tr().invalid));
         }
         let mut argument = OsString::from("/select,\"");
         argument.push(path);
@@ -183,7 +169,7 @@ pub fn reveal(path: &Path) -> io::Result<()> {
         let _ = path;
         Err(io::Error::new(
             io::ErrorKind::Unsupported,
-            "此操作需要 Windows",
+            "Windows required",
         ))
     }
 }
@@ -229,7 +215,7 @@ mod tests {
 pub fn choose_folder(owner: Option<isize>) -> Result<Option<PathBuf>, String> {
     use std::os::windows::ffi::OsStringExt;
     use windows::{
-        core::{w, HRESULT},
+        core::{HRESULT, HSTRING},
         Win32::{Foundation::HWND, System::Com::*, UI::Shell::*},
     };
 
@@ -255,8 +241,14 @@ pub fn choose_folder(owner: Option<isize>) -> Result<Option<PathBuf>, String> {
                     | FOS_NOCHANGEDIR
                     | FOS_DONTADDTORECENT,
             )?;
-            dialog.SetTitle(w!("選擇掃描位置"))?;
-            dialog.SetOkButtonLabel(w!("掃描"))?;
+            let lang = tr();
+            let (title, ok) = if lang.code == "ar" {
+                ("اختيار موقع الفحص", "فحص")
+            } else {
+                (lang.choose.trim_end_matches('…'), lang.scan)
+            };
+            dialog.SetTitle(&HSTRING::from(title))?;
+            dialog.SetOkButtonLabel(&HSTRING::from(ok))?;
             if let Ok(computer) = SHGetKnownFolderItem::<_, IShellItem>(
                 &FOLDERID_ComputerFolder,
                 KF_FLAG_DEFAULT,
@@ -281,5 +273,36 @@ pub fn choose_folder(owner: Option<isize>) -> Result<Option<PathBuf>, String> {
 
 #[cfg(not(windows))]
 pub fn choose_folder(_owner: Option<isize>) -> Result<Option<PathBuf>, String> {
-    Err("資料夾選擇視窗需要 Windows。".into())
+    Err("Windows required".into())
+}
+
+pub fn system_language() -> &'static str {
+    #[cfg(windows)]
+    {
+        // User UI LANGID, independent of the regional number and date settings.
+        // SAFETY: this call has no arguments, pointers or initialization requirements.
+        #[allow(unsafe_code)]
+        let id = unsafe { windows::Win32::Globalization::GetUserDefaultUILanguage() };
+        match id & 0x3ff {
+            0x04 if matches!(id, 0x0804 | 0x1004) => "zh-CN",
+            0x04 => "zh-TW",
+            0x01 => "ar",
+            0x07 => "de",
+            0x0a => "es",
+            0x0c => "fr",
+            0x10 => "it",
+            0x11 => "ja",
+            0x12 => "ko",
+            0x16 => "pt-BR",
+            0x19 => "ru",
+            0x1f => "tr",
+            0x21 => "id",
+            0x2a => "vi",
+            _ => "en",
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        "en"
+    }
 }

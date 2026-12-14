@@ -665,7 +665,7 @@ dependencies = [
 
 [[package]]
 name = "diskscope"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "eframe",
  "fs4",
@@ -3532,6 +3532,3 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
-
-
-

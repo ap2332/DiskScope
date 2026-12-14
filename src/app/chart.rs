@@ -6,9 +6,9 @@ impl DiskScope {
             empty(
                 ui,
                 if self.job.is_some() || self.recycling.is_some() {
-                    "正在讀取目錄…"
+                    tr().scanning
                 } else {
-                    "開始掃描以查看容量分布"
+                    tr().welcome
                 },
             );
             return;
@@ -41,7 +41,7 @@ impl DiskScope {
             painter.text(
                 area.center(),
                 egui::Align2::CENTER_CENTER,
-                "這一層沒有可繪製的項目",
+                tr().empty,
                 FontId::proportional(15.0),
                 MUTED,
             );
@@ -109,10 +109,10 @@ impl DiskScope {
 
             if tile.rect.width() >= 23.0 && tile.rect.height() >= 11.0 {
                 let name = match tile.space {
-                    Some(SpaceKind::Free) => "磁碟可用空間".into(),
-                    Some(SpaceKind::Scanned) => "已掃描（預覽未列出）".into(),
-                    Some(SpaceKind::Unread) => "暫未讀取／無法讀取（估計）".into(),
-                    None => node.map_or_else(|| "其餘項目".into(), |n| n.name.to_string_lossy()),
+                    Some(SpaceKind::Free) => tr().free.into(),
+                    Some(SpaceKind::Scanned) => tr().scanned.into(),
+                    Some(SpaceKind::Unread) => tr().estimated.into(),
+                    None => node.map_or_else(|| tr().other.into(), |n| n.name.to_string_lossy()),
                 };
                 let clip = painter.with_clip_rect(tile.rect.shrink(1.0));
                 if tile.expanded {
@@ -165,21 +165,12 @@ impl DiskScope {
 
             if let Some(kind) = tile.space {
                 let (label, hint) = match kind {
-                    SpaceKind::Scanned => (
-                        "已掃描（預覽未列出）",
-                        "已讀得的容量；掃描完成後可按資料夾瀏覽完整結果。",
-                    ),
-                    SpaceKind::Free => (
-                        "磁碟可用空間",
-                        "目前使用者可用的磁碟容量，由 Windows 回報。",
-                    ),
-                    SpaceKind::Unread => (
-                        "暫未讀取／無法讀取（估計）",
-                        "整碟已用容量減已讀檔案的邏輯大小。差額可能包含檔案系統開銷。",
-                    ),
+                    SpaceKind::Scanned => (tr().scanned, tr().scan_tip),
+                    SpaceKind::Free => (tr().free, tr().free_tip),
+                    SpaceKind::Unread => (tr().estimated, tr().gap_tip),
                 };
                 let id = ui.id().with(("space-patch", kind as u8));
-                let name = format!("矩形圖 · {label} · {}", bytes(tile.bytes));
+                let name = format!("{label} · {}", bytes(tile.bytes));
                 let info = ui.interact(tile.rect, id, Sense::hover());
                 info.widget_info(|| {
                     egui::WidgetInfo::labeled(egui::WidgetType::Label, true, &name)
@@ -217,15 +208,15 @@ impl DiskScope {
                 let mut recycle = false;
                 hit.context_menu(|ui| {
                     ui.label(node.name.to_string_lossy());
-                    if ui.button("在檔案總管中定位").clicked() {
+                    if ui.button(tr().reveal).clicked() {
                         reveal = true;
                         ui.close_menu();
                     }
-                    if ui.button("複製完整路徑").clicked() {
+                    if ui.button(tr().copy).clicked() {
                         copy = true;
                         ui.close_menu();
                     }
-                    if ui.button("移至回收筒…").clicked() {
+                    if ui.button(tr().recycle).clicked() {
                         recycle = true;
                         ui.close_menu();
                     }
@@ -234,7 +225,7 @@ impl DiskScope {
                     }
                     ui.separator();
                     if ui
-                        .add_enabled(limit > depth, egui::Button::new("此資料夾更淺一層"))
+                        .add_enabled(limit > depth, egui::Button::new(tr().local_less))
                         .clicked()
                     {
                         change = Some(Some(limit - 1));
@@ -243,7 +234,7 @@ impl DiskScope {
                     if ui
                         .add_enabled(
                             limit < 31 && !node.children.is_empty(),
-                            egui::Button::new("此資料夾更深一層"),
+                            egui::Button::new(tr().local_more),
                         )
                         .clicked()
                     {
@@ -253,7 +244,7 @@ impl DiskScope {
                     if ui
                         .add_enabled(
                             self.depth_overrides.contains_key(&id),
-                            egui::Button::new("跟隨全圖深度"),
+                            egui::Button::new(tr().global),
                         )
                         .clicked()
                     {
@@ -265,14 +256,16 @@ impl DiskScope {
                     let path = Self::path_for(tree, id);
                     if reveal {
                         if let Err(error) = shell::reveal(&path) {
-                            self.notice = format!("無法開啟檔案總管：{error}");
+                            self.notice = Notice::Error(|l| l.shell_error, error.to_string());
                         }
                     } else if copy {
                         ui.ctx().copy_text(path.to_string_lossy().into_owned());
                     } else {
                         match Target::inspect(path, node.dir) {
                             Ok(target) => self.confirm_recycle = Some(target),
-                            Err(error) => self.notice = format!("無法回收此項目：{error}"),
+                            Err(error) => {
+                                self.notice = Notice::Error(|l| l.recycle_error, error.to_string())
+                            }
                         }
                     }
                 }
@@ -295,10 +288,10 @@ impl DiskScope {
                 let mut description =
                     format!("{}\n{}", node.name.to_string_lossy(), bytes(node.bytes));
                 if self.show_unknown && node.pending {
-                    description.push_str("\n暫未讀取");
+                    description.push_str(&format!("\n{}", tr().unread));
                 }
                 if self.show_unknown && node.read_errors != 0 {
-                    description.push_str(&format!("\n無法讀取 {} 項", node.read_errors));
+                    description.push_str(&format!("\n{} {}", tr().errors, node.read_errors));
                 }
                 if node.dir && self.job.is_none() {
                     ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);

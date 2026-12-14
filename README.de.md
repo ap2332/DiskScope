@@ -6,13 +6,15 @@ DiskScope ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Ei
 
 <img width="1917" height="1020" alt="Screenshot von DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.6.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**DiskScope 0.7.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Schnellstart
 
-1. Öffne `DiskScope-0.6.0.exe`.
-2. Klicke in der Symbolleiste auf **Scanort auswählen…** (選擇掃描位置…).
-3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen** (掃描).
+Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. DiskScope übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
+
+1. Öffne `DiskScope-0.7.0.exe`.
+2. Klicke in der Symbolleiste auf **Scanort wählen…**.
+3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 
 ## Die Treemap lesen
 
@@ -21,8 +23,8 @@ Warme Farben stehen für Ordner, blaue für Dateien. Je größer das Rechteck, d
 | Aktion | Ergebnis |
 | --- | --- |
 | Einfachklick auf einen Ordner | Klappt die nächste Ebene an Ort und Stelle auf. Beim Wechsel zu einem anderen Zweig wird der zuvor aufgeklappte Zweig eingeklappt. |
-| Doppelklick auf einen Ordner | Vergrößert den Ordner. Mit **Eine Ebene nach oben** (上一層) oder der Pfadleiste gelangst du zurück. |
-| **Weniger Tiefe** (更淺層) / **Mehr Tiefe** (更深層) | Passt die angezeigte Tiefe der gesamten Treemap an. Standardmäßig wird Ebene 3 angezeigt. |
+| Doppelklick auf einen Ordner | Vergrößert den Ordner. Mit **Nach oben** oder der Pfadleiste gelangst du zurück. |
+| **Weniger Details** / **Mehr Details** | Passt die angezeigte Tiefe der gesamten Treemap an. Standardmäßig wird Ebene 3 angezeigt. |
 | Nach Namen filtern | Filtert Elemente der aktuellen Ebene. |
 | Rechtsklick auf ein Element | Zeigt das Element im Datei-Explorer an, kopiert den vollständigen Pfad oder verschiebt es nach Bestätigung in den Papierkorb. |
 

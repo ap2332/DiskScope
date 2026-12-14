@@ -6,13 +6,15 @@ DiskScope là công cụ phân tích dung lượng đĩa trên Windows được 
 
 <img width="1917" height="1020" alt="Ảnh chụp màn hình DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Tải DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**Tải DiskScope 0.7.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Bắt đầu nhanh
 
-1. Mở `DiskScope-0.6.0.exe`.
-2. Trên thanh công cụ, nhấp **Chọn vị trí quét…** (選擇掃描位置…).
-3. Chọn ổ đĩa hoặc thư mục, rồi nhấp **Quét** (掃描).
+Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. DiskScope dùng ngôn ngữ hiển thị của Windows nếu được hỗ trợ và ghi nhớ lựa chọn của bạn.
+
+1. Mở `DiskScope-0.7.0.exe`.
+2. Trên thanh công cụ, nhấp **Chọn vị trí…**.
+3. Chọn ổ đĩa hoặc thư mục, rồi nhấp **Quét**.
 
 ## Cách đọc sơ đồ cây
 
@@ -21,8 +23,8 @@ Các hình chữ nhật màu ấm đại diện cho thư mục, còn các hình 
 | Thao tác | Kết quả |
 | --- | --- |
 | Nhấp một lần vào thư mục | Mở cấp tiếp theo ngay tại chỗ. Khi chuyển sang nhánh khác, nhánh vừa mở sẽ thu lại. |
-| Nhấp đúp vào thư mục | Phóng to thư mục. Chọn **Lên một cấp** (上一層) hoặc dùng thanh đường dẫn để quay lại. |
-| **Giảm độ sâu** (更淺層) / **Tăng độ sâu** (更深層) | Điều chỉnh độ sâu hiển thị của toàn bộ sơ đồ. Mặc định là cấp 3. |
+| Nhấp đúp vào thư mục | Phóng to thư mục. Chọn **Lên** hoặc dùng thanh đường dẫn để quay lại. |
+| **Thu gọn** / **Mở rộng** | Điều chỉnh độ sâu hiển thị của toàn bộ sơ đồ. Mặc định là cấp 3. |
 | Lọc theo tên | Lọc các mục ở cấp hiện tại. |
 | Nhấp chuột phải vào một mục | Mở vị trí mục trong File Explorer, sao chép đường dẫn đầy đủ hoặc xác nhận để chuyển vào Thùng rác. |
 

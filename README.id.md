@@ -6,13 +6,15 @@ DiskScope adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust.
 
 <img width="1917" height="1020" alt="Tangkapan layar DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Unduh DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**Unduh DiskScope 0.7.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Mulai cepat
 
-1. Buka `DiskScope-0.6.0.exe`.
-2. Klik **Pilih lokasi pemindaian…** (選擇掃描位置…) pada bilah alat.
-3. Pilih kandar atau folder, lalu klik **Pindai** (掃描).
+Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. DiskScope menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
+
+1. Buka `DiskScope-0.7.0.exe`.
+2. Klik **Pilih lokasi…** pada bilah alat.
+3. Pilih kandar atau folder, lalu klik **Pindai**.
 
 ## Membaca peta pohon
 
@@ -21,8 +23,8 @@ Persegi panjang berwarna hangat menandai folder, sedangkan yang berwarna biru me
 | Tindakan | Hasil |
 | --- | --- |
 | Klik sekali pada folder | Membuka tingkat berikutnya di tempat. Saat beralih ke cabang lain, cabang yang sebelumnya dibuka akan diringkas. |
-| Klik ganda pada folder | Memperbesar tampilan folder. Gunakan **Naik satu tingkat** (上一層) atau bilah jalur untuk kembali. |
-| **Lebih dangkal** (更淺層) / **Lebih dalam** (更深層) | Menyesuaikan kedalaman tampilan seluruh peta. Bawaannya adalah tingkat 3. |
+| Klik ganda pada folder | Memperbesar tampilan folder. Gunakan **Naik** atau bilah jalur untuk kembali. |
+| **Kurangi detail** / **Tambah detail** | Menyesuaikan kedalaman tampilan seluruh peta. Bawaannya adalah tingkat 3. |
 | Saring menurut nama | Menyaring item pada tingkat saat ini. |
 | Klik kanan pada item | Temukan item di File Explorer, salin jalur lengkapnya, atau pindahkan ke Keranjang Sampah setelah konfirmasi. |
 

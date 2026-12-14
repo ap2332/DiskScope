@@ -6,13 +6,15 @@ DiskScope es un analizador de espacio en disco para Windows escrito en Rust. Su 
 
 <img width="1917" height="1020" alt="Captura de DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Descargar DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**Descargar DiskScope 0.7.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Inicio rápido
 
-1. Abre `DiskScope-0.6.0.exe`.
-2. En la barra de herramientas, haz clic en **Seleccionar ubicación para analizar…** (選擇掃描位置…).
-3. Selecciona una unidad o carpeta y haz clic en **Analizar** (掃描).
+El primer menú de la barra permite elegir entre 15 idiomas. DiskScope usa el idioma de Windows si está disponible y recuerda tu elección.
+
+1. Abre `DiskScope-0.7.0.exe`.
+2. En la barra de herramientas, haz clic en **Elegir ubicación…**.
+3. Selecciona una unidad o carpeta y haz clic en **Analizar**.
 
 ## Cómo leer el mapa de árbol
 
@@ -21,8 +23,8 @@ Los bloques de colores cálidos representan carpetas y los azules, archivos. Cua
 | Acción | Resultado |
 | --- | --- |
 | Un clic en una carpeta | Expande el siguiente nivel en su sitio. Al cambiar de rama, se contrae la que se había expandido. |
-| Doble clic en una carpeta | Amplía la carpeta. Pulsa **Subir un nivel** (上一層) o la barra de ruta para volver. |
-| **Menos profundidad** (更淺層) / **Más profundidad** (更深層) | Ajusta la profundidad mostrada en todo el mapa. El valor predeterminado es el nivel 3. |
+| Doble clic en una carpeta | Amplía la carpeta. Pulsa **Subir** o la barra de ruta para volver. |
+| **Menos detalle** / **Más detalle** | Ajusta la profundidad mostrada en todo el mapa. El valor predeterminado es el nivel 3. |
 | Filtrar por nombre | Filtra los elementos del nivel actual. |
 | Clic derecho en un elemento | Localízalo en el Explorador de archivos, copia su ruta completa o envíalo a la Papelera de reciclaje tras confirmarlo. |
 

@@ -1,3 +1,4 @@
+use crate::i18n::tr;
 use std::{
     collections::{HashMap, VecDeque},
     ffi::OsString,
@@ -134,12 +135,7 @@ fn list(path: &Path, progress: &Progress) -> io::Result<Listing> {
 
 fn validate_root(root: &Path) -> io::Result<()> {
     use std::path::Component;
-    let invalid = || {
-        io::Error::new(
-            io::ErrorKind::InvalidInput,
-            "請輸入磁碟機的絕對路徑，例如 C:\\Users",
-        )
-    };
+    let invalid = || io::Error::new(io::ErrorKind::InvalidInput, tr().invalid);
     if !root.is_absolute()
         || root
             .components()
@@ -167,10 +163,7 @@ fn validate_root(root: &Path) -> io::Result<()> {
     for ancestor in ancestors.into_iter().rev() {
         let metadata = fs::symlink_metadata(ancestor)?;
         if !metadata.is_dir() || is_link(metadata.file_type(), &metadata) {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "路徑必須通過一般目錄",
-            ));
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, tr().linked));
         }
     }
     Ok(())
@@ -279,11 +272,11 @@ pub fn scan(root: PathBuf, threads: usize, progress: &Progress) -> io::Result<Tr
         }
     });
     if worker_failed.into_inner() {
-        return Err(io::Error::other("掃描工作執行緒異常終止"));
+        return Err(io::Error::other(tr().failed));
     }
     let mut nodes = work
         .into_inner()
-        .map_err(|_| io::Error::other("掃描工作狀態已損壞"))?
+        .map_err(|_| io::Error::other(tr().failed))?
         .nodes;
 
     for id in (1..nodes.len()).rev() {

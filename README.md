@@ -6,13 +6,15 @@ DiskScope is a Windows disk space analyzer written in Rust. Its interactive tree
 
 <img width="1917" height="1020" alt="DiskScope screenshot" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Download DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**Download DiskScope 0.7.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Quick start
 
-1. Open `DiskScope-0.6.0.exe`.
-2. Click **Select scan location…** (選擇掃描位置…) on the toolbar.
-3. Select a drive or folder, then click **Scan** (掃描).
+Use the first menu on the toolbar to switch between 15 languages. DiskScope starts in your Windows display language when supported and remembers your choice.
+
+1. Open `DiskScope-0.7.0.exe`.
+2. Click **Select scan location…** on the toolbar.
+3. Select a drive or folder, then click **Scan**.
 
 ## Reading the treemap
 
@@ -21,8 +23,8 @@ Warm-colored rectangles represent folders; blue rectangles represent files. The 
 | Action | Result |
 | --- | --- |
 | Single-click a folder | Expands the next level in place. The previously expanded branch collapses when you switch to another branch. |
-| Double-click a folder | Zooms into the folder. Use **Up one level** (上一層) or the path bar to go back. |
-| **Shallower** (更淺層) / **Deeper** (更深層) | Adjusts the depth shown across the whole treemap. The default is level 3. |
+| Double-click a folder | Zooms into the folder. Use **Up** or the path bar to go back. |
+| **Less detail** / **More detail** | Adjusts the depth shown across the whole treemap. The default is level 3. |
 | Filter by name | Filters the items at the current level. |
 | Right-click an item | Locate the item in File Explorer, copy its full path, or confirm sending it to the Recycle Bin. |
 

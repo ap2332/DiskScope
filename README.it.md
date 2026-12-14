@@ -6,13 +6,15 @@ DiskScope è un analizzatore dello spazio su disco per Windows scritto in Rust. 
 
 <img width="1917" height="1020" alt="Schermata di DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Scarica DiskScope 0.6.0 (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**Scarica DiskScope 0.7.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Avvio rapido
 
-1. Apri `DiskScope-0.6.0.exe`.
-2. Nella barra degli strumenti fai clic su **Scegli posizione da analizzare…** (選擇掃描位置…).
-3. Scegli un’unità o una cartella e fai clic su **Analizza** (掃描).
+Il primo menu della barra degli strumenti offre 15 lingue. DiskScope usa la lingua di Windows se supportata e ricorda la scelta.
+
+1. Apri `DiskScope-0.7.0.exe`.
+2. Nella barra degli strumenti fai clic su **Scegli percorso…**.
+3. Scegli un’unità o una cartella e fai clic su **Analizza**.
 
 ## Come leggere la mappa ad albero
 
@@ -21,8 +23,8 @@ I rettangoli dai colori caldi corrispondono alle cartelle, quelli blu ai file. P
 | Azione | Risultato |
 | --- | --- |
 | Clic singolo su una cartella | Espande il livello successivo sul posto. Passando a un altro ramo, si richiude quello precedentemente espanso. |
-| Doppio clic su una cartella | Ingrandisce la cartella. Usa **Sali di un livello** (上一層) o la barra del percorso per tornare indietro. |
-| **Meno profondità** (更淺層) / **Più profondità** (更深層) | Regola la profondità mostrata nell’intera mappa. L’impostazione predefinita è il livello 3. |
+| Doppio clic su una cartella | Ingrandisce la cartella. Usa **Su** o la barra del percorso per tornare indietro. |
+| **Meno dettagli** / **Più dettagli** | Regola la profondità mostrata nell’intera mappa. L’impostazione predefinita è il livello 3. |
 | Filtra per nome | Filtra gli elementi del livello corrente. |
 | Clic destro su un elemento | Mostra l’elemento in Esplora file, copia il percorso completo o sposta l’elemento nel Cestino dopo conferma. |
 

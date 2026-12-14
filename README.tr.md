@@ -6,13 +6,15 @@ DiskScope, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidi
 
 <img width="1917" height="1020" alt="DiskScope ekran görüntüsü" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.6.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/raw/refs/heads/main/downloads/DiskScope-0.6.0.exe)
+[**DiskScope 0.7.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.7.0/DiskScope-0.7.0.exe)
 
 ## Hızlı başlangıç
 
-1. `DiskScope-0.6.0.exe` dosyasını açın.
-2. Araç çubuğunda **Tarama konumunu seç…** (選擇掃描位置…) düğmesine tıklayın.
-3. Bir sürücü veya klasör seçip **Tara** (掃描) düğmesine tıklayın.
+Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. DiskScope destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
+
+1. `DiskScope-0.7.0.exe` dosyasını açın.
+2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
+3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 
 ## Ağaç haritasını okuma
 
@@ -21,8 +23,8 @@ Sıcak renkli dikdörtgenler klasörleri, mavi olanlar dosyaları gösterir. Dik
 | İşlem | Sonuç |
 | --- | --- |
 | Klasöre bir kez tıklama | Sonraki düzeyi yerinde açar. Başka dala geçildiğinde önceden açılmış dal kapanır. |
-| Klasöre çift tıklama | Klasörü yakınlaştırır. Geri dönmek için **Bir üst düzey** (上一層) veya yol çubuğunu kullanın. |
-| **Daha sığ** (更淺層) / **Daha derin** (更深層) | Haritanın tamamında gösterilen derinliği ayarlar. Varsayılan 3. düzeydir. |
+| Klasöre çift tıklama | Klasörü yakınlaştırır. Geri dönmek için **Yukarı** veya yol çubuğunu kullanın. |
+| **Daha az** / **Daha fazla** | Haritanın tamamında gösterilen derinliği ayarlar. Varsayılan 3. düzeydir. |
 | Ada göre filtreleme | Geçerli düzeydeki öğeleri filtreler. |
 | Öğeye sağ tıklama | Öğeyi Dosya Gezgini’nde gösterin, tam yolunu kopyalayın veya onaydan sonra Geri Dönüşüm Kutusu’na taşıyın. |
 
