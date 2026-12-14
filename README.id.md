@@ -6,13 +6,13 @@ DiskScope adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust.
 
 <img width="1917" height="1020" alt="Tangkapan layar DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Unduh DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**Unduh DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Mulai cepat
 
 Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. DiskScope menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `DiskScope-0.11.0.exe`.
+1. Buka `DiskScope-0.12.0.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 
@@ -24,17 +24,17 @@ Pilih **Cincin** untuk melihat satu tingkat per cincin. Sudut menunjukkan bagian
 
 Menu jalur menampilkan satu nama per tingkat dari lokasi awal pemindaian hingga folder saat ini. Pilih tingkat untuk kembali ke sana.
 
-**Akar** kembali ke lokasi awal pemindaian. Filter aktif menyembunyikan ruang kosong dan yang belum terbaca. **Skala log** memperjelas item kecil di kedua diagram tanpa mengubah ukuran atau persentase.
+**Akar** kembali ke lokasi awal pemindaian. Filter aktif menyembunyikan ruang kosong dan yang belum terbaca. **Seimbang** memperjelas item kecil di kedua diagram tanpa mengubah ukuran atau persentase.
 
 | Tindakan | Hasil |
 | --- | --- |
 | Klik sekali pada folder | Membuka tingkat berikutnya di tempat. Saat beralih ke cabang lain, cabang yang sebelumnya dibuka akan diringkas. |
 | Klik ganda pada folder | Memperbesar tampilan folder. Gunakan **Naik** atau bilah jalur untuk kembali. |
-| **Kurangi detail** / **Tambah detail** | Menyesuaikan kedalaman tampilan seluruh peta. Bawaannya adalah tingkat 3. |
+| **−** / **+** | Menyesuaikan kedalaman tampilan seluruh peta. Bawaannya adalah tingkat 3. |
 | Saring menurut nama | Menyaring item pada tingkat saat ini. |
 | Klik kanan pada item | Temukan item di File Explorer, salin jalur lengkapnya, atau pindahkan ke Keranjang Sampah setelah konfirmasi. |
 
-Ruang kosong dan ruang yang tidak terbaca dapat ditampilkan atau disembunyikan secara terpisah. Ruang yang tidak terbaca ditampilkan sebagai perkiraan ketika mencapai ambang tampilan. Pemindaian itu sendiri hanya membaca data.
+Satu opsi menampilkan ruang kosong dan belum terbaca di semua tingkat. **Filter** membuka baris kedua. Tekan Enter untuk menutup atau × untuk menghapus filter. **Tentang dan lisensi** ada di kanan bawah. Ruang yang tidak terbaca ditampilkan sebagai perkiraan ketika mencapai ambang tampilan. Pemindaian itu sendiri hanya membaca data.
 
 ## Kompilasi dari kode sumber
 

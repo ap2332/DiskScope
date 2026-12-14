@@ -6,13 +6,13 @@ O DiskScope é um analisador de espaço em disco para Windows escrito em Rust. S
 
 <img width="1917" height="1020" alt="Captura de tela do DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Baixar DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**Baixar DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Início rápido
 
 Escolha entre 15 idiomas no primeiro menu da barra de ferramentas. O DiskScope usa o idioma do Windows quando disponível e salva sua escolha.
 
-1. Abra `DiskScope-0.11.0.exe`.
+1. Abra `DiskScope-0.12.0.exe`.
 2. Na barra de ferramentas, clique em **Escolher local…**.
 3. Selecione uma unidade ou pasta e clique em **Analisar**.
 
@@ -24,17 +24,17 @@ Selecione **Anéis** para ver um nível por anel. O ângulo indica a proporção
 
 O menu de caminho mostra um nome por nível, da raiz da análise até a pasta atual. Selecione um nível para voltar a ele.
 
-**Raiz** retorna ao início da análise. O filtro oculta o espaço livre e não lido enquanto estiver ativo. **Escala log.** destaca itens pequenos nos dois gráficos sem alterar os tamanhos nem os percentuais.
+**Raiz** retorna ao início da análise. O filtro oculta o espaço livre e não lido enquanto estiver ativo. **Equilibrado** destaca itens pequenos nos dois gráficos sem alterar os tamanhos nem os percentuais.
 
 | Ação | Resultado |
 | --- | --- |
 | Clique simples em uma pasta | Expande o nível seguinte no mesmo lugar. Ao mudar de ramo, o ramo expandido anteriormente é recolhido. |
 | Clique duplo em uma pasta | Amplia a pasta. Use **Subir** ou a barra de caminho para voltar. |
-| **Menos detalhes** / **Mais detalhes** | Ajusta a profundidade exibida em todo o mapa. O padrão é o nível 3. |
+| **−** / **+** | Ajusta a profundidade exibida em todo o mapa. O padrão é o nível 3. |
 | Filtrar por nome | Filtra os itens do nível atual. |
 | Clique com o botão direito em um item | Localize-o no Explorador de Arquivos, copie seu caminho completo ou confirme o envio para a Lixeira. |
 
-O espaço livre e o espaço não lido podem ser exibidos ou ocultados separadamente. O espaço não lido é exibido como estimativa quando atinge o limiar de exibição. A verificação é somente leitura.
+Um controle mostra o espaço livre e não lido em todos os níveis. **Filtrar** abre a segunda linha. Enter recolhe a linha e × limpa o filtro. **Sobre e licenças** fica no canto inferior direito. O espaço não lido é exibido como estimativa quando atinge o limiar de exibição. A verificação é somente leitura.
 
 ## Compilar a partir do código-fonte
 

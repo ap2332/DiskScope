@@ -6,13 +6,13 @@ DiskScope ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Ei
 
 <img width="1917" height="1020" alt="Screenshot von DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.11.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**DiskScope 0.12.0 herunterladen (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Schnellstart
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. DiskScope übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `DiskScope-0.11.0.exe`.
+1. Öffne `DiskScope-0.12.0.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 
@@ -24,17 +24,17 @@ Wähle **Ringdiagramm** für einen Ring pro Ebene. Der Winkel zeigt den Anteil a
 
 Das Pfadmenü zeigt vom Scan-Ausgangspunkt bis zum aktuellen Ordner einen Namen pro Ebene. Wähle eine Ebene, um dorthin zurückzukehren.
 
-**Stamm** führt zum Scan-Ausgangspunkt zurück. Ein aktiver Filter blendet freien und ungelesenen Speicher aus. **Log-Skala** macht kleine Einträge in beiden Diagrammen besser sichtbar. Größen und Prozentwerte bleiben unverändert.
+**Stamm** führt zum Scan-Ausgangspunkt zurück. Ein aktiver Filter blendet freien und ungelesenen Speicher aus. **Ausgewogen** macht kleine Einträge in beiden Diagrammen besser sichtbar. Größen und Prozentwerte bleiben unverändert.
 
 | Aktion | Ergebnis |
 | --- | --- |
 | Einfachklick auf einen Ordner | Klappt die nächste Ebene an Ort und Stelle auf. Beim Wechsel zu einem anderen Zweig wird der zuvor aufgeklappte Zweig eingeklappt. |
 | Doppelklick auf einen Ordner | Vergrößert den Ordner. Mit **Nach oben** oder der Pfadleiste gelangst du zurück. |
-| **Weniger Details** / **Mehr Details** | Passt die angezeigte Tiefe der gesamten Treemap an. Standardmäßig wird Ebene 3 angezeigt. |
+| **−** / **+** | Passt die angezeigte Tiefe der gesamten Treemap an. Standardmäßig wird Ebene 3 angezeigt. |
 | Nach Namen filtern | Filtert Elemente der aktuellen Ebene. |
 | Rechtsklick auf ein Element | Zeigt das Element im Datei-Explorer an, kopiert den vollständigen Pfad oder verschiebt es nach Bestätigung in den Papierkorb. |
 
-Freier und nicht gelesener Speicher lassen sich getrennt ein- und ausblenden. Nicht gelesener Speicher wird ab der Anzeigeschwelle als Schätzwert dargestellt. Der Scan liest Daten nur.
+Ein Schalter steuert freien und ungelesenen Speicher über alle Ebenen. **Filter** öffnet eine zweite Zeile. Eingabe klappt sie ein, × löscht den Filter. **Info und Lizenzen** steht unten rechts. Nicht gelesener Speicher wird ab der Anzeigeschwelle als Schätzwert dargestellt. Der Scan liest Daten nur.
 
 ## Aus dem Quellcode bauen
 

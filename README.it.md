@@ -6,13 +6,13 @@ DiskScope è un analizzatore dello spazio su disco per Windows scritto in Rust. 
 
 <img width="1917" height="1020" alt="Schermata di DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Scarica DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**Scarica DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Avvio rapido
 
 Il primo menu della barra degli strumenti offre 15 lingue. DiskScope usa la lingua di Windows se supportata e ricorda la scelta.
 
-1. Apri `DiskScope-0.11.0.exe`.
+1. Apri `DiskScope-0.12.0.exe`.
 2. Nella barra degli strumenti fai clic su **Scegli percorso…**.
 3. Scegli un’unità o una cartella e fai clic su **Analizza**.
 
@@ -24,17 +24,17 @@ Scegli **Anelli** per vedere un livello per anello. L’angolo indica la quota d
 
 Il menu del percorso mostra un nome per livello, dalla radice dell’analisi alla cartella attuale. Seleziona un livello per tornarvi.
 
-**Radice** torna al punto di partenza dell’analisi. Il filtro attivo nasconde lo spazio libero e non letto. **Scala log.** rende più visibili gli elementi piccoli in entrambi i grafici senza cambiare dimensioni e percentuali.
+**Radice** torna al punto di partenza dell’analisi. Il filtro attivo nasconde lo spazio libero e non letto. **Bilanciato** rende più visibili gli elementi piccoli in entrambi i grafici senza cambiare dimensioni e percentuali.
 
 | Azione | Risultato |
 | --- | --- |
 | Clic singolo su una cartella | Espande il livello successivo sul posto. Passando a un altro ramo, si richiude quello precedentemente espanso. |
 | Doppio clic su una cartella | Ingrandisce la cartella. Usa **Su** o la barra del percorso per tornare indietro. |
-| **Meno dettagli** / **Più dettagli** | Regola la profondità mostrata nell’intera mappa. L’impostazione predefinita è il livello 3. |
+| **−** / **+** | Regola la profondità mostrata nell’intera mappa. L’impostazione predefinita è il livello 3. |
 | Filtra per nome | Filtra gli elementi del livello corrente. |
 | Clic destro su un elemento | Mostra l’elemento in Esplora file, copia il percorso completo o sposta l’elemento nel Cestino dopo conferma. |
 
-Lo spazio libero e quello non letto si possono mostrare o nascondere separatamente. Al raggiungimento della soglia di visualizzazione, lo spazio non letto viene mostrato come stima. L’analisi è di sola lettura.
+Un solo comando mostra lo spazio libero e non letto su tutti i livelli. **Filtra** apre una seconda riga. Invio la chiude e × cancella il filtro. **Informazioni e licenze** è in basso a destra. Al raggiungimento della soglia di visualizzazione, lo spazio non letto viene mostrato come stima. L’analisi è di sola lettura.
 
 ## Compilare dal codice sorgente
 

@@ -6,13 +6,13 @@ DiskScope es un analizador de espacio en disco para Windows escrito en Rust. Su 
 
 <img width="1917" height="1020" alt="Captura de DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Descargar DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**Descargar DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Inicio rápido
 
 El primer menú de la barra permite elegir entre 15 idiomas. DiskScope usa el idioma de Windows si está disponible y recuerda tu elección.
 
-1. Abre `DiskScope-0.11.0.exe`.
+1. Abre `DiskScope-0.12.0.exe`.
 2. En la barra de herramientas, haz clic en **Elegir ubicación…**.
 3. Selecciona una unidad o carpeta y haz clic en **Analizar**.
 
@@ -24,17 +24,17 @@ Elige **Anillos** para ver un nivel por anillo. El ángulo indica la proporción
 
 El menú de ruta muestra un nombre por nivel desde la raíz del análisis hasta la carpeta actual. Elige un nivel para volver a él.
 
-**Raíz** vuelve al inicio del análisis. El filtro oculta el espacio libre y sin leer hasta que lo borres. **Escala log.** hace más visibles los elementos pequeños en ambos gráficos sin alterar los tamaños ni los porcentajes.
+**Raíz** vuelve al inicio del análisis. El filtro oculta el espacio libre y sin leer hasta que lo borres. **Equilibrado** hace más visibles los elementos pequeños en ambos gráficos sin alterar los tamaños ni los porcentajes.
 
 | Acción | Resultado |
 | --- | --- |
 | Un clic en una carpeta | Expande el siguiente nivel en su sitio. Al cambiar de rama, se contrae la que se había expandido. |
 | Doble clic en una carpeta | Amplía la carpeta. Pulsa **Subir** o la barra de ruta para volver. |
-| **Menos detalle** / **Más detalle** | Ajusta la profundidad mostrada en todo el mapa. El valor predeterminado es el nivel 3. |
+| **−** / **+** | Ajusta la profundidad mostrada en todo el mapa. El valor predeterminado es el nivel 3. |
 | Filtrar por nombre | Filtra los elementos del nivel actual. |
 | Clic derecho en un elemento | Localízalo en el Explorador de archivos, copia su ruta completa o envíalo a la Papelera de reciclaje tras confirmarlo. |
 
-Puedes mostrar u ocultar el espacio libre y el espacio sin leer de forma independiente. Si el espacio sin leer alcanza el umbral de visualización, se muestra como estimación. El análisis solo lee datos.
+Un solo control muestra el espacio libre y sin leer en todos los niveles. Pulsa **Filtrar** para abrir una segunda fila, Enter para cerrarla o × para borrar el filtro. **Acerca de y licencias** está abajo a la derecha. Si el espacio sin leer alcanza el umbral de visualización, se muestra como estimación. El análisis solo lee datos.
 
 ## Compilar desde el código fuente
 

@@ -6,13 +6,13 @@ DiskScope est un analyseur d’espace disque pour Windows écrit en Rust. Sa car
 
 <img width="1917" height="1020" alt="Capture d’écran de DiskScope" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Télécharger DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**Télécharger DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Démarrage rapide
 
 Le premier menu de la barre d’outils propose 15 langues. DiskScope utilise la langue de Windows si elle est prise en charge et mémorise votre choix.
 
-1. Ouvrez `DiskScope-0.11.0.exe`.
+1. Ouvrez `DiskScope-0.12.0.exe`.
 2. Dans la barre d’outils, cliquez sur **Choisir un emplacement…**.
 3. Sélectionnez un lecteur ou un dossier, puis cliquez sur **Analyser**.
 
@@ -24,17 +24,17 @@ Choisissez **Anneaux** pour afficher un niveau par anneau. L’angle indique la 
 
 Le menu du chemin affiche un nom par niveau, du point de départ au dossier actuel. Sélectionnez un niveau pour y revenir.
 
-**Racine** revient au point de départ de l’analyse. Le filtre masque l’espace libre et non lu tant qu’il est actif. **Échelle log.** rend les petits éléments plus visibles dans les deux graphiques sans modifier les tailles ni les pourcentages.
+**Racine** revient au point de départ de l’analyse. Le filtre masque l’espace libre et non lu tant qu’il est actif. **Équilibré** rend les petits éléments plus visibles dans les deux graphiques sans modifier les tailles ni les pourcentages.
 
 | Action | Résultat |
 | --- | --- |
 | Cliquer une fois sur un dossier | Développe le niveau suivant sur place. Lorsque vous passez à une autre branche, la branche précédemment développée se replie. |
 | Double-cliquer sur un dossier | Agrandit le dossier. Cliquez sur **Remonter** ou utilisez la barre de chemin pour revenir. |
-| **Moins de détails** / **Plus de détails** | Ajuste la profondeur affichée sur toute la carte. Le niveau par défaut est 3. |
+| **−** / **+** | Ajuste la profondeur affichée sur toute la carte. Le niveau par défaut est 3. |
 | Filtrer par nom | Filtre les éléments du niveau actuel. |
 | Cliquer avec le bouton droit sur un élément | Localisez-le dans l’Explorateur de fichiers, copiez son chemin complet ou confirmez son envoi dans la Corbeille. |
 
-L’espace libre et l’espace non lu peuvent être affichés ou masqués séparément. Quand l’espace non lu atteint le seuil d’affichage, une estimation est présentée. L’analyse elle-même est en lecture seule.
+Une seule option affiche l’espace libre et non lu sur tous les niveaux. **Filtrer** ouvre une seconde ligne. Entrée la replie, × efface le filtre. **À propos et licences** se trouve en bas à droite. Quand l’espace non lu atteint le seuil d’affichage, une estimation est présentée. L’analyse elle-même est en lecture seule.
 
 ## Compiler depuis le code source
 

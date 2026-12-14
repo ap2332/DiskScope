@@ -74,6 +74,8 @@ pub struct DiskScope {
     current: usize,
     selected: Option<usize>,
     query: String,
+    filter_open: bool,
+    focus_filter: bool,
     matches: Vec<usize>,
     notice: Notice,
     show_licenses: bool,
@@ -85,9 +87,8 @@ pub struct DiskScope {
     confirm_recycle: Option<Target>,
     recycling: Option<mpsc::Receiver<Result<(), String>>>,
     volume: Option<Volume>,
-    show_free: bool,
-    free_choice: Option<bool>,
-    show_unknown: bool,
+    show_space: bool,
+    space_choice: Option<bool>,
     layout: Option<(Rect, Vec<SpaceTile>, Vec<Tile>)>,
 }
 
@@ -119,6 +120,8 @@ impl DiskScope {
             current: 0,
             selected: None,
             query: String::new(),
+            filter_open: false,
+            focus_filter: false,
             matches: Vec::new(),
             notice: Notice::Text(|l| l.welcome),
             show_licenses: false,
@@ -130,9 +133,8 @@ impl DiskScope {
             confirm_recycle: None,
             recycling: None,
             volume: None,
-            show_free: false,
-            free_choice: None,
-            show_unknown: true,
+            show_space: false,
+            space_choice: None,
             layout: None,
         }
     }
@@ -172,6 +174,8 @@ impl DiskScope {
         self.current = 0;
         self.selected = None;
         self.query.clear();
+        self.filter_open = false;
+        self.focus_filter = false;
         self.layout = None;
         self.matches.clear();
         self.job = Some(Job { progress, receiver });
@@ -191,8 +195,8 @@ impl DiskScope {
         let event = loop {
             match job.receiver.try_recv() {
                 Ok(ScanEvent::Volume(volume)) => {
-                    self.show_free = self
-                        .free_choice
+                    self.show_space = self
+                        .space_choice
                         .unwrap_or_else(|| volume.as_ref().is_some_and(|v| v.whole_drive));
                     self.volume = volume;
                 }
@@ -271,6 +275,8 @@ impl DiskScope {
             self.depth_overrides.clear();
             self.selected = None;
             self.query.clear();
+            self.filter_open = false;
+            self.focus_filter = false;
             self.refresh();
         }
     }
@@ -328,7 +334,13 @@ impl DiskScope {
         };
         format!("\\{}", name.to_string_lossy())
     }
-    fn breadcrumbs(&mut self, ui: &mut egui::Ui) {
+    fn path_width(toolbar: f32, content: f32, allowance: f32) -> f32 {
+        // The cap is relative to the v0.11 path field, not to the whole toolbar.
+        let previous = ((toolbar - 1120.) * 0.28 + 140.).clamp(105., 360.);
+        content.min((previous + allowance).max(60.) * 0.60)
+    }
+
+    fn breadcrumbs(&mut self, ui: &mut egui::Ui, field_width: f32) {
         let Some(tree) = &self.tree else { return };
         let path = Self::ancestors(tree, self.current);
         let mut destination = None;
@@ -347,36 +359,50 @@ impl DiskScope {
             {
                 destination = tree.nodes[self.current].parent;
             }
-            let chooser = egui::ComboBox::from_id_salt("folder-path")
-                .selected_text(title)
-                .width((ui.available_width() - 8.).max(60.))
-                .truncate()
-                .height(340.0)
-                .show_ui(ui, |ui| {
-                    ui.set_width((ui.ctx().screen_rect().width() * 0.32).clamp(340., 620.));
-                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
-                    for &id in &path {
-                        let row = ui
-                            .push_id(id, |ui| {
-                                ui.selectable_label(
-                                    id == self.current,
-                                    Self::folder_label(tree, id),
-                                )
+            // ComboBox::width is a minimum. Bound the child UI as well so
+            // long labels truncate without changing the popup width.
+            let chooser = ui
+                .allocate_ui_with_layout(
+                    egui::vec2(field_width, ui.spacing().interact_size.y),
+                    egui::Layout::left_to_right(egui::Align::Center),
+                    |ui| {
+                        egui::ComboBox::from_id_salt("folder-path")
+                            .selected_text(title)
+                            .width(field_width)
+                            .truncate()
+                            .height(340.0)
+                            .show_ui(ui, |ui| {
+                                ui.set_width(
+                                    (ui.ctx().screen_rect().width() * 0.32).clamp(340., 620.),
+                                );
+                                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+                                for &id in &path {
+                                    let row = ui
+                                        .push_id(id, |ui| {
+                                            ui.selectable_label(
+                                                id == self.current,
+                                                Self::folder_label(tree, id),
+                                            )
+                                        })
+                                        .inner;
+                                    if row
+                                        .on_hover_text_at_pointer(
+                                            Self::path_for(tree, id).to_string_lossy(),
+                                        )
+                                        .clicked()
+                                    {
+                                        if id != self.current {
+                                            destination = Some(id);
+                                        }
+                                        ui.memory_mut(|memory| memory.close_popup());
+                                    }
+                                }
                             })
-                            .inner;
-                        if row
-                            .on_hover_text_at_pointer(Self::path_for(tree, id).to_string_lossy())
-                            .clicked()
-                        {
-                            if id != self.current {
-                                destination = Some(id);
-                            }
-                            ui.memory_mut(|memory| memory.close_popup());
-                        }
-                    }
-                })
-                .response
-                .on_hover_text(current.to_string_lossy());
+                            .response
+                            .on_hover_text(current.to_string_lossy())
+                    },
+                )
+                .inner;
             ui.ctx().accesskit_node_builder(chooser.id, |node| {
                 node.set_label(current.to_string_lossy())
             });
@@ -389,12 +415,8 @@ impl DiskScope {
 
     fn controls(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
-            let compact = ui.ctx().screen_rect().width() < 1320.;
             if ui
-                .add_enabled(
-                    self.layers > 1,
-                    egui::Button::new(if compact { "-" } else { tr().less }),
-                )
+                .add_enabled(self.layers > 1, egui::Button::new("-"))
                 .on_hover_text(tr().less)
                 .clicked()
             {
@@ -418,10 +440,7 @@ impl DiskScope {
             }
 
             if ui
-                .add_enabled(
-                    self.layers < 32,
-                    egui::Button::new(if compact { "+" } else { tr().more }),
-                )
+                .add_enabled(self.layers < 32, egui::Button::new("+"))
                 .on_hover_text(tr().more)
                 .clicked()
             {
@@ -429,40 +448,82 @@ impl DiskScope {
             }
             ui.separator();
             if ui
-                .selectable_label(self.scale == map::Scale::Log, tr().log_scale)
+                .selectable_label(self.scale == map::Scale::Power, tr().balanced)
                 .clicked()
             {
                 self.scale = match self.scale {
-                    map::Scale::Linear => map::Scale::Log,
-                    map::Scale::Log => map::Scale::Linear,
+                    map::Scale::Linear => map::Scale::Power,
+                    map::Scale::Power => map::Scale::Linear,
                 };
                 self.layout = None;
                 self.context_tile = None;
             }
             ui.add_enabled_ui(self.query.is_empty(), |ui| {
-                if ui.checkbox(&mut self.show_free, tr().free).changed() {
-                    self.free_choice = Some(self.show_free);
+                if ui.checkbox(&mut self.show_space, tr().space).changed() {
+                    self.space_choice = Some(self.show_space);
                 }
-                ui.checkbox(&mut self.show_unknown, tr().unread);
             });
             ui.separator();
-            let filter = ui.add(
-                egui::TextEdit::singleline(&mut self.query)
-                    .hint_text(tr().filter)
-                    .desired_width(
-                        ((ui.ctx().screen_rect().width() - 1120.) * 0.22 + 115.).clamp(110., 300.),
-                    ),
-            );
-            filter.widget_info(|| {
-                egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, tr().filter)
-            });
-            if filter.changed() {
-                self.selected = None;
-                self.refresh();
-            }
+            self.filter_button(ui);
             if !self.depth_overrides.is_empty() && ui.button(tr().reset).clicked() {
                 self.depth_overrides.clear();
                 self.layout = None;
+            }
+        });
+    }
+
+    fn filter_button(&mut self, ui: &mut egui::Ui) {
+        let empty = self.query.is_empty();
+        let caption = if empty {
+            tr().filter_short
+        } else {
+            &self.query
+        };
+        let response = ui.add_sized(
+            [88., ui.spacing().interact_size.y],
+            egui::Button::new(RichText::new(caption).color(if empty { MUTED } else { TEXT }))
+                .truncate()
+                .fill(BASE),
+        );
+        if response.on_hover_text(tr().filter).clicked() {
+            self.filter_open = true;
+            self.focus_filter = true;
+        }
+    }
+
+    fn filter_row(&mut self, ui: &mut egui::Ui) {
+        if !self.filter_open {
+            return;
+        }
+        ui.horizontal(|ui| {
+            let input = ui.add(
+                egui::TextEdit::singleline(&mut self.query)
+                    .id_salt("full-filter")
+                    .hint_text(tr().filter)
+                    .desired_width((ui.available_width() - 36.).max(50.)),
+            );
+            input.widget_info(|| {
+                egui::WidgetInfo::labeled(egui::WidgetType::TextEdit, true, tr().filter)
+            });
+            let clear = ui.button("×").clicked();
+            if clear {
+                self.query.clear();
+            }
+            if input.changed() || clear {
+                self.selected = None;
+                self.context_tile = None;
+                self.refresh();
+            }
+            if self.focus_filter || clear {
+                input.request_focus();
+                self.focus_filter = false;
+            } else if input.lost_focus()
+                || input.clicked_elsewhere()
+                || ui.input(|i| i.key_pressed(egui::Key::Escape))
+            {
+                self.filter_open = false;
+                input.surrender_focus();
+                ui.ctx().request_repaint();
             }
         });
     }
@@ -588,19 +649,20 @@ impl DiskScope {
         let Some(volume) = self.volume.as_ref() else {
             return tiles;
         };
-        if self.show_free && volume.available != 0 {
+        if !self.show_space {
+            return tiles;
+        }
+        if volume.available != 0 {
             tiles.push(SpaceTile {
                 kind: SpaceKind::Free,
                 bytes: volume.available,
             });
         }
-        if self.show_unknown {
-            if let Some(gap) = self.sizable_gap() {
-                tiles.push(SpaceTile {
-                    kind: SpaceKind::Unread,
-                    bytes: gap,
-                });
-            }
+        if let Some(gap) = self.sizable_gap() {
+            tiles.push(SpaceTile {
+                kind: SpaceKind::Unread,
+                bytes: gap,
+            });
         }
         tiles
     }
@@ -634,12 +696,29 @@ impl eframe::App for DiskScope {
         };
         self.confirmation(ctx, owner);
         if self.show_licenses {
-            egui::Window::new("Google Sans · Noto Sans · SIL OFL 1.1")
+            egui::Window::new(tr().about)
+                .id(egui::Id::new("about-window"))
                 .open(&mut self.show_licenses)
                 .default_width(560.)
                 .vscroll(true)
                 .show(ctx, |ui| {
+                    ui.heading(concat!("DiskScope ", env!("CARGO_PKG_VERSION")));
+                    ui.label("ap2332 · Codex");
+                    ui.hyperlink("https://github.com/ap2332/DiskScope");
+                    ui.hyperlink_to(
+                        tr().third_party,
+                        concat!(
+                            "https://github.com/ap2332/DiskScope/blob/v",
+                            env!("CARGO_PKG_VERSION"),
+                            "/THIRD-PARTY-NOTICES.txt"
+                        ),
+                    );
+                    ui.separator();
                     for (family, license) in [
+                        (
+                            "DiskScope · Apache 2.0 + No Attribution",
+                            include_str!("../LICENSE.md"),
+                        ),
                         ("Google Sans", include_str!("../fonts/GoogleSans-OFL.txt")),
                         (
                             "Noto Sans TC / SC / JP / KR",
@@ -650,34 +729,67 @@ impl eframe::App for DiskScope {
                             include_str!("../fonts/notosansarabic-OFL.txt"),
                         ),
                     ] {
-                        ui.heading(family);
-                        ui.label(license);
+                        ui.collapsing(family, |ui| {
+                            ui.label(license);
+                        });
                     }
                 });
         }
 
         egui::TopBottomPanel::bottom("disk-status").show(ctx, |ui| {
             ui.add_space(3.0);
-            ui.label(RichText::new(self.notice.render(tr())).color(MUTED));
+            ui.horizontal(|ui| {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui.button(tr().about).clicked() {
+                        self.show_licenses = true;
+                    }
+                    let notice = self.notice.render(tr());
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(ui.available_width(), ui.spacing().interact_size.y),
+                        egui::Layout::left_to_right(egui::Align::Center),
+                        |ui| {
+                            ui.add(
+                                egui::Label::new(RichText::new(&notice).color(MUTED)).truncate(),
+                            )
+                            .on_hover_text(&notice);
+                        },
+                    );
+                });
+            });
             ui.add_space(3.0);
         });
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.horizontal(|ui| {
-                let width = if self.tree.is_some() {
-                    ((ui.available_width() - 1120.) * 0.28 + 140.).clamp(105., 360.)
-                        + ui.spacing().item_spacing.x * 4.
-                        + ui.painter()
-                            .layout_no_wrap(tr().root.into(), FontId::proportional(15.), TEXT)
-                            .size()
-                            .x
-                        + 10.
-                        + ui.painter()
-                            .layout_no_wrap(tr().up.into(), FontId::proportional(15.), TEXT)
-                            .size()
-                            .x
-                        + 14.
+                let (field_width, width) = if let Some(tree) = &self.tree {
+                    let font = egui::TextStyle::Button.resolve(ui.style());
+                    let measure =
+                        |s: String| ui.painter().layout_no_wrap(s, font.clone(), TEXT).size().x;
+                    let spacing = ui.spacing();
+                    let padding = 2. * spacing.button_padding.x;
+                    let content = measure(Self::folder_label(tree, self.current))
+                        + padding
+                        + spacing.icon_spacing
+                        + spacing.icon_width
+                        + 2.;
+
+                    let buttons =
+                        measure(tr().up.into()) + measure(tr().root.into()) + 2. * padding;
+                    // v0.11 reserved two 15-point labels plus 24 points of padding and four gaps.
+                    // Subtract the rendered buttons, three gaps and the old 8-point trailing inset.
+                    let old_labels: f32 = [tr().up, tr().root]
+                        .iter()
+                        .map(|s| {
+                            ui.painter()
+                                .layout_no_wrap((*s).into(), FontId::proportional(15.), TEXT)
+                                .size()
+                                .x
+                        })
+                        .sum();
+                    let allowance = old_labels + 16. + spacing.item_spacing.x - buttons;
+                    let field = Self::path_width(ui.available_width(), content, allowance);
+                    (field, field + buttons + 3. * spacing.item_spacing.x + 2.)
                 } else {
-                    0.
+                    (0., 0.)
                 };
                 ui.allocate_ui(
                     egui::vec2(
@@ -721,11 +833,6 @@ impl eframe::App for DiskScope {
                                                     ui.close_menu();
                                                 }
                                             }
-                                            ui.separator();
-                                            if ui.button("Google Sans · OFL").clicked() {
-                                                self.show_licenses = true;
-                                                ui.close_menu();
-                                            }
                                         });
                                     self.scan_controls(ui, owner);
                                     ui.separator();
@@ -751,7 +858,11 @@ impl eframe::App for DiskScope {
                                         ui.label(
                                             RichText::new(format!(
                                                 "{} · {}",
-                                                node.name.to_string_lossy(),
+                                                if self.selected.is_none() {
+                                                    Self::folder_label(tree, self.current)
+                                                } else {
+                                                    node.name.to_string_lossy().into_owned()
+                                                },
                                                 bytes(node.bytes)
                                             ))
                                             .strong(),
@@ -765,8 +876,9 @@ impl eframe::App for DiskScope {
                             });
                     },
                 );
-                self.breadcrumbs(ui);
+                self.breadcrumbs(ui, field_width);
             });
+            self.filter_row(ui);
             self.chart(ui);
         });
     }
@@ -960,10 +1072,49 @@ mod click_tests {
     }
 
     #[test]
+    fn second_row_filter_focus_typing_and_collapse() {
+        let ctx = egui::Context::default();
+        let mut app = fixture();
+        let frame = |app: &mut DiskScope, events| {
+            let _ = ctx.run(
+                egui::RawInput {
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        app.filter_button(ui);
+                        app.filter_row(ui);
+                    });
+                },
+            );
+        };
+        app.filter_open = true;
+        app.focus_filter = true;
+        frame(&mut app, vec![]);
+        frame(&mut app, vec![egui::Event::Text("left".into())]);
+        assert!(app.filter_open);
+        assert_eq!(app.matches, vec![1]);
+        frame(
+            &mut app,
+            vec![egui::Event::Key {
+                key: egui::Key::Enter,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers: egui::Modifiers::NONE,
+            }],
+        );
+        assert!(!app.filter_open);
+        assert_eq!(app.query, "left");
+        assert_eq!(app.matches, vec![1]);
+    }
+
+    #[test]
     fn filtering_suppresses_space_without_changing_preferences() {
         let mut app = fixture();
-        app.show_free = true;
-        app.show_unknown = true;
+        app.show_space = true;
+
         app.volume = Some(Volume {
             total: 100_000_000,
             free: 20_000_000,
@@ -984,11 +1135,22 @@ mod click_tests {
             app.refresh();
             assert_eq!(app.space_tiles(), original);
         }
-        app.show_free = false;
+        app.show_space = false;
         app.enter(1);
         app.enter(0);
-        assert_eq!(app.space_tiles().len(), 1);
+        assert!(app.space_tiles().is_empty());
     }
+    #[test]
+    fn path_width_fits_short_names_and_caps_at_sixty_percent_of_old_field() {
+        for (toolbar, old) in [(700., 105.), (1120., 140.), (1520., 252.), (1920., 360.)] {
+            assert_eq!(DiskScope::path_width(toolbar, 52., 22.), 52.);
+            assert!(
+                (DiskScope::path_width(toolbar, 2000., 22.) - (old + 22.) * 0.60).abs() < 0.001
+            );
+        }
+        assert_eq!(DiskScope::path_width(1920., 120., 22.), 120.);
+    }
+
     #[test]
     fn path_menu_only_shows_short_names_on_current_branch() {
         let mut app = fixture();

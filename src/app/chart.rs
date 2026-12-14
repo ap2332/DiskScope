@@ -333,10 +333,10 @@ impl DiskScope {
             if hit.hovered() {
                 let mut description =
                     format!("{}\n{}", node.name.to_string_lossy(), bytes(node.bytes));
-                if self.show_unknown && node.pending {
+                if self.show_space && node.pending {
                     description.push_str(&format!("\n{}", tr().unread));
                 }
-                if self.show_unknown && node.read_errors != 0 {
+                if self.show_space && node.read_errors != 0 {
                     description.push_str(&format!("\n{} {}", tr().errors, node.read_errors));
                 }
                 if node.dir && self.job.is_none() {

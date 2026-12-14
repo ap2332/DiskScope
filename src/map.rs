@@ -35,7 +35,7 @@ struct Weight {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scale {
     Linear,
-    Log,
+    Power,
 }
 
 impl Scale {
@@ -44,7 +44,7 @@ impl Scale {
         let bytes = item.bytes as f64;
         match self {
             Self::Linear => bytes,
-            Self::Log => (bytes / 1024.).ln_1p(),
+            Self::Power => bytes.powf(0.75),
         }
     }
 }
@@ -66,7 +66,23 @@ pub fn visible(
         tiles: &mut tiles,
         overrides,
     };
-    map.partition(&items, area, 0, layers.saturating_sub(1));
+    // Reserve full-height columns at the right without changing the weight
+    // of ordinary items relative to disk space.
+    let (columns, files): (Vec<_>, Vec<_>) = items
+        .into_iter()
+        .partition(|w| matches!(w.space, Some(SpaceKind::Free | SpaceKind::Unread)));
+    let mut bounds = area;
+    if !columns.is_empty() {
+        let total: f64 = files.iter().chain(&columns).map(|w| scale.weight(w)).sum();
+        for column in columns.iter().rev() {
+            let width = area.width() * (scale.weight(column) / total) as f32;
+            let x = (bounds.right() - width).max(area.left());
+            let strip = Rect::from_min_max(pos2(x, area.top()), bounds.max);
+            map.partition(std::slice::from_ref(column), strip, 0, 0);
+            bounds.max.x = x;
+        }
+    }
+    map.partition(&files, bounds, 0, layers.saturating_sub(1));
     tiles
 }
 
@@ -274,7 +290,7 @@ impl Map<'_> {
                 bytes: other,
             });
             items.sort_by_key(|w| Reverse(w.bytes));
-            // Merging tiny slices changes their combined log weight.
+            // Merging tiny slices changes their combined nonlinear weight.
             total = items.iter().map(|w| self.scale.weight(w)).sum();
         }
         let mut start = span.0;
@@ -411,6 +427,10 @@ mod tests {
             .iter()
             .find(|t| t.space == Some(SpaceKind::Unread))
             .unwrap();
+        assert!(
+            free.rect.height() > area.height() - 2. && unread.rect.height() > area.height() - 2.
+        );
+        assert!(!free.rect.intersects(unread.rect));
         assert!((file.rect.area() / free.rect.area() - 1.0).abs() < 0.04);
         assert!((file.rect.area() / unread.rect.area() - 4.0).abs() < 0.10);
     }
@@ -523,7 +543,7 @@ mod tests {
     }
 
     #[test]
-    fn log_scale_increases_visibility_without_changing_bytes() {
+    fn power_scale_increases_visibility_without_changing_bytes() {
         let tree = Tree {
             root: PathBuf::new(),
             elapsed: Duration::ZERO,
@@ -535,7 +555,7 @@ mod tests {
         };
         let area = Rect::from_min_max(pos2(0., 0.), pos2(900., 600.));
         for layout in [visible, radial] {
-            let tiles = layout(&tree, area, &[1, 2], 1, &HashMap::new(), &[], Scale::Log);
+            let tiles = layout(&tree, area, &[1, 2], 1, &HashMap::new(), &[], Scale::Power);
             let small = tiles.iter().find(|t| t.id == Some(2)).unwrap();
             assert_eq!(small.bytes, 1024);
             assert_eq!(tiles.iter().map(|t| t.bytes).sum::<u64>(), 1025 * 1024);
@@ -543,7 +563,7 @@ mod tests {
                 || small.rect.area() / area.area(),
                 |(a, b)| (b - a) / std::f32::consts::TAU,
             );
-            assert!((0.085..0.10).contains(&fraction));
+            assert!((0.003..0.006).contains(&fraction));
         }
     }
 }

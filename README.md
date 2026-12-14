@@ -6,13 +6,13 @@ DiskScope is a Windows disk space analyzer written in Rust. Its interactive tree
 
 <img width="1917" height="1020" alt="DiskScope screenshot" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**Download DiskScope 0.11.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**Download DiskScope 0.12.0 (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Quick start
 
 Use the first menu on the toolbar to switch between 15 languages. DiskScope starts in your Windows display language when supported and remembers your choice.
 
-1. Open `DiskScope-0.11.0.exe`.
+1. Open `DiskScope-0.12.0.exe`.
 2. Click **Select scan location…** on the toolbar.
 3. Select a drive or folder, then click **Scan**.
 
@@ -24,17 +24,17 @@ Choose **Sunburst** to see each folder level as a ring. The angle shows its shar
 
 The path menu shows one folder name per level, from the scan root to the current folder. Select a level to go back.
 
-**Root** returns to the scan location. Filtering hides free and unread space until you clear the filter. **Log scale** makes small items easier to see in both charts. Sizes and percentages stay accurate.
+**Root** returns to the scan location. Filtering hides free and unread space until you clear the filter. **Balanced** makes small items easier to see in both charts. Sizes and percentages stay accurate.
 
 | Action | Result |
 | --- | --- |
 | Single-click a folder | Expands the next level in place. The previously expanded branch collapses when you switch to another branch. |
 | Double-click a folder | Zooms into the folder. Use **Up** or the path menu to go back. |
-| **Less detail** / **More detail** | Adjusts the depth shown across the whole treemap. The default is level 3. |
+| **−** / **+** | Adjusts the depth shown across the whole treemap. The default is level 3. |
 | Filter by name | Filters the items at the current level. |
 | Right-click an item | Locate the item in File Explorer, copy its full path, or confirm sending it to the Recycle Bin. |
 
-Free space and unread space can be shown or hidden independently. Unread space is displayed as an estimate when it reaches the display threshold. The scan itself is read-only.
+One switch controls free and unread space. Both span all visible levels. Select **Filter** to open a full-width second row. Press Enter to collapse it or × to clear it. **About & licenses** is at the bottom right. Unread space is displayed as an estimate when it reaches the display threshold. The scan itself is read-only.
 
 ## Build from source
 

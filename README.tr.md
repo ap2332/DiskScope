@@ -6,13 +6,13 @@ DiskScope, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidi
 
 <img width="1917" height="1020" alt="DiskScope ekran görüntüsü" src="https://github.com/user-attachments/assets/8f5f018e-6b5e-4007-bc17-e608eb12f84d" />
 
-[**DiskScope 0.11.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.11.0/DiskScope-0.11.0.exe)
+[**DiskScope 0.12.0’ı indir (Windows x64)**](https://github.com/ap2332/DiskScope/releases/download/v0.12.0/DiskScope-0.12.0.exe)
 
 ## Hızlı başlangıç
 
 Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. DiskScope destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `DiskScope-0.11.0.exe` dosyasını açın.
+1. `DiskScope-0.12.0.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 
@@ -24,17 +24,17 @@ Her düzeyi bir halkada görmek için **Halka grafik** seçeneğini seçin. Aç�
 
 Yol menüsü, tarama kökünden geçerli klasöre kadar her düzey için bir ad gösterir. Geri dönmek istediğiniz düzeyi seçin.
 
-**Kök** tarama başlangıcına döner. Etkin filtre boş ve okunamayan alanları gizler. **Log ölçeği** iki grafikte de küçük öğeleri daha görünür kılar. Boyutlar ve yüzdeler gerçek değerlerini korur.
+**Kök** tarama başlangıcına döner. Etkin filtre boş ve okunamayan alanları gizler. **Dengeli** iki grafikte de küçük öğeleri daha görünür kılar. Boyutlar ve yüzdeler gerçek değerlerini korur.
 
 | İşlem | Sonuç |
 | --- | --- |
 | Klasöre bir kez tıklama | Sonraki düzeyi yerinde açar. Başka dala geçildiğinde önceden açılmış dal kapanır. |
 | Klasöre çift tıklama | Klasörü yakınlaştırır. Geri dönmek için **Yukarı** veya yol çubuğunu kullanın. |
-| **Daha az** / **Daha fazla** | Haritanın tamamında gösterilen derinliği ayarlar. Varsayılan 3. düzeydir. |
+| **−** / **+** | Haritanın tamamında gösterilen derinliği ayarlar. Varsayılan 3. düzeydir. |
 | Ada göre filtreleme | Geçerli düzeydeki öğeleri filtreler. |
 | Öğeye sağ tıklama | Öğeyi Dosya Gezgini’nde gösterin, tam yolunu kopyalayın veya onaydan sonra Geri Dönüşüm Kutusu’na taşıyın. |
 
-Boş alan ve okunmamış alan ayrı ayrı gösterilebilir veya gizlenebilir. Okunmamış alan, gösterim eşiğine ulaştığında tahmin olarak görüntülenir. Taramanın kendisi salt okunurdur.
+Boş ve okunamayan alanlar tek seçenekle tüm düzeylerde gösterilir. **Filtre** ikinci satırı açar. Enter ile kapatın veya × ile temizleyin. **Hakkında ve lisanslar** sağ alttadır. Okunmamış alan, gösterim eşiğine ulaştığında tahmin olarak görüntülenir. Taramanın kendisi salt okunurdur.
 
 ## Kaynaktan derleme
 

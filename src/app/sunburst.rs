@@ -5,6 +5,7 @@ use std::f32::consts::TAU;
 pub(super) struct Chart {
     center: Pos2,
     hub: f32,
+    radius: f32,
     pitch: f32,
     legend: Vec<(usize, Rect)>,
     total: u64,
@@ -90,6 +91,7 @@ impl Chart {
         Self {
             center,
             hub,
+            radius,
             pitch,
             legend,
             total,
@@ -100,25 +102,39 @@ impl Chart {
         p.distance(self.center) < self.hub
     }
 
+    fn radii(&self, t: &Tile) -> (f32, f32) {
+        let inner = self.hub + self.pitch * t.depth as f32;
+        let outer = if matches!(t.space, Some(SpaceKind::Free | SpaceKind::Unread)) {
+            self.radius
+        } else {
+            inner + self.pitch
+        };
+        (inner, outer)
+    }
+
     pub(super) fn hit(&self, tiles: &[Tile], p: Pos2) -> Option<usize> {
         if let Some((i, _)) = self.legend.iter().find(|(_, r)| r.contains(p)) {
             return Some(*i);
         }
         let d = p - self.center;
-        let offset = d.length() - self.hub;
-        if offset < 0.0 {
+        let distance = d.length();
+        if distance < self.hub || distance >= self.radius {
             return None;
         }
-        let depth = (offset / self.pitch).floor() as usize;
         let angle = d.x.atan2(-d.y).rem_euclid(TAU);
         tiles.iter().position(|t| {
-            t.depth == depth && t.angles.is_some_and(|(a, b)| a <= angle && angle < b)
+            let (inner, outer) = self.radii(t);
+            distance >= inner
+                && distance < outer
+                && t.angles.is_some_and(|(a, b)| a <= angle && angle < b)
         })
     }
 
     fn percentage(&self, n: u64) -> String {
         let value = 100.0 * n as f64 / self.total.max(1) as f64;
-        if value < 0.1 {
+        if n < self.total && value >= 99.95 {
+            ">99.9%".into()
+        } else if value < 0.1 {
             "<0.1%".into()
         } else {
             format!("{value:.1}%")
@@ -140,8 +156,7 @@ impl Chart {
         let mut captions = Vec::new();
         for (i, t) in tiles.iter().enumerate() {
             let (a, b) = t.angles.unwrap();
-            let inner = self.hub + self.pitch * t.depth as f32;
-            let outer = inner + self.pitch;
+            let (inner, outer) = self.radii(t);
             let mid = (inner + outer) * 0.5;
             let gap = if b - a >= TAU {
                 0.0
@@ -167,9 +182,7 @@ impl Chart {
                 }
             }
             // Inscribe the label in a disk that fits between both radii and both edges.
-            let width = (self
-                .pitch
-                .min(2.0 * mid * ((b - a).min(TAU * 0.5) * 0.5).sin())
+            let width = ((outer - inner).min(2.0 * mid * ((b - a).min(TAU * 0.5) * 0.5).sin())
                 - 9.0)
                 .max(0.0);
             if width >= 40.0 {
@@ -192,7 +205,7 @@ impl Chart {
             (label(tree, t), t.bytes, self.percentage(t.bytes))
         } else {
             (
-                tree.nodes[current].name.to_string_lossy().into_owned(),
+                DiskScope::folder_label(tree, current),
                 self.total,
                 if current == 0 {
                     "100%".into()
@@ -252,5 +265,48 @@ impl Chart {
                 TEXT,
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rounding_does_not_hide_nonzero_shares() {
+        let mut chart = Chart::new(Rect::from_min_size(Pos2::ZERO, vec2(500., 500.)), &[]);
+        chart.total = 10000;
+        assert_eq!(chart.percentage(9999), ">99.9%");
+        assert_eq!(chart.percentage(1), "<0.1%");
+        assert_eq!(chart.percentage(10000), "100.0%");
+    }
+    #[test]
+    fn disk_space_covers_every_ring_and_can_be_picked_at_outer_edge() {
+        let area = Rect::from_min_size(Pos2::ZERO, vec2(600., 600.));
+        let tile = |space, depth, start, end| Tile {
+            rect: area,
+            id: None,
+            space,
+            depth,
+            bytes: 100,
+            expanded: false,
+            angles: Some((start, end)),
+        };
+        let tiles = [
+            tile(Some(SpaceKind::Free), 0, 0., 1.),
+            tile(Some(SpaceKind::Unread), 0, 1., 2.),
+            tile(None, 2, 2., TAU),
+        ];
+        let chart = Chart::new(area, &tiles);
+        for (i, angle) in [0.5, 1.5].into_iter().enumerate() {
+            for level in 0..3 {
+                let point = chart.center
+                    + direction(angle) * (chart.hub + (level as f32 + 0.5) * chart.pitch);
+                assert_eq!(chart.hit(&tiles, point), Some(i));
+            }
+        }
+        assert_eq!(
+            chart.hit(&tiles, chart.center + direction(1.5) * (chart.radius + 1.)),
+            None
+        );
     }
 }
