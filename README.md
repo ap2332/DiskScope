@@ -4,7 +4,7 @@
 
 RustSizeSniffer is a Windows disk space analyzer written in Rust. Its interactive treemap shows the sizes of files and folders, making it easy to find what takes up the most space.
 
-[**Download RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**Download RustSizeSniffer 1.0.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ If Windows SmartScreen prevents the app from opening
 
@@ -19,7 +19,10 @@ RustSizeSniffer is a Windows disk space analyzer written in Rust. Its interactiv
 | :---: | :---: |
 | [![Treemap](assets/treemap.png)](assets/treemap.png) | [![Sunburst](assets/sunburst.png)](assets/sunburst.png) |
 
-With sufficient access, full NTFS drive scans read the Master File Table (MFT). Other scans automatically use directory traversal. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+With sufficient access, full NTFS drive scans read the Master File Table (MFT). Other scans automatically use directory traversal.
+
+> [!TIP]
+> A mostly useless tip: Scanning as administrator can save about 3 seconds (yes, 3 whole seconds).
 
 In a [historical test](BENCHMARK.md), a command-line scan took about 1/40 of the time SpaceSniffer took to scan and save a snapshot.
 
@@ -27,7 +30,7 @@ In a [historical test](BENCHMARK.md), a command-line scan took about 1/40 of the
 
 Use the first menu on the toolbar to switch between 15 languages. RustSizeSniffer starts in your Windows display language when supported and remembers your choice.
 
-1. Open `RustSizeSniffer-1.0.0.exe`.
+1. Open `RustSizeSniffer-1.0.1.exe`.
 2. Click **Select scan location…** on the toolbar.
 3. Select a drive or folder, then click **Scan**.
 

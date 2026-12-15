@@ -8,6 +8,13 @@ use std::{
     time::SystemTime,
 };
 
+#[cfg(windows)]
+#[allow(unsafe_code)]
+pub fn running_as_admin() -> bool {
+    // SAFETY: this parameterless call checks the current access token only.
+    unsafe { windows::Win32::UI::Shell::IsUserAnAdmin().as_bool() }
+}
+
 #[derive(PartialEq, Eq)]
 pub struct Target {
     pub path: PathBuf,

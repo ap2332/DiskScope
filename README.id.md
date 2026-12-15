@@ -4,7 +4,7 @@
 
 RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust. Peta pohon interaktif menampilkan ukuran berkas dan folder sehingga item yang paling banyak memakan ruang mudah ditemukan.
 
-[**Unduh RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**Unduh RustSizeSniffer 1.0.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ Jika Windows SmartScreen memblokir aplikasi
 
@@ -19,7 +19,10 @@ RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan
 | :---: | :---: |
 | [![Peta pohon](assets/treemap.png)](assets/treemap.png) | [![Diagram radial](assets/sunburst.png)](assets/sunburst.png) |
 
-Jika izin memadai, pemindaian seluruh drive NTFS membaca tabel berkas utama (MFT). Dalam kondisi lain, aplikasi otomatis menelusuri folder. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+Jika izin memadai, pemindaian seluruh drive NTFS membaca tabel berkas utama (MFT). Dalam kondisi lain, aplikasi otomatis menelusuri folder.
+
+> [!TIP]
+> Kiat yang nyaris tak berguna: memindai sebagai administrator bisa menghemat sekitar 3 detik (ya, 3 detik saja).
 
 Dalam [pengujian terdahulu](BENCHMARK.md), pemindaian lewat baris perintah memerlukan sekitar 1/40 waktu yang digunakan SpaceSniffer untuk memindai dan menyimpan hasil.
 
@@ -27,7 +30,7 @@ Dalam [pengujian terdahulu](BENCHMARK.md), pemindaian lewat baris perintah memer
 
 Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. RustSizeSniffer menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `RustSizeSniffer-1.0.0.exe`.
+1. Buka `RustSizeSniffer-1.0.1.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 

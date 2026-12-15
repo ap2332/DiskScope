@@ -4,7 +4,7 @@
 
 RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用交互式矩形树图显示文件和文件夹的大小，方便找出占用空间最多的项目。
 
-[**下载 RustSizeSniffer 1.0.0（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**下载 RustSizeSniffer 1.0.1（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ 如果 Windows SmartScreen 警告你无法打开此应用
 
@@ -19,7 +19,10 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 | :---: | :---: |
 | [![矩形树图](assets/treemap.png)](assets/treemap.png) | [![旭日图](assets/sunburst.png)](assets/sunburst.png) |
 
-扫描整个 NTFS 驱动器且权限足够时，优先读取主文件表（MFT）。其他情况自动使用目录扫描。 **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+扫描整个 NTFS 驱动器且权限足够时，优先读取主文件表（MFT）。其他情况自动使用目录扫描。
+
+> [!TIP]
+> 一个没什么用的小提示：以管理员身份扫描可以节省大约3秒钟（没错，就是3秒钟）。
 
 在[以往测试](BENCHMARK.md)中，命令行扫描约比 SpaceSniffer 扫描并保存快照的流程快 40 倍。
 
@@ -27,7 +30,7 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 
 使用工具栏最左侧的菜单切换 15 种语言。初次启动时默认使用 Windows 显示语言，之后会记住你的选择。
 
-1. 打开 `RustSizeSniffer-1.0.0.exe`。
+1. 打开 `RustSizeSniffer-1.0.1.exe`。
 2. 在工具栏点击 **选择扫描位置…**。
 3. 选择驱动器或文件夹，再点击 **扫描**。
 

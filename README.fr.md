@@ -4,7 +4,7 @@
 
 RustSizeSniffer est un analyseur d’espace disque pour Windows écrit en Rust. Sa carte arborescente interactive montre la taille des fichiers et des dossiers pour repérer facilement les éléments les plus volumineux.
 
-[**Télécharger RustSizeSniffer 1.0.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**Télécharger RustSizeSniffer 1.0.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ Si Windows SmartScreen bloque le démarrage
 
@@ -19,7 +19,10 @@ RustSizeSniffer est un analyseur d’espace disque pour Windows écrit en Rust. 
 | :---: | :---: |
 | [![Carte proportionnelle](assets/treemap.png)](assets/treemap.png) | [![Diagramme radial](assets/sunburst.png)](assets/sunburst.png) |
 
-Avec les droits nécessaires, l’analyse d’un volume NTFS entier lit la table de fichiers principale (MFT). Sinon, l’application parcourt automatiquement les dossiers. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+Avec les droits nécessaires, l’analyse d’un volume NTFS entier lit la table de fichiers principale (MFT). Sinon, l’application parcourt automatiquement les dossiers.
+
+> [!TIP]
+> Une astuce presque inutile : lancer l’analyse en tant qu’administrateur peut vous faire gagner environ 3 secondes (oui, 3 secondes entières).
 
 Lors d’un [test antérieur](BENCHMARK.md), l’analyse en ligne de commande a pris environ 1/40 du temps nécessaire à SpaceSniffer pour analyser et enregistrer les résultats.
 
@@ -27,7 +30,7 @@ Lors d’un [test antérieur](BENCHMARK.md), l’analyse en ligne de commande a 
 
 Le premier menu de la barre d’outils propose 15 langues. RustSizeSniffer utilise la langue de Windows si elle est prise en charge et mémorise votre choix.
 
-1. Ouvrez `RustSizeSniffer-1.0.0.exe`.
+1. Ouvrez `RustSizeSniffer-1.0.1.exe`.
 2. Dans la barre d’outils, cliquez sur **Choisir un emplacement…**.
 3. Sélectionnez un lecteur ou un dossier, puis cliquez sur **Analyser**.
 

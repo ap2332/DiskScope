@@ -4,7 +4,7 @@
 
 RustSizeSniffer ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Eine interaktive Treemap zeigt die Größe von Dateien und Ordnern, damit große Speicherverbraucher leicht auffallen.
 
-[**RustSizeSniffer 1.0.0 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**RustSizeSniffer 1.0.1 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ Wenn Windows SmartScreen den Start verhindert
 
@@ -19,7 +19,10 @@ RustSizeSniffer ist ein in Rust geschriebener Speicherplatzanalysator für Windo
 | :---: | :---: |
 | [![Baumkarte](assets/treemap.png)](assets/treemap.png) | [![Sonnenstrahlendiagramm](assets/sunburst.png)](assets/sunburst.png) |
 
-Bei ausreichenden Rechten liest ein vollständiger NTFS-Scan die Master File Table (MFT). Sonst durchsucht die App automatisch die Verzeichnisse. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+Bei ausreichenden Rechten liest ein vollständiger NTFS-Scan die Master File Table (MFT). Sonst durchsucht die App automatisch die Verzeichnisse.
+
+> [!TIP]
+> Ein fast nutzloser Tipp: Mit Administratorrechten sparst du beim Scannen etwa 3 Sekunden (ja, ganze 3 Sekunden).
 
 In einem [früheren Test](BENCHMARK.md) dauerte der Kommandozeilenscan etwa 1/40 der Zeit, die SpaceSniffer zum Scannen und Speichern benötigte.
 
@@ -27,7 +30,7 @@ In einem [früheren Test](BENCHMARK.md) dauerte der Kommandozeilenscan etwa 1/40
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. RustSizeSniffer übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `RustSizeSniffer-1.0.0.exe`.
+1. Öffne `RustSizeSniffer-1.0.1.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 

@@ -73,6 +73,7 @@ pub struct RustSizeSniffer {
     tree: Option<Tree>,
     current: usize,
     used_mft: bool,
+    show_admin_tip: bool,
     transition: Option<(std::time::Instant, bool)>,
     logo: Option<egui::TextureHandle>,
     selected: Option<usize>,
@@ -109,6 +110,10 @@ impl RustSizeSniffer {
 
         let root = initial.clone().unwrap_or_default();
         let mut app = Self::with_root(root);
+        #[cfg(windows)]
+        {
+            app.show_admin_tip = initial.is_none() && !shell::running_as_admin();
+        }
         if initial.is_some() {
             app.start(ctx, Notice::Text(|l| l.scanning));
         }
@@ -122,6 +127,7 @@ impl RustSizeSniffer {
             tree: None,
             current: 0,
             used_mft: false,
+            show_admin_tip: false,
             transition: None,
             logo: None,
             selected: None,
@@ -186,6 +192,7 @@ impl RustSizeSniffer {
         self.focus_filter = false;
         self.layout = None;
         self.matches.clear();
+        self.show_admin_tip = false;
         self.job = Some(Job { progress, receiver });
         self.notice = started_notice;
     }
@@ -948,11 +955,25 @@ fn hatch(painter: &egui::Painter, rect: Rect) {
     }
 }
 
-fn empty(ui: &mut egui::Ui, prompt: &str) {
+fn empty(ui: &mut egui::Ui, prompt: &str, tip: Option<&str>) {
     let (_, rect) = ui.allocate_space(ui.available_size());
     ui.painter().rect_filled(rect.shrink(3.0), 6.0, BASE);
+    let mut center = rect.center();
+    if let Some(tip) = tip {
+        let mut job = egui::text::LayoutJob::simple(
+            tip.into(),
+            FontId::proportional(14.),
+            Color32::from_gray(155),
+            (rect.width() - 40.).clamp(1., 880.),
+        );
+        job.halign = egui::Align::Center;
+        let galley = ui.painter().layout_job(job);
+        center.y -= (galley.size().y + 12.) * 0.5;
+        ui.painter()
+            .galley(center + egui::vec2(0., 23.), galley, MUTED);
+    }
     ui.painter().text(
-        rect.center(),
+        center,
         egui::Align2::CENTER_CENTER,
         prompt,
         FontId::proportional(17.0),

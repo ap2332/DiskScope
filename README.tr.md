@@ -4,7 +4,7 @@
 
 RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidir. Etkileşimli ağaç haritası dosya ve klasörlerin boyutunu gösterir, böylece en çok yer kaplayan öğeleri bulmak kolaylaşır.
 
-[**RustSizeSniffer 1.0.0’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**RustSizeSniffer 1.0.1’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ Windows SmartScreen uygulamayı engellerse
 
@@ -19,7 +19,10 @@ RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyi
 | :---: | :---: |
 | [![Ağaç haritası](assets/treemap.png)](assets/treemap.png) | [![Halka grafik](assets/sunburst.png)](assets/sunburst.png) |
 
-Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. Diğer durumlarda klasörler otomatik olarak taranır. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. Diğer durumlarda klasörler otomatik olarak taranır.
+
+> [!TIP]
+> Pek işe yaramayan bir ipucu: Yönetici olarak tarama yaparsanız yaklaşık 3 saniye kazanabilirsiniz (evet, tam 3 saniye).
 
 [Önceki bir testte](BENCHMARK.md) komut satırı taraması, SpaceSniffer ile tarama ve kaydetme süresinin yaklaşık 1/40’ı kadar sürdü.
 
@@ -27,7 +30,7 @@ Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. 
 
 Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. RustSizeSniffer destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `RustSizeSniffer-1.0.0.exe` dosyasını açın.
+1. `RustSizeSniffer-1.0.1.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 

@@ -13,6 +13,7 @@ impl RustSizeSniffer {
                 } else {
                     tr().welcome
                 },
+                self.show_admin_tip.then_some(tr().admin_tip),
             );
             return;
         };

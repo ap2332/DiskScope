@@ -4,7 +4,7 @@
 
 RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니다. 대화형 트리맵에 파일과 폴더의 크기를 표시하여 공간을 많이 차지하는 항목을 쉽게 찾을 수 있습니다.
 
-[**RustSizeSniffer 1.0.0 내려받기(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**RustSizeSniffer 1.0.1 내려받기(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ Windows SmartScreen이 앱 실행을 차단하는 경우
 
@@ -19,7 +19,10 @@ RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구�
 | :---: | :---: |
 | [![트리맵](assets/treemap.png)](assets/treemap.png) | [![선버스트](assets/sunburst.png)](assets/sunburst.png) |
 
-권한이 있으면 NTFS 드라이브 전체 검사 시 마스터 파일 테이블(MFT)을 읽습니다. 그 외에는 자동으로 디렉터리를 탐색합니다. **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+권한이 있으면 NTFS 드라이브 전체 검사 시 마스터 파일 테이블(MFT)을 읽습니다. 그 외에는 자동으로 디렉터리를 탐색합니다.
+
+> [!TIP]
+> 별로 쓸모없는 팁: 관리자 권한으로 검사하면 약 3초(네, 딱 3초)를 아낄 수 있습니다.
 
 [이전 테스트](BENCHMARK.md)에서 명령줄 검사 시간은 SpaceSniffer의 검사 및 저장 시간의 약 1/40이었습니다.
 
@@ -27,7 +30,7 @@ RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구�
 
 도구 모음 왼쪽 메뉴에서 15개 언어 중 하나를 선택하세요. 처음에는 지원되는 Windows 표시 언어를 사용하며 이후에는 선택한 언어를 기억합니다.
 
-1. `RustSizeSniffer-1.0.0.exe`를 엽니다.
+1. `RustSizeSniffer-1.0.1.exe`를 엽니다.
 2. 도구 모음에서 **검사 위치 선택…**을 클릭합니다.
 3. 드라이브나 폴더를 선택한 뒤 **검사**을 클릭합니다.
 

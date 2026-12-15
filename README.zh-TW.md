@@ -4,7 +4,7 @@
 
 RustSizeSniffer 是以 Rust 開發的 Windows 磁碟空間分析工具。它用互動式矩形圖顯示檔案與資料夾的大小，方便找出最佔空間的項目。
 
-[**下載 RustSizeSniffer 1.0.0（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.0/RustSizeSniffer-1.0.0.exe)
+[**下載 RustSizeSniffer 1.0.1（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
 
 ## ⚠️ 如果 Windows SmartScreen 警告你無法開啟此 App
 
@@ -19,7 +19,10 @@ RustSizeSniffer 是以 Rust 開發的 Windows 磁碟空間分析工具。它用�
 | :---: | :---: |
 | [![矩形圖](assets/treemap.png)](assets/treemap.png) | [![圓餅圖](assets/sunburst.png)](assets/sunburst.png) |
 
-掃描整個 NTFS 磁碟機且權限足夠時，會優先讀取主檔案表（MFT）。掃描資料夾、權限不足或格式不支援時，會自動改用一般目錄掃描。 **1 KB = 1,024 B · 1 MB = 1,024 KB · 1 GB = 1,024 MB**
+掃描整個 NTFS 磁碟機且權限足夠時，會優先讀取主檔案表（MFT）。掃描資料夾、權限不足或格式不支援時，會自動改用一般目錄掃描。
+
+> [!TIP]
+> 一個沒什麼用的小提示：以系統管理員身分掃描可以減少大約3秒鐘（沒錯，就是3秒鐘）的掃描時間。
 
 在[先前測試](BENCHMARK.md)中，命令列掃描約比 SpaceSniffer 掃描並儲存快照的流程快 40 倍。
 
@@ -27,7 +30,7 @@ RustSizeSniffer 是以 Rust 開發的 Windows 磁碟空間分析工具。它用�
 
 用工具列最左側的選單切換 15 種語言。首次開啟時會跟隨 Windows 顯示語言，之後會記住你的選擇。
 
-1. 開啟 `RustSizeSniffer-1.0.0.exe`。
+1. 開啟 `RustSizeSniffer-1.0.1.exe`。
 2. 點選工具列上的 **選擇掃描位置…**。
 3. 選取磁碟機或資料夾，再按 **掃描**。
 

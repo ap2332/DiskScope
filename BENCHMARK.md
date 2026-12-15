@@ -1,12 +1,12 @@
 # SpaceSniffer vs. standard scan vs. MFT scan
 
-**On the same Windows x64 PC, the MFT scan took 2.15 seconds for drive `C:\`, compared with 23.33 seconds for a standard scan.** That makes the MFT scan about **10.8× faster** in these runs.
+**Scanning the same NTFS drive took 5.235 seconds in standard mode and 2.151 seconds with MFT.** That saved about **3 seconds** on this Windows x64 PC.
 
 | Scanner | Full drive · `C:\` | Test folder · 25,601 files | Access used |
 | :--- | ---: | ---: | :--- |
 | SpaceSniffer 2.1.0.21 | Did not finish | 5.828 s · includes saving | Standard |
-| RustSizeSniffer 1.0.0 · standard | 23.33 s | 0.137 s · JSON output | Standard |
-| RustSizeSniffer 1.0.0 · MFT | **2.15 s** | Whole drives only | Administrator |
+| RustSizeSniffer 1.0.0 · standard | 5.235 s | 0.137 s · JSON output | Standard |
+| RustSizeSniffer 1.0.0 · MFT | **2.151 s** | Whole drives only | Administrator |
 
 > [!NOTE]
 > Compare times within each column. The full-drive figures use RustSizeSniffer’s internal scan timer. The folder figures include startup and output. SpaceSniffer encountered `List index out of bounds (14)` during the full-drive test and was stopped. There is no valid full-drive speed ratio against SpaceSniffer.
@@ -21,11 +21,14 @@
 
 | Run | Time | Files | Directories | Skipped | Read errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Standard 1 | 22.436 s | 959,533 | 180,860 | 130 | 337 |
-| Standard 2 | 24.227 s | 959,529 | 180,860 | 130 | 337 |
+| Standard 1 | 7.335 s | 959,207 | 180,888 | 130 | 337 |
+| Standard 2 | 5.235 s | 959,207 | 180,888 | 130 | 337 |
+| Standard 3 | 5.234 s | 959,207 | 180,888 | 130 | 337 |
 | MFT | 2.151 s | 964,291 | 185,018 | 530 | 0 |
 
-The MFT scan read the NTFS file index directly instead of opening each directory in turn. The standard result is the mean of two runs. The MFT result comes from one previously recorded administrator run. The ratio is 23.3315 ÷ 2.151 ≈ 10.8. Different access rights and file changes affect the counts.
+The standard result is the median of three runs in a normal Windows session. All three reported `"mft": false`. The single administrator run reported `"mft": true`. The difference was 5.235 − 2.151 = **3.084 seconds** (about 2.43× as fast). Permissions and files changed between runs, so the counts differ. These are measurements of version 1.0.0.
+
+**Correction:** The earlier 23.33-second figure came from an isolated test environment. A repeat inside that environment took 21.809 seconds. Those runs are excluded from the comparison because they do not represent normal Windows use.
 
 Run each program separately. For SpaceSniffer, record launch-to-exit time only if the scan completes automatically without errors. For RustSizeSniffer, check the `mft` and `ms` fields.
 
