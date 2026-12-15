@@ -4,7 +4,7 @@
 
 RustSizeSniffer is a Windows disk space analyzer written in Rust. Its interactive treemap shows the sizes of files and folders, making it easy to find what takes up the most space.
 
-[**Download RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**Download RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ If Windows SmartScreen prevents the app from opening
 
@@ -30,7 +30,7 @@ In [separate tests on the same drive](BENCHMARK.md), RustSizeSniffer finished an
 
 Use the first menu on the toolbar to switch between 15 languages. RustSizeSniffer starts in your Windows display language when supported and remembers your choice.
 
-1. Open `RustSizeSniffer-1.1.1.exe`.
+1. Open `RustSizeSniffer-1.1.2.exe`.
 2. Click **Select scan location…** on the toolbar.
 3. Select a drive or folder, then click **Scan**.
 
@@ -38,7 +38,7 @@ Use the first menu on the toolbar to switch between 15 languages. RustSizeSniffe
 
 Warm-colored rectangles represent folders; blue rectangles represent files. The larger the rectangle, the larger the logical size of the item.
 
-Choose **Sunburst** to see each folder level as a ring. The angle shows its share of the displayed total. Hover for details, double-click a folder to zoom in and click the center to go up.
+Choose **Sunburst** to see each folder level as a ring. The angle shows its share of the displayed total. Hover for details. Double-click a folder to move its sector to the center. It keeps its color as the folder’s contents unfold in the surrounding rings. Click the center to go back.
 
 The path menu shows one folder name per level, from the scan root to the current folder. Select a level to go back.
 
@@ -52,7 +52,7 @@ The path menu shows one folder name per level, from the scan root to the current
 | Filter by name | Filters the items at the current level. |
 | Right-click an item | Locate the item in File Explorer, copy its full path, or confirm sending it to the Recycle Bin. |
 
-One switch controls free and unread space. In the sunburst, these sectors stop at the global depth even if you expand a branch farther. Select **Filter** to open a full-width second row. Press Enter to collapse it or × to clear it. **About & licenses** is at the bottom right. Unread space is displayed as an estimate when it reaches the display threshold. The scan itself is read-only.
+Use **Show free space** to toggle both free and unread space. In the sunburst, these sectors stop at the global depth even if you expand a branch farther. Select **Filter** to open a full-width second row. Press Enter to collapse it or × to clear it. **About & licenses** is at the bottom right. Unread space is displayed as an estimate when it reaches the display threshold. The scan itself is read-only.
 
 ## Build from source
 

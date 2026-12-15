@@ -4,7 +4,7 @@
 
 RustSizeSniffer là công cụ phân tích dung lượng đĩa trên Windows được viết bằng Rust. Sơ đồ cây tương tác hiển thị kích thước của tệp và thư mục, giúp dễ tìm ra mục chiếm nhiều dung lượng nhất.
 
-[**Tải RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**Tải RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Nếu Windows SmartScreen chặn ứng dụng
 
@@ -30,7 +30,7 @@ Trong [hai lần thử riêng trên cùng ổ đĩa](BENCHMARK.md), RustSizeSnif
 
 Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. RustSizeSniffer dùng ngôn ngữ hiển thị của Windows nếu được hỗ trợ và ghi nhớ lựa chọn của bạn.
 
-1. Mở `RustSizeSniffer-1.1.1.exe`.
+1. Mở `RustSizeSniffer-1.1.2.exe`.
 2. Trên thanh công cụ, nhấp **Chọn vị trí…**.
 3. Chọn ổ đĩa hoặc thư mục, rồi nhấp **Quét**.
 
@@ -38,7 +38,7 @@ Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. Rust
 
 Các hình chữ nhật màu ấm đại diện cho thư mục, còn các hình màu xanh lam đại diện cho tệp. Hình càng lớn thì kích thước lôgic của mục càng lớn.
 
-Chọn **Biểu đồ tròn** để xem mỗi cấp trên một vòng. Góc biểu thị tỷ lệ trong tổng dung lượng hiển thị. Di chuột để xem chi tiết, nhấp đúp để phóng to thư mục và nhấp vào tâm để quay lên.
+Chọn **Biểu đồ tròn** để xem mỗi cấp trên một vòng. Góc biểu thị tỷ lệ trong tổng dung lượng hiển thị. Di chuột để xem chi tiết. Khi bạn nhấp đúp vào thư mục, phần hình quạt tương ứng di chuyển vào tâm và giữ nguyên màu. Nội dung thư mục hiện trên các vòng bên ngoài. Nhấp vào tâm để quay lại.
 
 Menu đường dẫn hiển thị một tên mỗi cấp từ gốc quét đến thư mục hiện tại. Chọn một cấp để quay lại đó.
 
@@ -52,7 +52,7 @@ Menu đường dẫn hiển thị một tên mỗi cấp từ gốc quét đến
 | Lọc theo tên | Lọc các mục ở cấp hiện tại. |
 | Nhấp chuột phải vào một mục | Mở vị trí mục trong File Explorer, sao chép đường dẫn đầy đủ hoặc xác nhận để chuyển vào Thùng rác. |
 
-Một tùy chọn hiển thị dung lượng trống và chưa đọc đến độ sâu chung, kể cả khi mở rộng riêng một nhánh. **Lọc** mở hàng thứ hai. Nhấn Enter để thu gọn hoặc × để xóa. **Giới thiệu và giấy phép** nằm ở góc dưới bên phải. Khi đạt ngưỡng hiển thị, dung lượng chưa đọc được trình bày dưới dạng ước tính. Quá trình quét chỉ đọc dữ liệu.
+Nút **Hiện dung lượng trống** hiển thị dung lượng trống và chưa đọc đến độ sâu chung, kể cả khi mở rộng riêng một nhánh. **Lọc** mở hàng thứ hai. Nhấn Enter để thu gọn hoặc × để xóa. **Giới thiệu và giấy phép** nằm ở góc dưới bên phải. Khi đạt ngưỡng hiển thị, dung lượng chưa đọc được trình bày dưới dạng ước tính. Quá trình quét chỉ đọc dữ liệu.
 
 ## Biên dịch từ mã nguồn
 

@@ -4,7 +4,7 @@
 
 RustSizeSniffer ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Eine interaktive Treemap zeigt die Größe von Dateien und Ordnern, damit große Speicherverbraucher leicht auffallen.
 
-[**RustSizeSniffer 1.1.1 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**RustSizeSniffer 1.1.2 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Wenn Windows SmartScreen den Start verhindert
 
@@ -30,7 +30,7 @@ Bei [getrennten Tests auf demselben Laufwerk](BENCHMARK.md) schloss RustSizeSnif
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. RustSizeSniffer übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `RustSizeSniffer-1.1.1.exe`.
+1. Öffne `RustSizeSniffer-1.1.2.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 
@@ -38,7 +38,7 @@ Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. RustSizeSniffer
 
 Warme Farben stehen für Ordner, blaue für Dateien. Je größer das Rechteck, desto größer die logische Größe des Elements.
 
-Wähle **Ringdiagramm** für einen Ring pro Ebene. Der Winkel zeigt den Anteil am dargestellten Gesamtvolumen. Mit der Maus siehst du Details, ein Doppelklick öffnet den Ordner und ein Klick in die Mitte führt zurück.
+Wähle **Ringdiagramm** für einen Ring pro Ebene. Der Winkel zeigt den Anteil am dargestellten Gesamtvolumen. Bewege den Mauszeiger für Details über ein Segment. Ein Doppelklick auf einen Ordner bewegt sein Segment in die Mitte. Es behält seine Farbe und die Inhalte erscheinen in den äußeren Ringen. Klicke in die Mitte, um zurückzukehren.
 
 Das Pfadmenü zeigt vom Scan-Ausgangspunkt bis zum aktuellen Ordner einen Namen pro Ebene. Wähle eine Ebene, um dorthin zurückzukehren.
 
@@ -52,7 +52,7 @@ Das Pfadmenü zeigt vom Scan-Ausgangspunkt bis zum aktuellen Ordner einen Namen 
 | Nach Namen filtern | Filtert Elemente der aktuellen Ebene. |
 | Rechtsklick auf ein Element | Zeigt das Element im Datei-Explorer an, kopiert den vollständigen Pfad oder verschiebt es nach Bestätigung in den Papierkorb. |
 
-Ein Schalter steuert freien und ungelesenen Speicher bis zur global festgelegten Tiefe, unabhängig von einzelnen Erweiterungen. **Filter** öffnet eine zweite Zeile. Eingabe klappt sie ein, × löscht den Filter. **Info und Lizenzen** steht unten rechts. Nicht gelesener Speicher wird ab der Anzeigeschwelle als Schätzwert dargestellt. Der Scan liest Daten nur.
+**Freien Speicher anzeigen** steuert freien und ungelesenen Speicher bis zur global festgelegten Tiefe, unabhängig von einzelnen Erweiterungen. **Filter** öffnet eine zweite Zeile. Eingabe klappt sie ein, × löscht den Filter. **Info und Lizenzen** steht unten rechts. Nicht gelesener Speicher wird ab der Anzeigeschwelle als Schätzwert dargestellt. Der Scan liest Daten nur.
 
 ## Aus dem Quellcode bauen
 

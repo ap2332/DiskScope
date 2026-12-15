@@ -498,7 +498,8 @@ impl RustSizeSniffer {
                 self.context_tile = None;
             }
             ui.add_enabled_ui(self.query.is_empty(), |ui| {
-                if ui.checkbox(&mut self.show_space, tr().space).changed() {
+                if ui.selectable_label(self.show_space, tr().space).clicked() {
+                    self.show_space = !self.show_space;
                     self.space_choice = Some(self.show_space);
                 }
             });

@@ -4,7 +4,7 @@
 
 RustSizeSniffer è un analizzatore dello spazio su disco per Windows scritto in Rust. La mappa ad albero interattiva mostra le dimensioni di file e cartelle, aiutando a individuare gli elementi che occupano più spazio.
 
-[**Scarica RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**Scarica RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Se Windows SmartScreen blocca l’avvio
 
@@ -30,7 +30,7 @@ In [prove separate sulla stessa unità](BENCHMARK.md), RustSizeSniffer ha comple
 
 Il primo menu della barra degli strumenti offre 15 lingue. RustSizeSniffer usa la lingua di Windows se supportata e ricorda la scelta.
 
-1. Apri `RustSizeSniffer-1.1.1.exe`.
+1. Apri `RustSizeSniffer-1.1.2.exe`.
 2. Nella barra degli strumenti fai clic su **Scegli percorso…**.
 3. Scegli un’unità o una cartella e fai clic su **Analizza**.
 
@@ -38,7 +38,7 @@ Il primo menu della barra degli strumenti offre 15 lingue. RustSizeSniffer usa l
 
 I rettangoli dai colori caldi corrispondono alle cartelle, quelli blu ai file. Più è grande il rettangolo, maggiore è la dimensione logica dell’elemento.
 
-Scegli **Anelli** per vedere un livello per anello. L’angolo indica la quota del totale visualizzato. Passa il mouse per i dettagli, fai doppio clic sulla cartella per ingrandire e clicca al centro per risalire.
+Scegli **Anelli** per vedere un livello per anello. L’angolo indica la quota del totale visualizzato. Passa il mouse per vedere i dettagli. Con un doppio clic su una cartella, il suo settore si sposta al centro mantenendo il colore. Il contenuto appare negli anelli esterni. Fai clic al centro per tornare indietro.
 
 Il menu del percorso mostra un nome per livello, dalla radice dell’analisi alla cartella attuale. Seleziona un livello per tornarvi.
 
@@ -52,7 +52,7 @@ Il menu del percorso mostra un nome per livello, dalla radice dell’analisi all
 | Filtra per nome | Filtra gli elementi del livello corrente. |
 | Clic destro su un elemento | Mostra l’elemento in Esplora file, copia il percorso completo o sposta l’elemento nel Cestino dopo conferma. |
 
-Un solo comando mostra lo spazio libero e non letto fino alla profondità globale, senza le espansioni locali. **Filtra** apre una seconda riga. Invio la chiude e × cancella il filtro. **Informazioni e licenze** è in basso a destra. Al raggiungimento della soglia di visualizzazione, lo spazio non letto viene mostrato come stima. L’analisi è di sola lettura.
+**Mostra spazio libero** mostra lo spazio libero e non letto fino alla profondità globale, senza le espansioni locali. **Filtra** apre una seconda riga. Invio la chiude e × cancella il filtro. **Informazioni e licenze** è in basso a destra. Al raggiungimento della soglia di visualizzazione, lo spazio non letto viene mostrato come stima. L’analisi è di sola lettura.
 
 ## Compilare dal codice sorgente
 

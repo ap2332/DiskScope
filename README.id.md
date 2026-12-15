@@ -4,7 +4,7 @@
 
 RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust. Peta pohon interaktif menampilkan ukuran berkas dan folder sehingga item yang paling banyak memakan ruang mudah ditemukan.
 
-[**Unduh RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**Unduh RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Jika Windows SmartScreen memblokir aplikasi
 
@@ -30,7 +30,7 @@ Dalam [pengujian terpisah pada drive yang sama](BENCHMARK.md), RustSizeSniffer m
 
 Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. RustSizeSniffer menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `RustSizeSniffer-1.1.1.exe`.
+1. Buka `RustSizeSniffer-1.1.2.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 
@@ -38,7 +38,7 @@ Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. RustSizeSni
 
 Persegi panjang berwarna hangat menandai folder, sedangkan yang berwarna biru menandai berkas. Makin besar persegi panjang, makin besar ukuran logis itemnya.
 
-Pilih **Cincin** untuk melihat satu tingkat per cincin. Sudut menunjukkan bagian dari total yang ditampilkan. Arahkan penunjuk untuk melihat detail, klik dua kali untuk memperbesar folder dan klik tengah diagram untuk naik.
+Pilih **Cincin** untuk melihat satu tingkat per cincin. Sudut menunjukkan bagian dari total yang ditampilkan. Arahkan penunjuk untuk melihat detail. Klik dua kali pada folder agar sektornya bergerak ke tengah dengan warna yang sama. Isinya muncul di cincin luar. Klik bagian tengah untuk kembali.
 
 Menu jalur menampilkan satu nama per tingkat dari lokasi awal pemindaian hingga folder saat ini. Pilih tingkat untuk kembali ke sana.
 
@@ -52,7 +52,7 @@ Menu jalur menampilkan satu nama per tingkat dari lokasi awal pemindaian hingga 
 | Saring menurut nama | Menyaring item pada tingkat saat ini. |
 | Klik kanan pada item | Temukan item di File Explorer, salin jalur lengkapnya, atau pindahkan ke Keranjang Sampah setelah konfirmasi. |
 
-Satu opsi menampilkan ruang kosong dan belum terbaca hingga kedalaman global tanpa mengikuti perluasan cabang. **Filter** membuka baris kedua. Tekan Enter untuk menutup atau × untuk menghapus filter. **Tentang dan lisensi** ada di kanan bawah. Ruang yang tidak terbaca ditampilkan sebagai perkiraan ketika mencapai ambang tampilan. Pemindaian itu sendiri hanya membaca data.
+**Tampilkan ruang kosong** menampilkan ruang kosong dan belum terbaca hingga kedalaman global tanpa mengikuti perluasan cabang. **Filter** membuka baris kedua. Tekan Enter untuk menutup atau × untuk menghapus filter. **Tentang dan lisensi** ada di kanan bawah. Ruang yang tidak terbaca ditampilkan sebagai perkiraan ketika mencapai ambang tampilan. Pemindaian itu sendiri hanya membaca data.
 
 ## Kompilasi dari kode sumber
 

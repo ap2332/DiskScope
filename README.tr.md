@@ -4,7 +4,7 @@
 
 RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidir. Etkileşimli ağaç haritası dosya ve klasörlerin boyutunu gösterir, böylece en çok yer kaplayan öğeleri bulmak kolaylaşır.
 
-[**RustSizeSniffer 1.1.1’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**RustSizeSniffer 1.1.2’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Windows SmartScreen uygulamayı engellerse
 
@@ -30,7 +30,7 @@ Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. 
 
 Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. RustSizeSniffer destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `RustSizeSniffer-1.1.1.exe` dosyasını açın.
+1. `RustSizeSniffer-1.1.2.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 
@@ -38,7 +38,7 @@ Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. RustSizeSn
 
 Sıcak renkli dikdörtgenler klasörleri, mavi olanlar dosyaları gösterir. Dikdörtgen ne kadar büyükse öğenin mantıksal boyutu da o kadar büyüktür.
 
-Her düzeyi bir halkada görmek için **Halka grafik** seçeneğini seçin. Açı, gösterilen toplam içindeki payı belirtir. Ayrıntılar için imleci üzerine getirin, klasöre çift tıklayarak yakınlaştırın ve merkeze tıklayarak üst düzeye dönün.
+Her düzeyi bir halkada görmek için **Halka grafik** seçeneğini seçin. Açı, gösterilen toplam içindeki payı belirtir. Ayrıntılar için imleci dilimin üzerine getirin. Bir klasöre çift tıkladığınızda dilim rengini koruyarak merkeze taşınır ve klasörün içeriği dış halkalarda görünür. Geri dönmek için merkeze tıklayın.
 
 Yol menüsü, tarama kökünden geçerli klasöre kadar her düzey için bir ad gösterir. Geri dönmek istediğiniz düzeyi seçin.
 
@@ -52,7 +52,7 @@ Yol menüsü, tarama kökünden geçerli klasöre kadar her düzey için bir ad 
 | Ada göre filtreleme | Geçerli düzeydeki öğeleri filtreler. |
 | Öğeye sağ tıklama | Öğeyi Dosya Gezgini’nde gösterin, tam yolunu kopyalayın veya onaydan sonra Geri Dönüşüm Kutusu’na taşıyın. |
 
-Boş ve okunamayan alanlar tek seçenekle dallar genişletilse bile genel derinlik sınırına kadar gösterilir. **Filtre** ikinci satırı açar. Enter ile kapatın veya × ile temizleyin. **Hakkında ve lisanslar** sağ alttadır. Okunmamış alan, gösterim eşiğine ulaştığında tahmin olarak görüntülenir. Taramanın kendisi salt okunurdur.
+**Boş alanı göster** açıldığında boş ve okunamayan alanlar dallar genişletilse bile genel derinlik sınırına kadar gösterilir. **Filtre** ikinci satırı açar. Enter ile kapatın veya × ile temizleyin. **Hakkında ve lisanslar** sağ alttadır. Okunmamış alan, gösterim eşiğine ulaştığında tahmin olarak görüntülenir. Taramanın kendisi salt okunurdur.
 
 ## Kaynaktan derleme
 

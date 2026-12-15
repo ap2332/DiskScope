@@ -4,7 +4,7 @@
 
 RustSizeSniffer es un analizador de espacio en disco para Windows escrito en Rust. Su mapa de árbol interactivo muestra el tamaño de archivos y carpetas para localizar lo que más espacio ocupa.
 
-[**Descargar RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**Descargar RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Si Windows SmartScreen impide abrir la aplicación
 
@@ -30,7 +30,7 @@ En [pruebas separadas en la misma unidad](BENCHMARK.md), RustSizeSniffer complet
 
 El primer menú de la barra permite elegir entre 15 idiomas. RustSizeSniffer usa el idioma de Windows si está disponible y recuerda tu elección.
 
-1. Abre `RustSizeSniffer-1.1.1.exe`.
+1. Abre `RustSizeSniffer-1.1.2.exe`.
 2. En la barra de herramientas, haz clic en **Elegir ubicación…**.
 3. Selecciona una unidad o carpeta y haz clic en **Analizar**.
 
@@ -38,7 +38,7 @@ El primer menú de la barra permite elegir entre 15 idiomas. RustSizeSniffer usa
 
 Los bloques de colores cálidos representan carpetas y los azules, archivos. Cuanto mayor es el bloque, mayor es el tamaño lógico del elemento.
 
-Elige **Anillos** para ver un nivel por anillo. El ángulo indica la proporción del total mostrado. Pasa el cursor para ver detalles, haz doble clic en una carpeta para ampliarla y pulsa el centro para subir.
+Elige **Anillos** para ver un nivel por anillo. El ángulo indica la proporción del total mostrado. Pasa el cursor para ver detalles. Al hacer doble clic en una carpeta, su sector se desplaza al centro y conserva su color. El contenido aparece en los anillos exteriores. Pulsa el centro para volver.
 
 El menú de ruta muestra un nombre por nivel desde la raíz del análisis hasta la carpeta actual. Elige un nivel para volver a él.
 
@@ -52,7 +52,7 @@ El menú de ruta muestra un nombre por nivel desde la raíz del análisis hasta 
 | Filtrar por nombre | Filtra los elementos del nivel actual. |
 | Clic derecho en un elemento | Localízalo en el Explorador de archivos, copia su ruta completa o envíalo a la Papelera de reciclaje tras confirmarlo. |
 
-Un solo control muestra el espacio libre y sin leer hasta la profundidad global, sin incluir los niveles expandidos localmente. Pulsa **Filtrar** para abrir una segunda fila, Enter para cerrarla o × para borrar el filtro. **Acerca de y licencias** está abajo a la derecha. Si el espacio sin leer alcanza el umbral de visualización, se muestra como estimación. El análisis solo lee datos.
+**Mostrar espacio libre** muestra el espacio libre y sin leer hasta la profundidad global, sin incluir los niveles expandidos localmente. Pulsa **Filtrar** para abrir una segunda fila, Enter para cerrarla o × para borrar el filtro. **Acerca de y licencias** está abajo a la derecha. Si el espacio sin leer alcanza el umbral de visualización, se muestra como estimación. El análisis solo lee datos.
 
 ## Compilar desde el código fuente
 

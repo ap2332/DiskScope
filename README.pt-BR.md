@@ -4,7 +4,7 @@
 
 O RustSizeSniffer é um analisador de espaço em disco para Windows escrito em Rust. Seu mapa de árvore interativo mostra o tamanho de arquivos e pastas, facilitando a localização do que mais ocupa espaço.
 
-[**Baixar RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**Baixar RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Se o Windows SmartScreen bloquear o aplicativo
 
@@ -30,7 +30,7 @@ Em [testes separados na mesma unidade](BENCHMARK.md), o RustSizeSniffer concluiu
 
 Escolha entre 15 idiomas no primeiro menu da barra de ferramentas. O RustSizeSniffer usa o idioma do Windows quando disponível e salva sua escolha.
 
-1. Abra `RustSizeSniffer-1.1.1.exe`.
+1. Abra `RustSizeSniffer-1.1.2.exe`.
 2. Na barra de ferramentas, clique em **Escolher local…**.
 3. Selecione uma unidade ou pasta e clique em **Analisar**.
 
@@ -38,7 +38,7 @@ Escolha entre 15 idiomas no primeiro menu da barra de ferramentas. O RustSizeSni
 
 Retângulos de cores quentes representam pastas; os azuis representam arquivos. Quanto maior o retângulo, maior o tamanho lógico do item.
 
-Selecione **Anéis** para ver um nível por anel. O ângulo indica a proporção do total exibido. Passe o mouse para ver detalhes, clique duas vezes na pasta para ampliar e clique no centro para subir.
+Selecione **Anéis** para ver um nível por anel. O ângulo indica a proporção do total exibido. Passe o mouse para ver os detalhes. Ao clicar duas vezes em uma pasta, o setor dela vai para o centro e mantém a cor. O conteúdo aparece nos anéis externos. Clique no centro para voltar.
 
 O menu de caminho mostra um nome por nível, da raiz da análise até a pasta atual. Selecione um nível para voltar a ele.
 
@@ -52,7 +52,7 @@ O menu de caminho mostra um nome por nível, da raiz da análise até a pasta at
 | Filtrar por nome | Filtra os itens do nível atual. |
 | Clique com o botão direito em um item | Localize-o no Explorador de Arquivos, copie seu caminho completo ou confirme o envio para a Lixeira. |
 
-Um controle mostra o espaço livre e não lido até a profundidade global, sem incluir expansões locais. **Filtrar** abre a segunda linha. Enter recolhe a linha e × limpa o filtro. **Sobre e licenças** fica no canto inferior direito. O espaço não lido é exibido como estimativa quando atinge o limiar de exibição. A verificação é somente leitura.
+**Mostrar espaço livre** mostra o espaço livre e não lido até a profundidade global, sem incluir expansões locais. **Filtrar** abre a segunda linha. Enter recolhe a linha e × limpa o filtro. **Sobre e licenças** fica no canto inferior direito. O espaço não lido é exibido como estimativa quando atinge o limiar de exibição. A verificação é somente leitura.
 
 ## Compilar a partir do código-fonte
 

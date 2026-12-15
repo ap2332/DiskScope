@@ -11,6 +11,7 @@ pub(super) struct Chart {
     space_radius: f32,
     span: (f32, f32),
     detail: f32,
+    hub_inner: f32,
     legend: Vec<(usize, Rect)>,
     total: u64,
 }
@@ -31,24 +32,26 @@ fn label(tree: &Tree, t: &Tile) -> String {
     }
 }
 
-fn fill(tree: &Tree, t: &Tile) -> Color32 {
+fn folder_color(id: usize, depth: usize) -> Color32 {
+    let palette = [
+        (242, 190, 126),
+        (237, 159, 102),
+        (229, 151, 119),
+        (226, 177, 123),
+        (237, 170, 103),
+    ];
+    let (r, g, b) = palette[id % palette.len()];
+    Color32::from_rgb(r, g, b).lerp_to_gamma(BASE, depth.min(7) as f32 * 0.075)
+}
+
+fn fill(tree: &Tree, t: &Tile, depth: usize) -> Color32 {
     match t.space {
         Some(SpaceKind::Free) => Color32::from_gray(167),
         Some(SpaceKind::Unread) => Color32::from_gray(82),
         Some(SpaceKind::Scanned) => Color32::from_gray(109),
         None => match t.id {
             None => Color32::from_rgb(101, 117, 132),
-            Some(id) if tree.nodes[id].dir => {
-                let palette = [
-                    (242, 190, 126),
-                    (237, 159, 102),
-                    (229, 151, 119),
-                    (226, 177, 123),
-                    (237, 170, 103),
-                ];
-                let (r, g, b) = palette[id % palette.len()];
-                Color32::from_rgb(r, g, b).gamma_multiply(1.0 - t.depth.min(7) as f32 * 0.075)
-            }
+            Some(id) if tree.nodes[id].dir => folder_color(id, depth + t.depth),
             Some(id) => Color32::from_rgb(80, 145 + (id % 4) as u8 * 9, 210),
         },
     }
@@ -100,20 +103,21 @@ impl Chart {
             pitch,
             span: (0., TAU),
             detail: 1.,
+            hub_inner: 0.,
             space_radius: hub + pitch * layers.min(levels) as f32,
             legend,
             total,
         }
     }
 
-    // Spread the selected wedge over a full turn while its radial band
-    // opens into the destination rings. Keep the central label stationary.
+    // The folder becomes the hub. Its children unfold from its outer edge.
     pub(super) fn zoom_from(&mut self, parent: &Self, folder: &Tile, t: f32) {
         let (a, b) = folder.angles.expect("radial folder");
         self.span = (egui::lerp(a..=0., t), egui::lerp(b..=TAU, t));
         let (inner, outer) = parent.radii(folder);
         let height = self.radius - self.hub;
-        let new_inner = egui::lerp(inner..=self.hub, t);
+        self.hub_inner = inner * (1. - t);
+        let new_inner = egui::lerp(outer..=self.hub, t);
         let new_outer = egui::lerp(outer..=self.radius, t);
         let factor = (new_outer - new_inner) / height;
         self.pitch *= factor;
@@ -195,6 +199,15 @@ impl Chart {
         hover: Option<usize>,
         selected: Option<usize>,
     ) {
+        // Match a folder's color across views, including jumps over multiple rings.
+        let depth = std::iter::successors(tree.nodes[current].parent, |&id| tree.nodes[id].parent)
+            .take(8)
+            .count();
+        let hub_color = if current == 0 {
+            PANEL
+        } else {
+            folder_color(current, depth.saturating_sub(1))
+        };
         let mut mesh = Mesh::default();
         if self.detail < 1.0 {
             // Keep parent sectors from showing through gaps in the opening branch.
@@ -214,7 +227,7 @@ impl Chart {
             } else {
                 (0.65 / mid).min((b - a) * 0.13)
             };
-            let color = fill(tree, t);
+            let color = fill(tree, t, depth);
             let color = if active == Some(i) {
                 color.lerp_to_gamma(Color32::WHITE, 0.32)
             } else {
@@ -241,17 +254,36 @@ impl Chart {
                 captions.push((at, width, label(tree, t), ink));
             }
         }
+        if self.detail < 1. {
+            self.sector(
+                &mut mesh,
+                self.span,
+                (
+                    self.hub_inner,
+                    (self.hub - 2. * self.detail).max(self.hub_inner),
+                ),
+                hub_color,
+            );
+        } else {
+            p.circle_filled(self.center, (self.hub - 2.).max(0.), hub_color);
+        }
         p.add(egui::Shape::mesh(mesh));
         for (at, width, name, ink) in captions {
             text(p, at, width, 12.0, name, ink);
         }
-        if self.detail < 0.65 {
+        if self.detail < 0.85 {
             return;
         }
         let mut details = p.clone();
-        details.multiply_opacity(((self.detail - 0.65) / 0.35).min(1.));
+        details.multiply_opacity(((self.detail - 0.85) / 0.15).min(1.));
         let p = &details;
-        p.circle_filled(self.center, (self.label_radius - 2.0).max(0.0), PANEL);
+        let (ink, secondary) = if current == 0 {
+            (TEXT, MUTED)
+        } else if hub_color.r() as u16 + hub_color.g() as u16 * 2 > 350 {
+            (BASE, BASE)
+        } else {
+            (Color32::WHITE, Color32::WHITE)
+        };
         let (name, size, detail) = if let Some(i) = active {
             let t = &tiles[i];
             (label(tree, t), t.bytes, self.percentage(t.bytes))
@@ -267,16 +299,16 @@ impl Chart {
             )
         };
         let w = self.label_radius * 1.65;
-        text(p, self.center - vec2(0.0, 22.0), w, 12.0, name, MUTED);
+        text(p, self.center - vec2(0.0, 22.0), w, 12.0, name, secondary);
         text(
             p,
             self.center,
             w,
             (self.label_radius * 0.24).clamp(13.0, 23.0),
             bytes(size),
-            TEXT,
+            ink,
         );
-        text(p, self.center + vec2(0.0, 22.0), w, 12.0, detail, MUTED);
+        text(p, self.center + vec2(0.0, 22.0), w, 12.0, detail, secondary);
         if let Some((_, r)) = self.legend.first() {
             p.text(
                 r.left_top() - vec2(0.0, 24.0),
@@ -291,7 +323,7 @@ impl Chart {
             if Some(i) == active {
                 p.rect_filled(r, 4.0, Color32::from_gray(52));
             }
-            p.circle_filled(r.left_center() + vec2(9.0, 0.0), 4.5, fill(tree, t));
+            p.circle_filled(r.left_center() + vec2(9.0, 0.0), 4.5, fill(tree, t, depth));
             let mut job = egui::text::LayoutJob::simple(
                 label(tree, t),
                 FontId::proportional(13.0),
@@ -324,7 +356,7 @@ impl Chart {
 mod tests {
     use super::*;
     #[test]
-    fn zoom_spreads_a_nested_sector_to_the_full_ring() {
+    fn zoom_moves_nested_sector_into_hub_and_unfolds_children_outside() {
         let area = Rect::from_min_size(Pos2::ZERO, vec2(600., 600.));
         let tile = Tile {
             angles: Some((1., 2.)),
@@ -342,7 +374,9 @@ mod tests {
             let (hub, radius) = (chart.hub, chart.radius);
             chart.zoom_from(&parent, &tile, t);
             assert_eq!(chart.span, (1. - t, 2. * (1. - t) + TAU * t));
-            assert!((chart.hub - (a * (1. - t) + hub * t)).abs() < 0.001);
+            assert!((chart.hub_inner - a * (1. - t)).abs() < 0.001);
+            assert!(chart.hub_inner < chart.hub);
+            assert!((chart.hub - (b * (1. - t) + hub * t)).abs() < 0.001);
             assert!((chart.radius - (b * (1. - t) + radius * t)).abs() < 0.001);
         }
     }

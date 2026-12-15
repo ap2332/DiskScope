@@ -4,7 +4,7 @@
 
 RustSizeSniffer est un analyseur d’espace disque pour Windows écrit en Rust. Sa carte arborescente interactive montre la taille des fichiers et des dossiers pour repérer facilement les éléments les plus volumineux.
 
-[**Télécharger RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
+[**Télécharger RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
 
 ## ⚠️ Si Windows SmartScreen bloque le démarrage
 
@@ -30,7 +30,7 @@ Lors de [tests distincts sur le même disque](BENCHMARK.md), RustSizeSniffer a t
 
 Le premier menu de la barre d’outils propose 15 langues. RustSizeSniffer utilise la langue de Windows si elle est prise en charge et mémorise votre choix.
 
-1. Ouvrez `RustSizeSniffer-1.1.1.exe`.
+1. Ouvrez `RustSizeSniffer-1.1.2.exe`.
 2. Dans la barre d’outils, cliquez sur **Choisir un emplacement…**.
 3. Sélectionnez un lecteur ou un dossier, puis cliquez sur **Analyser**.
 
@@ -38,7 +38,7 @@ Le premier menu de la barre d’outils propose 15 langues. RustSizeSniffer utili
 
 Les rectangles aux couleurs chaudes représentent les dossiers et les rectangles bleus, les fichiers. Plus un rectangle est grand, plus la taille logique de l’élément est importante.
 
-Choisissez **Anneaux** pour afficher un niveau par anneau. L’angle indique la part du total affiché. Survolez pour voir les détails, double-cliquez sur un dossier pour l’agrandir et cliquez au centre pour remonter.
+Choisissez **Anneaux** pour afficher un niveau par anneau. L’angle indique la part du total affiché. Survolez un secteur pour voir les détails. Double-cliquez sur un dossier pour déplacer son secteur au centre. Il conserve sa couleur et son contenu apparaît dans les anneaux extérieurs. Cliquez au centre pour remonter.
 
 Le menu du chemin affiche un nom par niveau, du point de départ au dossier actuel. Sélectionnez un niveau pour y revenir.
 
@@ -52,7 +52,7 @@ Le menu du chemin affiche un nom par niveau, du point de départ au dossier actu
 | Filtrer par nom | Filtre les éléments du niveau actuel. |
 | Cliquer avec le bouton droit sur un élément | Localisez-le dans l’Explorateur de fichiers, copiez son chemin complet ou confirmez son envoi dans la Corbeille. |
 
-Une seule option affiche l’espace libre et non lu jusqu’à la profondeur globale, indépendamment des branches dépliées. **Filtrer** ouvre une seconde ligne. Entrée la replie, × efface le filtre. **À propos et licences** se trouve en bas à droite. Quand l’espace non lu atteint le seuil d’affichage, une estimation est présentée. L’analyse elle-même est en lecture seule.
+**Afficher l’espace libre** affiche l’espace libre et non lu jusqu’à la profondeur globale, indépendamment des branches dépliées. **Filtrer** ouvre une seconde ligne. Entrée la replie, × efface le filtre. **À propos et licences** se trouve en bas à droite. Quand l’espace non lu atteint le seuil d’affichage, une estimation est présentée. L’analyse elle-même est en lecture seule.
 
 ## Compiler depuis le code source
 
