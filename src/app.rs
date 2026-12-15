@@ -769,6 +769,7 @@ impl eframe::App for RustSizeSniffer {
                         ui.image((image.id(), image.size_vec2() / dpi));
                     }
                     ui.heading(concat!("RustSizeSniffer ", env!("CARGO_PKG_VERSION")));
+                    ui.label(format!("{} — {}", tr().title, tr().welcome));
                     ui.label("ap2332 · Codex");
                     ui.label(env!("CARGO_PKG_LICENSE"));
                     ui.hyperlink("https://github.com/ap2332/RustSizeSniffer");

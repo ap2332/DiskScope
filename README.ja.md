@@ -2,9 +2,9 @@
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **日本語** · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析ツールです。インタラクティブなツリーマップにファイルやフォルダーのサイズを表示し、容量を多く使っている項目を簡単に見つけられます。
+RustSizeSniffer — Windows の容量を使っているファイルやフォルダーを見つける、軽量でインストール不要のツールです。ダウンロードして開くだけで使えます。
 
-[**RustSizeSniffer 1.1.2 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
+[**RustSizeSniffer 1.1.3 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
 
 ## ⚠️ Windows SmartScreen でアプリを開けない場合
 
@@ -30,7 +30,7 @@ RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析�
 
 ツールバー左端のメニューで15言語を切り替えられます。初回は対応する Windows の表示言語が使われ、変更すると選択が保存されます。
 
-1. `RustSizeSniffer-1.1.2.exe` を開きます。
+1. `RustSizeSniffer-1.1.3.exe` を開きます。
 2. ツールバーの **スキャン先を選択…**をクリックします。
 3. ドライブまたはフォルダーを選び、**スキャン**をクリックします。
 

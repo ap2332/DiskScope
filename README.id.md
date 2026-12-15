@@ -2,9 +2,9 @@
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust. Peta pohon interaktif menampilkan ukuran berkas dan folder sehingga item yang paling banyak memakan ruang mudah ditemukan.
+RustSizeSniffer — Aplikasi Windows ringan dan portabel untuk melihat berkas dan folder yang menghabiskan ruang. Unduh dan buka untuk memulai.
 
-[**Unduh RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
+[**Unduh RustSizeSniffer 1.1.3 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
 
 ## ⚠️ Jika Windows SmartScreen memblokir aplikasi
 
@@ -30,7 +30,7 @@ Dalam [pengujian terpisah pada drive yang sama](BENCHMARK.md), RustSizeSniffer m
 
 Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. RustSizeSniffer menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `RustSizeSniffer-1.1.2.exe`.
+1. Buka `RustSizeSniffer-1.1.3.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 

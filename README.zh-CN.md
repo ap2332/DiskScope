@@ -2,9 +2,9 @@
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · **简体中文（中国）** · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用交互式矩形树图显示文件和文件夹的大小，方便找出占用空间最多的项目。
+想知道电脑空间都用在哪里了吗？RustSizeSniffer 是轻量的 Windows 免安装工具，可以将磁盘或文件夹变成交互图表，帮助你快速找到占空间的文件。下载后打开即可使用。
 
-[**下载 RustSizeSniffer 1.1.2（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
+[**下载 RustSizeSniffer 1.1.3（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
 
 ## ⚠️ 如果 Windows SmartScreen 警告你无法打开此应用
 
@@ -30,7 +30,7 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 
 使用工具栏最左侧的菜单切换 15 种语言。初次启动时默认使用 Windows 显示语言，之后会记住你的选择。
 
-1. 打开 `RustSizeSniffer-1.1.2.exe`。
+1. 打开 `RustSizeSniffer-1.1.3.exe`。
 2. 在工具栏点击 **选择扫描位置…**。
 3. 选择驱动器或文件夹，再点击 **扫描**。
 

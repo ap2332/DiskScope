@@ -2,9 +2,9 @@
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · **العربية** · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-RustSizeSniffer محلل لمساحة القرص على Windows، مكتوب بلغة Rust. يعرض المخطط الشجري التفاعلي أحجام الملفات والمجلدات لتسهيل العثور على العناصر الأكثر استهلاكًا للمساحة.
+RustSizeSniffer — برنامج خفيف ومحمول لنظام Windows يوضح الملفات والمجلدات التي تشغل المساحة. نزّله وافتحه للبدء.
 
-[**تنزيل RustSizeSniffer 1.1.2 ‏(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
+[**تنزيل RustSizeSniffer 1.1.3 ‏(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
 
 ## ⚠️ إذا منع Windows SmartScreen فتح التطبيق
 
@@ -30,7 +30,7 @@ RustSizeSniffer محلل لمساحة القرص على Windows، مكتوب ب�
 
 اختر من بين 15 لغة من القائمة في أقصى يسار شريط الأدوات. يستخدم البرنامج لغة عرض ويندوز إن كانت مدعومة ويحفظ اختيارك.
 
-1. افتح `RustSizeSniffer-1.1.2.exe`.
+1. افتح `RustSizeSniffer-1.1.3.exe`.
 2. انقر على **اختيار موقع الفحص…** في شريط الأدوات.
 3. اختر محرك أقراص أو مجلدًا، ثم انقر على **فحص**.
 

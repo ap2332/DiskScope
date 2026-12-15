@@ -2,9 +2,9 @@
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · **Deutsch** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-RustSizeSniffer ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Eine interaktive Treemap zeigt die Größe von Dateien und Ordnern, damit große Speicherverbraucher leicht auffallen.
+RustSizeSniffer — Ein leichtes, portables Windows-Programm, das zeigt, welche Dateien und Ordner Speicherplatz belegen. Herunterladen, öffnen und loslegen.
 
-[**RustSizeSniffer 1.1.2 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
+[**RustSizeSniffer 1.1.3 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
 
 ## ⚠️ Wenn Windows SmartScreen den Start verhindert
 
@@ -30,7 +30,7 @@ Bei [getrennten Tests auf demselben Laufwerk](BENCHMARK.md) schloss RustSizeSnif
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. RustSizeSniffer übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `RustSizeSniffer-1.1.2.exe`.
+1. Öffne `RustSizeSniffer-1.1.3.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 

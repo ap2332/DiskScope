@@ -2,9 +2,9 @@
 
 [English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · **Русский** · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-RustSizeSniffer — анализатор дискового пространства для Windows, написанный на Rust. Интерактивная карта-дерево показывает размеры файлов и папок и помогает находить самые объёмные элементы.
+RustSizeSniffer — Лёгкая портативная программа для Windows, которая показывает, какие файлы и папки занимают место. Скачайте и откройте её, чтобы начать.
 
-[**Скачать RustSizeSniffer 1.1.2 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.2/RustSizeSniffer-1.1.2.exe)
+[**Скачать RustSizeSniffer 1.1.3 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
 
 ## ⚠️ Если Windows SmartScreen не даёт открыть приложение
 
@@ -30,7 +30,7 @@ RustSizeSniffer — анализатор дискового пространст
 
 В первом меню панели инструментов доступны 15 языков. При первом запуске используется язык Windows, если он поддерживается. Выбор сохраняется.
 
-1. Откройте `RustSizeSniffer-1.1.2.exe`.
+1. Откройте `RustSizeSniffer-1.1.3.exe`.
 2. На панели инструментов нажмите **Выбрать папку…**.
 3. Выберите диск или папку и нажмите **Сканировать**.
 

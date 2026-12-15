@@ -1,4 +1,4 @@
-RustSizeSniffer 1.1.2 — Windows x64
+RustSizeSniffer 1.1.3 — Windows x64
 用工具列最左側的選單切換 15 種語言。首次開啟時會跟隨 Windows 顯示語言，之後會記住你的選擇。設定儲存在 %LOCALAPPDATA%\RustSizeSniffer\language.txt。
 選擇 圓餅圖，從內圈往外看每一層資料夾。扇區角度代表該項目占圖中總容量的比例。移入滑鼠查看詳情，雙擊資料夾時，扇區會移到圓心並保留原色，子項目在外圈展開。點圓心返回上一層。
 右上角路徑選單只列出掃描起點到目前位置的各層資料夾，每列顯示一個名稱。點選即可返回該層。
