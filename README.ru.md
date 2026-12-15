@@ -4,7 +4,7 @@
 
 RustSizeSniffer — Лёгкая портативная программа для Windows, которая показывает, какие файлы и папки занимают место. Скачайте и откройте её, чтобы начать.
 
-[**Скачать RustSizeSniffer 1.1.3 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
+[**Скачать RustSizeSniffer 1.1.4 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
 
 ## ⚠️ Если Windows SmartScreen не даёт открыть приложение
 
@@ -30,7 +30,7 @@ RustSizeSniffer — Лёгкая портативная программа дл�
 
 В первом меню панели инструментов доступны 15 языков. При первом запуске используется язык Windows, если он поддерживается. Выбор сохраняется.
 
-1. Откройте `RustSizeSniffer-1.1.3.exe`.
+1. Откройте `RustSizeSniffer-1.1.4.exe`.
 2. На панели инструментов нажмите **Выбрать папку…**.
 3. Выберите диск или папку и нажмите **Сканировать**.
 

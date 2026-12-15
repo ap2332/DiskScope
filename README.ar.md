@@ -4,7 +4,7 @@
 
 RustSizeSniffer — برنامج خفيف ومحمول لنظام Windows يوضح الملفات والمجلدات التي تشغل المساحة. نزّله وافتحه للبدء.
 
-[**تنزيل RustSizeSniffer 1.1.3 ‏(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
+[**تنزيل RustSizeSniffer 1.1.4 ‏(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
 
 ## ⚠️ إذا منع Windows SmartScreen فتح التطبيق
 
@@ -30,7 +30,7 @@ RustSizeSniffer — برنامج خفيف ومحمول لنظام Windows يوض
 
 اختر من بين 15 لغة من القائمة في أقصى يسار شريط الأدوات. يستخدم البرنامج لغة عرض ويندوز إن كانت مدعومة ويحفظ اختيارك.
 
-1. افتح `RustSizeSniffer-1.1.3.exe`.
+1. افتح `RustSizeSniffer-1.1.4.exe`.
 2. انقر على **اختيار موقع الفحص…** في شريط الأدوات.
 3. اختر محرك أقراص أو مجلدًا، ثم انقر على **فحص**.
 

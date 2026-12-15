@@ -4,7 +4,7 @@
 
 Find out what is taking up space on your Windows PC. RustSizeSniffer is a lightweight, portable app that turns your drive or folder into an interactive picture. Download it, open it, and scan—no installation needed.
 
-[**Download RustSizeSniffer 1.1.3 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
+[**Download RustSizeSniffer 1.1.4 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
 
 ## ⚠️ If Windows SmartScreen prevents the app from opening
 
@@ -30,7 +30,7 @@ In [separate tests on the same drive](BENCHMARK.md), RustSizeSniffer finished an
 
 Use the first menu on the toolbar to switch between 15 languages. RustSizeSniffer starts in your Windows display language when supported and remembers your choice.
 
-1. Open `RustSizeSniffer-1.1.3.exe`.
+1. Open `RustSizeSniffer-1.1.4.exe`.
 2. Click **Select scan location…** on the toolbar.
 3. Select a drive or folder, then click **Scan**.
 

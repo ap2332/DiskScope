@@ -4,7 +4,7 @@
 
 RustSizeSniffer — Hangi dosya ve klasörlerin yer kapladığını gösteren hafif, taşınabilir bir Windows uygulaması. Başlamak için indirin ve açın.
 
-[**RustSizeSniffer 1.1.3’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
+[**RustSizeSniffer 1.1.4’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
 
 ## ⚠️ Windows SmartScreen uygulamayı engellerse
 
@@ -30,7 +30,7 @@ Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. 
 
 Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. RustSizeSniffer destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `RustSizeSniffer-1.1.3.exe` dosyasını açın.
+1. `RustSizeSniffer-1.1.4.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 

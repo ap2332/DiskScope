@@ -4,7 +4,7 @@
 
 RustSizeSniffer — Ứng dụng Windows nhẹ, không cần cài đặt, giúp tìm các tệp và thư mục chiếm dung lượng. Tải xuống và mở để bắt đầu.
 
-[**Tải RustSizeSniffer 1.1.3 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
+[**Tải RustSizeSniffer 1.1.4 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
 
 ## ⚠️ Nếu Windows SmartScreen chặn ứng dụng
 
@@ -30,7 +30,7 @@ Trong [hai lần thử riêng trên cùng ổ đĩa](BENCHMARK.md), RustSizeSnif
 
 Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. RustSizeSniffer dùng ngôn ngữ hiển thị của Windows nếu được hỗ trợ và ghi nhớ lựa chọn của bạn.
 
-1. Mở `RustSizeSniffer-1.1.3.exe`.
+1. Mở `RustSizeSniffer-1.1.4.exe`.
 2. Trên thanh công cụ, nhấp **Chọn vị trí…**.
 3. Chọn ổ đĩa hoặc thư mục, rồi nhấp **Quét**.
 

@@ -4,7 +4,7 @@
 
 想知道電腦的空間都用在哪裡嗎？RustSizeSniffer 是輕量的 Windows 免安裝工具，能把磁碟或資料夾變成互動圖表，幫你快速找出佔空間的檔案。下載後開啟即可使用。
 
-[**下載 RustSizeSniffer 1.1.3（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.3/RustSizeSniffer-1.1.3.exe)
+[**下載 RustSizeSniffer 1.1.4（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
 
 ## ⚠️ 如果 Windows SmartScreen 警告你無法開啟此 App
 
@@ -30,7 +30,7 @@
 
 用工具列最左側的選單切換 15 種語言。首次開啟時會跟隨 Windows 顯示語言，之後會記住你的選擇。
 
-1. 開啟 `RustSizeSniffer-1.1.3.exe`。
+1. 開啟 `RustSizeSniffer-1.1.4.exe`。
 2. 點選工具列上的 **選擇掃描位置…**。
 3. 選取磁碟機或資料夾，再按 **掃描**。
 
