@@ -756,7 +756,7 @@ impl eframe::App for RustSizeSniffer {
                     ui.separator();
                     for (family, license) in [
                         (
-                            "RustSizeSniffer · Apache 2.0 + No Attribution",
+                            "RustSizeSniffer · MIT-0 OR 0BSD",
                             include_str!("../LICENSE.md"),
                         ),
                         (tr().third_party, include_str!("../THIRD-PARTY-NOTICES.txt")),
