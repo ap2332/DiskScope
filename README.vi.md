@@ -69,6 +69,6 @@ Tệp thực thi được tạo ở `target/release/rustsizesniffer.exe`. Nếu 
 
 Giao diện lấy cảm hứng từ SpaceSniffer và TDP x-Ray Lite. Phần lớn mã do AI tạo.
 
-[Hướng dẫn sử dụng đầy đủ](使用說明.txt) · [Giấy phép dự án](LICENSE.md) · [Thông báo của bên thứ ba](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+[Hướng dẫn sử dụng đầy đủ](使用說明.txt) · [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) · [Thông báo của bên thứ ba](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
 
-Nội dung gốc của dự án được cấp phép theo một trong hai giấy phép: [MIT-0 OR 0BSD](LICENSE.md).
+Nội dung gốc của dự án được cấp phép theo một trong hai giấy phép: [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md).

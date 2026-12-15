@@ -69,6 +69,6 @@ cargo test --locked --release
 
 인터페이스는 SpaceSniffer와 TDP x-Ray Lite에서 영감을 받았습니다. 코드의 대부분은 AI로 생성했습니다.
 
-[전체 사용 설명서](使用說明.txt) · [프로젝트 라이선스](LICENSE.md) · [타사 라이선스 고지](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+[전체 사용 설명서](使用說明.txt) · [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) · [타사 라이선스 고지](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
 
-프로젝트의 자체 제작 부분에는 [MIT-0 OR 0BSD](LICENSE.md) 중 하나를 선택해 적용할 수 있습니다.
+프로젝트의 자체 제작 부분에는 [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) 중 하나를 선택해 적용할 수 있습니다.

@@ -69,6 +69,6 @@ cargo test --locked --release
 
 الواجهة مستوحاة من SpaceSniffer وTDP x-Ray Lite. وُلّد معظم الشيفرة بالذكاء الاصطناعي.
 
-[دليل الاستخدام الكامل](使用說明.txt) · [ترخيص المشروع](LICENSE.md) · [إشعارات الجهات الخارجية](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+[دليل الاستخدام الكامل](使用說明.txt) · [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) · [إشعارات الجهات الخارجية](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
 
-مواد المشروع الأصلية مرخّصة بموجب [MIT-0 OR 0BSD](LICENSE.md)، ولك اختيار أحد الترخيصين.
+مواد المشروع الأصلية مرخّصة بموجب [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md)، ولك اختيار أحد الترخيصين.

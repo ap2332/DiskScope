@@ -69,6 +69,6 @@ O executável fica em `target/release/rustsizesniffer.exe`. Para um alvo GNU, in
 
 A interface foi inspirada no SpaceSniffer e no TDP x-Ray Lite. A maior parte do código foi gerada por IA.
 
-[Guia completo de uso](使用說明.txt) · [Licença do projeto](LICENSE.md) · [Avisos de terceiros](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+[Guia completo de uso](使用說明.txt) · [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) · [Avisos de terceiros](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
 
-O material original do projeto está disponível sob [MIT-0 OR 0BSD](LICENSE.md), à sua escolha.
+O material original do projeto está disponível sob [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md), à sua escolha.
