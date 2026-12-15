@@ -769,7 +769,15 @@ impl eframe::App for RustSizeSniffer {
                         ui.image((image.id(), image.size_vec2() / dpi));
                     }
                     ui.heading(concat!("RustSizeSniffer ", env!("CARGO_PKG_VERSION")));
-                    ui.label(tr().about_description);
+                    if tr().code == "ar" {
+                        ui.vertical_centered(|ui| {
+                            for line in tr().about_description.lines() {
+                                ui.label(line);
+                            }
+                        });
+                    } else {
+                        ui.label(tr().about_description);
+                    }
                     ui.label(env!("CARGO_PKG_LICENSE"));
                     ui.hyperlink("https://github.com/ap2332/RustSizeSniffer");
                     ui.separator();
@@ -1144,7 +1152,8 @@ mod click_tests {
                 for lang in rustsizesniffer::i18n::LANGUAGES {
                     for label in lang.labels() {
                         let missing: String = label
-                            .chars()
+                            .lines()
+                            .flat_map(str::chars)
                             .filter(|&c| !fonts.has_glyph(&id, c))
                             .collect();
                         assert!(missing.is_empty(), "{} {label} {missing}", lang.code);

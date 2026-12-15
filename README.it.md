@@ -4,7 +4,7 @@
 
 RustSizeSniffer — Un programma leggero e portatile per Windows che mostra quali file e cartelle occupano spazio. Scaricalo e aprilo per iniziare.
 
-[**Scarica RustSizeSniffer 1.1.4 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
+[**Scarica RustSizeSniffer 1.1.5 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.5/RustSizeSniffer-1.1.5.exe)
 
 ## ⚠️ Se Windows SmartScreen blocca l’avvio
 
@@ -30,7 +30,7 @@ In [prove separate sulla stessa unità](BENCHMARK.md), RustSizeSniffer ha comple
 
 Il primo menu della barra degli strumenti offre 15 lingue. RustSizeSniffer usa la lingua di Windows se supportata e ricorda la scelta.
 
-1. Apri `RustSizeSniffer-1.1.4.exe`.
+1. Apri `RustSizeSniffer-1.1.5.exe`.
 2. Nella barra degli strumenti fai clic su **Scegli percorso…**.
 3. Scegli un’unità o una cartella e fai clic su **Analizza**.
 

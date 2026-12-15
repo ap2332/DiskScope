@@ -1,10 +1,10 @@
 <h1><img src="assets/logo.svg" alt="RustSizeSniffer" width="500"></h1>
 
-[English](README.md) · [繁體中文（台灣）](README.zh-TW.md) · **简体中文（中国）** · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
+[English](README.md) · [繁體中文 (台灣)](README.zh-TW.md) · **简体中文 (中国)** · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-想知道电脑空间都用在哪里了吗？RustSizeSniffer 是轻量的 Windows 免安装工具，可以将磁盘或文件夹变成交互图表，帮助你快速找到占空间的文件。下载后打开即可使用。
+RustSizeSniffer 是一款轻量、免安装的 Windows 磁盘空间分析工具。扫描磁盘或文件夹后，你可以通过交互式图表快速找出占用空间最多的文件和文件夹。
 
-[**下载 RustSizeSniffer 1.1.4（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.4/RustSizeSniffer-1.1.4.exe)
+[**下载 RustSizeSniffer 1.1.5 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.5/RustSizeSniffer-1.1.5.exe)
 
 ## ⚠️ 如果 Windows SmartScreen 警告你无法打开此应用
 
@@ -13,16 +13,16 @@
 >
 > 确认来源后，请点击 **“更多信息”→“仍要运行”**。
 >
-> 应用尚未取得数字签名。我实在负担不起每年约 300 美元（约合人民币 2,020 元）的签名费用。感谢你的理解与支持！
+> 应用尚未取得数字签名。我实在负担不起每年约 300 美元 (约合人民币 2,020 元)的签名费用。感谢你的理解与支持！
 
 | 矩形树图 | 旭日图 |
 | :---: | :---: |
 | [![矩形树图](assets/screenshots/zh-CN/treemap.png)](assets/screenshots/zh-CN/treemap.png) | [![旭日图](assets/screenshots/zh-CN/sunburst.png)](assets/screenshots/zh-CN/sunburst.png) |
 
-扫描整个 NTFS 驱动器且权限足够时，优先读取主文件表（MFT）。其他情况自动使用目录扫描。
+扫描整个 NTFS 驱动器且权限足够时，优先读取主文件表 (MFT)。其他情况自动使用目录扫描。
 
 > [!TIP]
-> 一个没什么用的小提示：以管理员身份扫描可以节省大约3秒钟（没错，就是3秒钟）。
+> 以管理员身份运行，扫描时间可能缩短约 3 秒 (没错，就是 3 秒)。
 
 在[同一磁盘的两次测试](BENCHMARK.md)中，RustSizeSniffer 以管理员身份使用 MFT，2.151 秒完成扫描。SpaceSniffer 以普通权限扫描约 230.6 秒后报错，未能完成。等待报错的时间**至少是 MFT 扫描耗时的 100 倍**。
 
@@ -30,7 +30,7 @@
 
 使用工具栏最左侧的菜单切换 15 种语言。初次启动时默认使用 Windows 显示语言，之后会记住你的选择。
 
-1. 打开 `RustSizeSniffer-1.1.4.exe`。
+1. 打开 `RustSizeSniffer-1.1.5.exe`。
 2. 在工具栏点击 **选择扫描位置…**。
 3. 选择驱动器或文件夹，再点击 **扫描**。
 
