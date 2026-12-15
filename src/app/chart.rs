@@ -2,7 +2,7 @@ use super::*;
 
 impl RustSizeSniffer {
     pub(super) fn chart(&mut self, ui: &mut egui::Ui) {
-        let Some(tree) = &self.tree else {
+        if self.tree.is_none() {
             empty(
                 ui,
                 if self.job.is_some() || self.recycling.is_some() {
@@ -21,6 +21,8 @@ impl RustSizeSniffer {
         painter.rect_filled(canvas, 6.0, BASE);
         let extra = self.space_tiles();
         let area = canvas;
+        self.resolve_click(ui, area, &extra);
+        let Some(tree) = &self.tree else { return };
         if self
             .layout
             .as_ref()
@@ -260,43 +262,82 @@ impl RustSizeSniffer {
                 }
             }
         }
-        if self.job.is_none() && self.recycling.is_none() {
-            if hit.double_clicked() {
-                // The first click can change the tile under the pointer.
-                if let Some(id) = self.selected.or(decision) {
+        if hit.clicked() && self.job.is_none() && self.recycling.is_none() {
+            // All tiles share a response, so egui's double-click count alone
+            // cannot distinguish adjacent folders clicked in quick succession.
+            let first = self.pending_click.take();
+            self.selected = decision;
+            if let Some(id) = decision.filter(|&id| tree.nodes[id].dir) {
+                if first.is_some_and(|click| click.id == id) {
                     self.enter(id);
-                }
-            } else if hit.clicked() {
-                self.selected = decision;
-                if let Some(tile) = hovered.map(|index| &tiles[index]) {
-                    if let Some(id) = tile.id {
-                        let folder = &tree.nodes[id];
-                        if folder.dir {
-                            // Keep the clicked folder and its ancestors so it stays visible.
-                            let mut path = vec![id];
-                            let mut ancestor = folder.parent;
-                            while let Some(parent) = ancestor {
-                                path.push(parent);
-                                ancestor = tree.nodes[parent].parent;
-                            }
-                            let previous = self.depth_overrides.len();
-                            self.depth_overrides.retain(|node, _| path.contains(node));
-                            let collapsed = self.depth_overrides.len() != previous;
-                            let can_expand = !folder.children.is_empty()
-                                && !tile.expanded
-                                && tile.depth < 31
-                                && (self.view == View::Sunburst
-                                    || (tile.rect.width() > 24.0 && tile.rect.height() > 20.0));
-                            if can_expand {
-                                self.depth_overrides.insert(id, tile.depth + 1);
-                            }
-                            if collapsed || can_expand {
-                                self.layout = None;
-                            }
-                        }
-                    }
+                } else {
+                    let delay = ui.ctx().options(|o| o.input_options.max_double_click_delay);
+                    self.pending_click = Some(PendingClick {
+                        id,
+                        deadline: ui.input(|i| i.time) + delay,
+                    });
+                    ui.ctx()
+                        .request_repaint_after(Duration::from_secs_f64(delay));
                 }
             }
+        }
+    }
+
+    // Keep the layout fixed through the second press, even if the button
+    // is released just after the deadline. Discard clicks on obsolete layouts.
+    fn resolve_click(&mut self, ui: &egui::Ui, area: Rect, extra: &[SpaceTile]) {
+        let Some(click) = self.pending_click.take() else {
+            return;
+        };
+        let Some((bounds, old, tiles)) = &self.layout else {
+            return;
+        };
+        if *bounds != area || old != extra || self.job.is_some() || self.recycling.is_some() {
+            return;
+        }
+        let (now, pressed, held, released, cancel) = ui.input(|i| {
+            let p = &i.pointer;
+            (
+                i.time,
+                p.primary_pressed(),
+                p.primary_down(),
+                p.primary_released(),
+                !i.focused
+                    || p.secondary_pressed()
+                    || p.secondary_released()
+                    || i.key_pressed(egui::Key::Escape),
+            )
+        });
+        if cancel || (pressed && (now >= click.deadline || !ui.rect_contains_pointer(area))) {
+            return;
+        }
+        if now < click.deadline || held || released {
+            if now < click.deadline {
+                ui.ctx()
+                    .request_repaint_after(Duration::from_secs_f64(click.deadline - now));
+            }
+            self.pending_click = Some(click);
+            return;
+        }
+        let id = click.id;
+        let Some(tile) = tiles.iter().find(|tile| tile.id == Some(id)) else {
+            return;
+        };
+        let Some(tree) = &self.tree else { return };
+        let path = Self::ancestors(tree, id);
+        let previous = self.depth_overrides.len();
+        self.depth_overrides.retain(|node, _| path.contains(node));
+        let collapsed = self.depth_overrides.len() != previous;
+        let can_expand = !tree.nodes[id].children.is_empty()
+            && !tile.expanded
+            && tile.depth < 31
+            && (self.view == View::Sunburst
+                || (tile.rect.width() > 24. && tile.rect.height() > 20.));
+        if can_expand {
+            self.depth_overrides.insert(id, tile.depth + 1);
+        }
+        if collapsed || can_expand {
+            self.layout = None;
         }
     }
 }

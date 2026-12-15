@@ -4,7 +4,7 @@
 
 RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidir. Etkileşimli ağaç haritası dosya ve klasörlerin boyutunu gösterir, böylece en çok yer kaplayan öğeleri bulmak kolaylaşır.
 
-[**RustSizeSniffer 1.1.0’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
+[**RustSizeSniffer 1.1.1’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
 
 ## ⚠️ Windows SmartScreen uygulamayı engellerse
 
@@ -30,7 +30,7 @@ Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. 
 
 Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. RustSizeSniffer destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `RustSizeSniffer-1.1.0.exe` dosyasını açın.
+1. `RustSizeSniffer-1.1.1.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 
@@ -46,7 +46,7 @@ Yol menüsü, tarama kökünden geçerli klasöre kadar her düzey için bir ad 
 
 | İşlem | Sonuç |
 | --- | --- |
-| Klasöre bir kez tıklama | Sonraki düzeyi yerinde açar. Başka dala geçildiğinde önceden açılmış dal kapanır. |
+| Klasöre bir kez tıklama | Klasörü hemen seçer ve 0,3 saniye sonra yerinde genişletir. Başka dala geçildiğinde önceden açılmış dal kapanır. |
 | Klasöre çift tıklama | Klasörü yakınlaştırır. Geri dönmek için **Yukarı** veya yol çubuğunu kullanın. |
 | **−** / **+** | Haritanın tamamında gösterilen derinliği ayarlar. Varsayılan 3. düzeydir. |
 | Ada göre filtreleme | Geçerli düzeydeki öğeleri filtreler. |

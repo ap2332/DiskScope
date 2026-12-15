@@ -4,7 +4,7 @@
 
 RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析ツールです。インタラクティブなツリーマップにファイルやフォルダーのサイズを表示し、容量を多く使っている項目を簡単に見つけられます。
 
-[**RustSizeSniffer 1.1.0 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
+[**RustSizeSniffer 1.1.1 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
 
 ## ⚠️ Windows SmartScreen でアプリを開けない場合
 
@@ -30,7 +30,7 @@ RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析�
 
 ツールバー左端のメニューで15言語を切り替えられます。初回は対応する Windows の表示言語が使われ、変更すると選択が保存されます。
 
-1. `RustSizeSniffer-1.1.0.exe` を開きます。
+1. `RustSizeSniffer-1.1.1.exe` を開きます。
 2. ツールバーの **スキャン先を選択…**をクリックします。
 3. ドライブまたはフォルダーを選び、**スキャン**をクリックします。
 
@@ -46,7 +46,7 @@ RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析�
 
 | 操作 | 結果 |
 | --- | --- |
-| フォルダーをクリック | その場で次の階層を展開します。別の枝に切り替えると、前に部分展開した枝は折りたたまれます。 |
+| フォルダーをクリック | すぐに選択し、約 0.3 秒後にその場で次の階層を展開します。別の枝に切り替えると、前に部分展開した枝は折りたたまれます。 |
 | フォルダーをダブルクリック | フォルダーを拡大表示します。**上へ**またはパスバーで戻れます。 |
 | **−** / **+** | ツリーマップ全体の表示階層を調整します。既定は第 3 階層です。 |
 | 名前で絞り込む | 現在の階層にある項目を絞り込みます。 |

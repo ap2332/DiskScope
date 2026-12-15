@@ -4,7 +4,7 @@
 
 RustSizeSniffer là công cụ phân tích dung lượng đĩa trên Windows được viết bằng Rust. Sơ đồ cây tương tác hiển thị kích thước của tệp và thư mục, giúp dễ tìm ra mục chiếm nhiều dung lượng nhất.
 
-[**Tải RustSizeSniffer 1.1.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
+[**Tải RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
 
 ## ⚠️ Nếu Windows SmartScreen chặn ứng dụng
 
@@ -30,7 +30,7 @@ Trong [hai lần thử riêng trên cùng ổ đĩa](BENCHMARK.md), RustSizeSnif
 
 Dùng menu ngoài cùng bên trái để chọn một trong 15 ngôn ngữ. RustSizeSniffer dùng ngôn ngữ hiển thị của Windows nếu được hỗ trợ và ghi nhớ lựa chọn của bạn.
 
-1. Mở `RustSizeSniffer-1.1.0.exe`.
+1. Mở `RustSizeSniffer-1.1.1.exe`.
 2. Trên thanh công cụ, nhấp **Chọn vị trí…**.
 3. Chọn ổ đĩa hoặc thư mục, rồi nhấp **Quét**.
 
@@ -46,7 +46,7 @@ Menu đường dẫn hiển thị một tên mỗi cấp từ gốc quét đến
 
 | Thao tác | Kết quả |
 | --- | --- |
-| Nhấp một lần vào thư mục | Mở cấp tiếp theo ngay tại chỗ. Khi chuyển sang nhánh khác, nhánh vừa mở sẽ thu lại. |
+| Nhấp một lần vào thư mục | Chọn thư mục ngay và mở rộng tại chỗ sau 0,3 giây. Khi chuyển sang nhánh khác, nhánh vừa mở sẽ thu lại. |
 | Nhấp đúp vào thư mục | Phóng to thư mục. Chọn **Lên** hoặc dùng thanh đường dẫn để quay lại. |
 | **−** / **+** | Điều chỉnh độ sâu hiển thị của toàn bộ sơ đồ. Mặc định là cấp 3. |
 | Lọc theo tên | Lọc các mục ở cấp hiện tại. |

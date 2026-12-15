@@ -70,6 +70,11 @@ enum View {
     Sunburst,
 }
 
+struct PendingClick {
+    id: usize,
+    deadline: f64,
+}
+
 pub struct RustSizeSniffer {
     root: PathBuf,
     job: Option<Job>,
@@ -80,6 +85,7 @@ pub struct RustSizeSniffer {
     transition: Option<Zoom>,
     logo: Option<egui::TextureHandle>,
     selected: Option<usize>,
+    pending_click: Option<PendingClick>,
     query: String,
     filter_open: bool,
     focus_filter: bool,
@@ -134,6 +140,7 @@ impl RustSizeSniffer {
             transition: None,
             logo: None,
             selected: None,
+            pending_click: None,
             query: String::new(),
             filter_open: false,
             focus_filter: false,
@@ -189,6 +196,7 @@ impl RustSizeSniffer {
         self.current = 0;
         self.used_mft = false;
         self.transition = None;
+        self.pending_click = None;
         self.selected = None;
         self.query.clear();
         self.filter_open = false;
@@ -264,6 +272,7 @@ impl RustSizeSniffer {
     }
 
     fn refresh(&mut self) {
+        self.pending_click = None;
         self.layout = None;
         let Some(tree) = &self.tree else { return };
         let query = self.query.to_lowercase();
@@ -1197,6 +1206,74 @@ mod click_tests {
     }
 
     #[test]
+    fn double_click_keeps_original_layout_until_release() {
+        for view in [View::Treemap, View::Sunburst] {
+            let mut app = fixture();
+            app.view = view;
+            let ctx = egui::Context::default();
+            let draw = |app: &mut RustSizeSniffer, time: f64, event: Option<(egui::Pos2, bool)>| {
+                let mut events = vec![];
+                if let Some((pos, pressed)) = event {
+                    events.push(egui::Event::PointerMoved(pos));
+                    events.push(egui::Event::PointerButton {
+                        pos,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: egui::Modifiers::NONE,
+                    });
+                }
+                let _ = ctx.run(
+                    egui::RawInput {
+                        screen_rect: Some(Rect::from_min_size(
+                            egui::Pos2::ZERO,
+                            egui::vec2(600., 550.),
+                        )),
+                        time: Some(time),
+                        events,
+                        ..Default::default()
+                    },
+                    |ctx| {
+                        egui::CentralPanel::default().show(ctx, |ui| app.chart(ui));
+                    },
+                );
+            };
+            draw(&mut app, 0., None);
+            let layout = app.layout.as_ref().unwrap();
+            let pos = |id| {
+                if view == View::Sunburst {
+                    layout.0.center() + egui::vec2(if id == 1 { 100. } else { -100. }, 0.)
+                } else {
+                    layout
+                        .2
+                        .iter()
+                        .find(|tile| tile.id == Some(id))
+                        .unwrap()
+                        .rect
+                        .center()
+                }
+            };
+            let (left, right) = (pos(1), pos(2));
+            draw(&mut app, 0.01, Some((left, true)));
+            draw(&mut app, 0.04, Some((left, false)));
+            draw(&mut app, 0.15, Some((right, true)));
+            draw(&mut app, 0.17, Some((right, false)));
+            assert_eq!(app.current, 0);
+            assert_eq!(app.selected, Some(2));
+            draw(&mut app, 0.40, None);
+            assert!(app.depth_overrides.is_empty());
+            draw(&mut app, 0.42, Some((right, true)));
+            draw(&mut app, 0.5, None);
+            assert!(app.depth_overrides.is_empty());
+            draw(&mut app, 0.53, Some((right, false)));
+            assert_eq!(app.current, 2);
+            assert!(app.pending_click.is_none());
+            assert!(app.transition.is_some());
+            draw(&mut app, 0.9, None);
+            assert!(app.depth_overrides.is_empty());
+        }
+    }
+
+    #[test]
     fn second_row_filter_focus_typing_and_collapse() {
         let ctx = egui::Context::default();
         let mut app = fixture();
@@ -1336,6 +1413,7 @@ mod click_tests {
                 );
             }
             draw(app, vec![]);
+            draw(app, vec![]);
         };
         click(&mut app, center + egui::vec2(100., 0.));
         assert_eq!(app.depth_overrides, HashMap::from([(1, 1)]));
@@ -1389,6 +1467,9 @@ mod click_tests {
         run(&mut app, vec![egui::Event::PointerMoved(pos), button(true)]);
         run(&mut app, vec![button(false)]);
         run(&mut app, vec![]);
+        assert_eq!(app.selected, Some(1));
+        assert!(app.depth_overrides.is_empty());
+        run(&mut app, vec![]);
         assert_eq!(app.current, 0);
         assert_eq!(app.layers, 1);
         assert_eq!(app.depth_overrides, HashMap::from([(1, 1)]));
@@ -1412,6 +1493,7 @@ mod click_tests {
             };
             run(app, vec![egui::Event::PointerMoved(pos), event(true)]);
             run(app, vec![event(false)]);
+            run(app, vec![]);
             run(app, vec![]);
         };
         let child_pos = rect(&app, 3).center();

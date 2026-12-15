@@ -4,7 +4,7 @@
 
 RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구입니다. 대화형 트리맵에 파일과 폴더의 크기를 표시하여 공간을 많이 차지하는 항목을 쉽게 찾을 수 있습니다.
 
-[**RustSizeSniffer 1.1.0 내려받기(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
+[**RustSizeSniffer 1.1.1 내려받기(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
 
 ## ⚠️ Windows SmartScreen이 앱 실행을 차단하는 경우
 
@@ -30,7 +30,7 @@ RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구�
 
 도구 모음 왼쪽 메뉴에서 15개 언어 중 하나를 선택하세요. 처음에는 지원되는 Windows 표시 언어를 사용하며 이후에는 선택한 언어를 기억합니다.
 
-1. `RustSizeSniffer-1.1.0.exe`를 엽니다.
+1. `RustSizeSniffer-1.1.1.exe`를 엽니다.
 2. 도구 모음에서 **검사 위치 선택…**을 클릭합니다.
 3. 드라이브나 폴더를 선택한 뒤 **검사**을 클릭합니다.
 
@@ -46,7 +46,7 @@ RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구�
 
 | 동작 | 결과 |
 | --- | --- |
-| 폴더 한 번 클릭 | 그 자리에서 다음 단계를 펼칩니다. 다른 분기로 옮기면 앞서 펼친 분기는 접힙니다. |
+| 폴더 한 번 클릭 | 즉시 선택하고 약 0.3초 후에 그 자리에서 다음 단계를 펼칩니다. 다른 분기로 옮기면 앞서 펼친 분기는 접힙니다. |
 | 폴더 두 번 클릭 | 폴더를 확대합니다. **위로** 또는 경로 표시줄을 눌러 돌아갑니다. |
 | **−** / **+** | 전체 트리맵의 표시 깊이를 조정합니다. 기본값은 3단계입니다. |
 | 이름으로 필터링 | 현재 단계의 항목을 필터링합니다. |

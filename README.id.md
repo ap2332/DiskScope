@@ -4,7 +4,7 @@
 
 RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan Rust. Peta pohon interaktif menampilkan ukuran berkas dan folder sehingga item yang paling banyak memakan ruang mudah ditemukan.
 
-[**Unduh RustSizeSniffer 1.1.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
+[**Unduh RustSizeSniffer 1.1.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
 
 ## ⚠️ Jika Windows SmartScreen memblokir aplikasi
 
@@ -30,7 +30,7 @@ Dalam [pengujian terpisah pada drive yang sama](BENCHMARK.md), RustSizeSniffer m
 
 Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. RustSizeSniffer menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `RustSizeSniffer-1.1.0.exe`.
+1. Buka `RustSizeSniffer-1.1.1.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 
@@ -46,7 +46,7 @@ Menu jalur menampilkan satu nama per tingkat dari lokasi awal pemindaian hingga 
 
 | Tindakan | Hasil |
 | --- | --- |
-| Klik sekali pada folder | Membuka tingkat berikutnya di tempat. Saat beralih ke cabang lain, cabang yang sebelumnya dibuka akan diringkas. |
+| Klik sekali pada folder | Langsung memilih folder dan membukanya di tempat setelah 0,3 detik. Saat beralih ke cabang lain, cabang yang sebelumnya dibuka akan diringkas. |
 | Klik ganda pada folder | Memperbesar tampilan folder. Gunakan **Naik** atau bilah jalur untuk kembali. |
 | **−** / **+** | Menyesuaikan kedalaman tampilan seluruh peta. Bawaannya adalah tingkat 3. |
 | Saring menurut nama | Menyaring item pada tingkat saat ini. |

@@ -4,7 +4,7 @@
 
 RustSizeSniffer ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Eine interaktive Treemap zeigt die Größe von Dateien und Ordnern, damit große Speicherverbraucher leicht auffallen.
 
-[**RustSizeSniffer 1.1.0 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
+[**RustSizeSniffer 1.1.1 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.1/RustSizeSniffer-1.1.1.exe)
 
 ## ⚠️ Wenn Windows SmartScreen den Start verhindert
 
@@ -30,7 +30,7 @@ Bei [getrennten Tests auf demselben Laufwerk](BENCHMARK.md) schloss RustSizeSnif
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. RustSizeSniffer übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `RustSizeSniffer-1.1.0.exe`.
+1. Öffne `RustSizeSniffer-1.1.1.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 
@@ -46,7 +46,7 @@ Das Pfadmenü zeigt vom Scan-Ausgangspunkt bis zum aktuellen Ordner einen Namen 
 
 | Aktion | Ergebnis |
 | --- | --- |
-| Einfachklick auf einen Ordner | Klappt die nächste Ebene an Ort und Stelle auf. Beim Wechsel zu einem anderen Zweig wird der zuvor aufgeklappte Zweig eingeklappt. |
+| Einfachklick auf einen Ordner | Wählt den Ordner sofort aus und klappt ihn nach 0,3 Sekunden an Ort und Stelle auf. Beim Wechsel zu einem anderen Zweig wird der zuvor aufgeklappte Zweig eingeklappt. |
 | Doppelklick auf einen Ordner | Vergrößert den Ordner. Mit **Nach oben** oder der Pfadleiste gelangst du zurück. |
 | **−** / **+** | Passt die angezeigte Tiefe der gesamten Treemap an. Standardmäßig wird Ebene 3 angezeigt. |
 | Nach Namen filtern | Filtert Elemente der aktuellen Ebene. |
