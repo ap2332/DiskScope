@@ -24,7 +24,7 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 > [!TIP]
 > 一个没什么用的小提示：以管理员身份扫描可以节省大约3秒钟（没错，就是3秒钟）。
 
-在[以往测试](BENCHMARK.md)中，命令行扫描约比 SpaceSniffer 扫描并保存快照的流程快 40 倍。
+在本次[全盘测试](BENCHMARK.md)中，SpaceSniffer 扫描时出错。从开始扫描到报错，等了约 230.6 秒，至少是 RustSizeSniffer 常规扫描耗时中位数（5.264 秒）的 **43 倍**。
 
 ## 快速入门
 

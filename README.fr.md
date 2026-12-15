@@ -24,7 +24,7 @@ Avec les droits nécessaires, l’analyse d’un volume NTFS entier lit la table
 > [!TIP]
 > Une astuce presque inutile : lancer l’analyse en tant qu’administrateur peut vous faire gagner environ 3 secondes (oui, 3 secondes entières).
 
-Lors d’un [test antérieur](BENCHMARK.md), l’analyse en ligne de commande a pris environ 1/40 du temps nécessaire à SpaceSniffer pour analyser et enregistrer les résultats.
+Lors du [test sur le disque entier](BENCHMARK.md), SpaceSniffer s’est arrêté sur une erreur. Le délai avant l’erreur a représenté **au moins 43 fois** la durée médiane d’une analyse standard complète avec RustSizeSniffer.
 
 ## Démarrage rapide
 

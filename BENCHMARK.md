@@ -1,15 +1,36 @@
 # SpaceSniffer vs. standard scan vs. MFT scan
 
-**Scanning the same NTFS drive took 5.235 seconds in standard mode and 2.151 seconds with MFT.** That saved about **3 seconds** on this Windows x64 PC.
+**SpaceSniffer showed an error after about 230.6 seconds.** The wait for the error was **at least 43×** the median time RustSizeSniffer 1.0.1 took to complete a standard scan (5.264 seconds). Both ran on the same Windows x64 PC with standard permissions.
 
 | Scanner | Full drive · `C:\` | Test folder · 25,601 files | Access used |
 | :--- | ---: | ---: | :--- |
-| SpaceSniffer 2.1.0.21 | Did not finish | 5.828 s · includes saving | Standard |
+| SpaceSniffer 2.1.0.21 | ~230.6 s to error | 5.828 s · includes saving | Standard |
+| RustSizeSniffer 1.0.1 · standard | **5.264 s** | — | Standard |
 | RustSizeSniffer 1.0.0 · standard | 5.235 s | 0.137 s · JSON output | Standard |
 | RustSizeSniffer 1.0.0 · MFT | **2.151 s** | Whole drives only | Administrator |
 
 > [!NOTE]
-> Compare times within each column. The full-drive figures use RustSizeSniffer’s internal scan timer. The folder figures include startup and output. SpaceSniffer encountered `List index out of bounds (14)` during the full-drive test and was stopped. There is no valid full-drive speed ratio against SpaceSniffer.
+> SpaceSniffer did not complete the full-drive scan. The 43× figure compares time to error with time to completion. It cannot establish how quickly SpaceSniffer would finish. The MFT and folder measurements came from earlier tests.
+
+## How we calculated 43×
+
+SpaceSniffer ran first on the live C: drive without saving a snapshot. RustSizeSniffer then ran three times. All three runs reported `"mft": false`, 959,746 files, 181,085 directories, 130 skipped entries and 337 read errors. A completed scan can still have unreadable entries.
+
+| Timing | SpaceSniffer 2.1.0.21 | RustSizeSniffer 1.0.1 · standard |
+| --- | ---: | ---: |
+| Scan start to error or completion | ≥230.481 s to error | 6.096, 5.264, 5.260 s |
+| Launch to error or JSON result | ≥231.002 s to error | 6.431, 5.393, 5.407 s |
+
+**230.481 ÷ 5.264 = 43.78**, rounded down to **43×**. Including startup and JSON processing gives a separate comparison of at least **42×** (231.002 ÷ 5.407). Both figures use the median RustSizeSniffer time. File changes, cache state and background activity can affect results.
+
+<details>
+<summary>How the error was timed</summary>
+
+We checked the SpaceSniffer window title and error dialog roughly every 100 ms. The title first showed `full scan` at 0.521 s after launch. The last check without the dialog began at 231.002 s. The next check detected `List index out of bounds (6)` at 231.118 s. We used the earlier check to avoid counting any time spent waiting for the dialog to close.
+
+The lower bound is 231.002 − 0.521 = **230.481 s**. An earlier run showed `List index out of bounds (14)`, but its error onset was not recorded. Its exit time is excluded.
+
+</details>
 
 ## Which mode will I get?
 
@@ -17,7 +38,7 @@
 - **MFT** requires a whole NTFS drive and permission to read the volume. Look for **NTFS MFT** in the status bar or `"mft": true` in the JSON output. The app does not request elevation.
 
 <details>
-<summary>Full-drive measurements and commands</summary>
+<summary>Earlier 1.0.0 full-drive test · standard vs. MFT</summary>
 
 | Run | Time | Files | Directories | Skipped | Read errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -30,18 +51,18 @@ The standard result is the median of three runs in a normal Windows session. All
 
 **Correction:** The earlier 23.33-second figure came from an isolated test environment. A repeat inside that environment took 21.809 seconds. Those runs are excluded from the comparison because they do not represent normal Windows use.
 
-Run each program separately. For SpaceSniffer, record launch-to-exit time only if the scan completes automatically without errors. For RustSizeSniffer, check the `mft` and `ms` fields.
+Run each program separately. For the newer timing comparison, substitute the 1.0.1 executable. If SpaceSniffer fails, record the error time separately and exclude the time waiting for dismissal. For RustSizeSniffer, check the `mft` and `ms` fields.
 
 ```powershell
-Measure-Command { Start-Process .\SpaceSniffer.exe -ArgumentList 'scan C:\ autoclose' -Wait }
+Start-Process .\SpaceSniffer.exe -ArgumentList 'scan C:\ autoclose' -PassThru
 .\RustSizeSniffer-1.0.0.exe --scan C:\ | ConvertFrom-Json
 ```
 
 </details>
 
-## Why does the README mention 40×?
+## Earlier folder test · scan and save vs. JSON output
 
-That figure compares **two folder workflows**. SpaceSniffer saved a snapshot. RustSizeSniffer printed a JSON summary. MFT only works on whole volumes, so it did not participate in this test.
+The earlier **42.5×** result (5,827.5 ÷ 137) compares two folder workflows. SpaceSniffer saved a snapshot. RustSizeSniffer printed a JSON summary. MFT only works on whole volumes, so it did not participate in this test.
 
 <details>
 <summary>Folder timings and reproduction steps</summary>

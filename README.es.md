@@ -24,7 +24,7 @@ Al analizar una unidad NTFS completa con permisos suficientes, se lee la tabla m
 > [!TIP]
 > Un consejo casi inútil: escanear como administrador puede ahorrarte unos 3 segundos (sí, 3 segundos enteros).
 
-En una [prueba anterior](BENCHMARK.md), el análisis por línea de comandos tardó aproximadamente 1/40 del tiempo que empleó SpaceSniffer en analizar y guardar los resultados.
+En la [prueba de la unidad completa](BENCHMARK.md), SpaceSniffer se detuvo con un error. La espera hasta el error fue **al menos 43 veces** la mediana del tiempo que tardó RustSizeSniffer en completar un análisis estándar.
 
 ## Inicio rápido
 

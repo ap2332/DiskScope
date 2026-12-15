@@ -24,7 +24,7 @@ RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구�
 > [!TIP]
 > 별로 쓸모없는 팁: 관리자 권한으로 검사하면 약 3초(네, 딱 3초)를 아낄 수 있습니다.
 
-[이전 테스트](BENCHMARK.md)에서 명령줄 검사 시간은 SpaceSniffer의 검사 및 저장 시간의 약 1/40이었습니다.
+[전체 드라이브 테스트](BENCHMARK.md)에서 SpaceSniffer는 오류로 중단되었습니다. 오류가 나타날 때까지 걸린 시간은 RustSizeSniffer의 표준 검사 완료 시간 중앙값의 **최소 43배**였습니다.
 
 ## 빠른 시작
 

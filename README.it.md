@@ -24,7 +24,7 @@ Con i permessi necessari, la scansione di un’intera unità NTFS legge la tabel
 > [!TIP]
 > Un consiglio quasi inutile: eseguire la scansione come amministratore può farti risparmiare circa 3 secondi (sì, ben 3 secondi).
 
-In un [test precedente](BENCHMARK.md), la scansione da riga di comando ha richiesto circa 1/40 del tempo impiegato da SpaceSniffer per analizzare e salvare i risultati.
+Nel [test dell’intera unità](BENCHMARK.md), SpaceSniffer si è fermato con un errore. Il tempo di attesa prima dell’errore è stato **almeno 43 volte** il tempo mediano impiegato da RustSizeSniffer per completare la scansione standard.
 
 ## Avvio rapido
 

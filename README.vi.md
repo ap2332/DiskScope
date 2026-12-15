@@ -24,7 +24,7 @@ Khi có đủ quyền, ứng dụng đọc bảng tệp chính (MFT) khi quét t
 > [!TIP]
 > Một mẹo gần như vô dụng: quét với quyền quản trị viên có thể tiết kiệm khoảng 3 giây (đúng vậy, chỉ 3 giây).
 
-Trong [thử nghiệm trước đây](BENCHMARK.md), quá trình quét bằng dòng lệnh mất khoảng 1/40 thời gian SpaceSniffer cần để quét và lưu kết quả.
+Trong [thử nghiệm quét toàn ổ đĩa](BENCHMARK.md), SpaceSniffer dừng lại do lỗi. Thời gian chờ đến khi lỗi xuất hiện **ít nhất gấp 43 lần** thời gian trung vị để RustSizeSniffer hoàn tất một lần quét tiêu chuẩn.
 
 ## Bắt đầu nhanh
 

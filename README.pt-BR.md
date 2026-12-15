@@ -24,7 +24,7 @@ Com as permissões necessárias, a análise de uma unidade NTFS inteira lê a ta
 > [!TIP]
 > Uma dica quase inútil: analisar como administrador pode economizar cerca de 3 segundos (sim, 3 segundos inteiros).
 
-Em um [teste anterior](BENCHMARK.md), a análise pela linha de comando levou cerca de 1/40 do tempo que o SpaceSniffer levou para analisar e salvar os resultados.
+No [teste da unidade inteira](BENCHMARK.md), o SpaceSniffer parou com um erro. O tempo até o erro foi **pelo menos 43 vezes** a mediana do tempo que o RustSizeSniffer levou para concluir uma análise padrão.
 
 ## Início rápido
 

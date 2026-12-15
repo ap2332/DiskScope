@@ -24,7 +24,7 @@ Bei ausreichenden Rechten liest ein vollständiger NTFS-Scan die Master File Tab
 > [!TIP]
 > Ein fast nutzloser Tipp: Mit Administratorrechten sparst du beim Scannen etwa 3 Sekunden (ja, ganze 3 Sekunden).
 
-In einem [früheren Test](BENCHMARK.md) dauerte der Kommandozeilenscan etwa 1/40 der Zeit, die SpaceSniffer zum Scannen und Speichern benötigte.
+Im [Test des gesamten Laufwerks](BENCHMARK.md) brach SpaceSniffer mit einem Fehler ab. Bis zur Fehlermeldung verging **mindestens das 43-Fache** der mittleren Dauer eines abgeschlossenen RustSizeSniffer-Standardscans (Median).
 
 ## Schnellstart
 

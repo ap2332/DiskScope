@@ -24,7 +24,7 @@ With sufficient access, full NTFS drive scans read the Master File Table (MFT). 
 > [!TIP]
 > A mostly useless tip: Scanning as administrator can save about 3 seconds (yes, 3 whole seconds).
 
-In a [historical test](BENCHMARK.md), a command-line scan took about 1/40 of the time SpaceSniffer took to scan and save a snapshot.
+In our [full-drive test](BENCHMARK.md), SpaceSniffer stopped with an error. The wait for that error (about 230.6 s) was **at least 43×** the median time RustSizeSniffer took to finish a standard scan (5.264 s).
 
 ## Quick start
 
