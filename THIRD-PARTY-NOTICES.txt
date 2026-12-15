@@ -1,4 +1,4 @@
-RustSizeSniffer 1.1.5 — Font notices
+RustSizeSniffer 1.1.6 — Font notices
 
 BBH Bartle (wordmark)
 
@@ -384,7 +384,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-RustSizeSniffer 1.1.5 — Rust dependency notices (Windows x64 locked dependency graph)
+RustSizeSniffer 1.1.6 — Rust dependency notices (Windows x64 locked dependency graph)
 
 ab_glyph 0.2.32 · Apache-2.0
 https://github.com/alexheretic/ab-glyph

@@ -4,7 +4,7 @@
 
 RustSizeSniffer أداة خفيفة لنظام Windows تعمل دون تثبيت. تعرض الملفات والمجلدات التي تشغل أكبر مساحة على القرص.
 
-[**تنزيل RustSizeSniffer 1.1.5 ‏(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.5/RustSizeSniffer-1.1.5.exe)
+[**تنزيل RustSizeSniffer 1.1.6 ‏(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.6/RustSizeSniffer-1.1.6.exe)
 
 ## ⚠️ إذا منع Windows SmartScreen فتح التطبيق
 
@@ -30,7 +30,7 @@ RustSizeSniffer أداة خفيفة لنظام Windows تعمل دون تثبي�
 
 اختر من بين 15 لغة من القائمة في أقصى يسار شريط الأدوات. يستخدم البرنامج لغة عرض ويندوز إن كانت مدعومة ويحفظ اختيارك.
 
-1. افتح `RustSizeSniffer-1.1.5.exe`.
+1. افتح `RustSizeSniffer-1.1.6.exe`.
 2. انقر على **اختيار موقع الفحص…** في شريط الأدوات.
 3. اختر محرك أقراص أو مجلدًا، ثم انقر على **فحص**.
 

@@ -4,7 +4,7 @@
 
 RustSizeSniffer — Aplikasi Windows ringan dan portabel untuk melihat berkas dan folder yang menghabiskan ruang. Unduh dan buka untuk memulai.
 
-[**Unduh RustSizeSniffer 1.1.5 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.5/RustSizeSniffer-1.1.5.exe)
+[**Unduh RustSizeSniffer 1.1.6 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.6/RustSizeSniffer-1.1.6.exe)
 
 ## ⚠️ Jika Windows SmartScreen memblokir aplikasi
 
@@ -30,7 +30,7 @@ Dalam [pengujian terpisah pada drive yang sama](BENCHMARK.md), RustSizeSniffer m
 
 Pilih salah satu dari 15 bahasa di menu paling kiri pada bilah alat. RustSizeSniffer menggunakan bahasa tampilan Windows jika didukung dan menyimpan pilihan Anda.
 
-1. Buka `RustSizeSniffer-1.1.5.exe`.
+1. Buka `RustSizeSniffer-1.1.6.exe`.
 2. Klik **Pilih lokasi…** pada bilah alat.
 3. Pilih kandar atau folder, lalu klik **Pindai**.
 

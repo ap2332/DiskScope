@@ -2,9 +2,9 @@
 
 **English** · [繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-Find out what is taking up space on your Windows PC. RustSizeSniffer is a lightweight, portable app that turns your drive or folder into an interactive picture. Download it, open it, and scan—no installation needed.
+RustSizeSniffer is a lightweight, portable app that turns your drive or folder into an interactive picture. Download it, open it, and scan—no installation needed.
 
-[**Download RustSizeSniffer 1.1.5 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.5/RustSizeSniffer-1.1.5.exe)
+[**Download RustSizeSniffer 1.1.6 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.6/RustSizeSniffer-1.1.6.exe)
 
 ## ⚠️ If Windows SmartScreen prevents the app from opening
 
@@ -30,7 +30,7 @@ In [separate tests on the same drive](BENCHMARK.md), RustSizeSniffer finished an
 
 Use the first menu on the toolbar to switch between 15 languages. RustSizeSniffer starts in your Windows display language when supported and remembers your choice.
 
-1. Open `RustSizeSniffer-1.1.5.exe`.
+1. Open `RustSizeSniffer-1.1.6.exe`.
 2. Click **Select scan location…** on the toolbar.
 3. Select a drive or folder, then click **Scan**.
 
