@@ -17,14 +17,14 @@ RustSizeSniffer ist ein in Rust geschriebener Speicherplatzanalysator für Windo
 
 | Baumkarte | Sonnenstrahlendiagramm |
 | :---: | :---: |
-| [![Baumkarte](assets/treemap.png)](assets/treemap.png) | [![Sonnenstrahlendiagramm](assets/sunburst.png)](assets/sunburst.png) |
+| [![Baumkarte](assets/screenshots/de/treemap.png)](assets/screenshots/de/treemap.png) | [![Sonnenstrahlendiagramm](assets/screenshots/de/sunburst.png)](assets/screenshots/de/sunburst.png) |
 
 Bei ausreichenden Rechten liest ein vollständiger NTFS-Scan die Master File Table (MFT). Sonst durchsucht die App automatisch die Verzeichnisse.
 
 > [!TIP]
 > Ein fast nutzloser Tipp: Mit Administratorrechten sparst du beim Scannen etwa 3 Sekunden (ja, ganze 3 Sekunden).
 
-Bei [getrennten Tests auf demselben Laufwerk](BENCHMARK.md) schloss RustSizeSniffer den MFT-Scan mit Administratorrechten in 2,151 s ab. SpaceSniffer meldete mit Standardrechten nach etwa 230,6 s einen Fehler und beendete den Scan nicht. Die Wartezeit bis zum Fehler betrug **mindestens das 107-Fache** der MFT-Scanzeit.
+Bei [getrennten Tests auf demselben Laufwerk](BENCHMARK.md) schloss RustSizeSniffer den MFT-Scan mit Administratorrechten in 2,151 s ab. SpaceSniffer meldete mit Standardrechten nach etwa 230,6 s einen Fehler und beendete den Scan nicht. Die Wartezeit bis zum Fehler betrug **mindestens das 100-Fache** der MFT-Scanzeit.
 
 ## Schnellstart
 

@@ -17,14 +17,14 @@ RustSizeSniffer adalah penganalisis ruang disk untuk Windows yang ditulis dengan
 
 | Peta pohon | Diagram radial |
 | :---: | :---: |
-| [![Peta pohon](assets/treemap.png)](assets/treemap.png) | [![Diagram radial](assets/sunburst.png)](assets/sunburst.png) |
+| [![Peta pohon](assets/screenshots/id/treemap.png)](assets/screenshots/id/treemap.png) | [![Diagram radial](assets/screenshots/id/sunburst.png)](assets/screenshots/id/sunburst.png) |
 
 Jika izin memadai, pemindaian seluruh drive NTFS membaca tabel berkas utama (MFT). Dalam kondisi lain, aplikasi otomatis menelusuri folder.
 
 > [!TIP]
 > Kiat yang nyaris tak berguna: memindai sebagai administrator bisa menghemat sekitar 3 detik (ya, 3 detik saja).
 
-Dalam [pengujian terpisah pada drive yang sama](BENCHMARK.md), RustSizeSniffer menyelesaikan pemindaian MFT sebagai administrator dalam 2,151 detik. Dengan izin biasa, SpaceSniffer menampilkan kesalahan setelah sekitar 230,6 detik tanpa menyelesaikan pemindaian. Waktu tunggu hingga munculnya kesalahan **setidaknya 107 kali** durasi pemindaian MFT.
+Dalam [pengujian terpisah pada drive yang sama](BENCHMARK.md), RustSizeSniffer menyelesaikan pemindaian MFT sebagai administrator dalam 2,151 detik. Dengan izin biasa, SpaceSniffer menampilkan kesalahan setelah sekitar 230,6 detik tanpa menyelesaikan pemindaian. Waktu tunggu hingga munculnya kesalahan **setidaknya 100 kali** durasi pemindaian MFT.
 
 ## Mulai cepat
 

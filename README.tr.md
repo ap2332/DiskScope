@@ -17,14 +17,14 @@ RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyi
 
 | Ağaç haritası | Halka grafik |
 | :---: | :---: |
-| [![Ağaç haritası](assets/treemap.png)](assets/treemap.png) | [![Halka grafik](assets/sunburst.png)](assets/sunburst.png) |
+| [![Ağaç haritası](assets/screenshots/tr/treemap.png)](assets/screenshots/tr/treemap.png) | [![Halka grafik](assets/screenshots/tr/sunburst.png)](assets/screenshots/tr/sunburst.png) |
 
 Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. Diğer durumlarda klasörler otomatik olarak taranır.
 
 > [!TIP]
 > Pek işe yaramayan bir ipucu: Yönetici olarak tarama yaparsanız yaklaşık 3 saniye kazanabilirsiniz (evet, tam 3 saniye).
 
-[Aynı sürücüde ayrı ayrı yapılan testlerde](BENCHMARK.md) RustSizeSniffer yönetici yetkileriyle MFT taramasını 2,151 saniyede tamamladı. Standart yetkilerle çalışan SpaceSniffer yaklaşık 230,6 saniye sonra hata verdi ve taramayı tamamlayamadı. Hataya kadar geçen süre MFT tarama süresinin **en az 107 katıydı**.
+[Aynı sürücüde ayrı ayrı yapılan testlerde](BENCHMARK.md) RustSizeSniffer yönetici yetkileriyle MFT taramasını 2,151 saniyede tamamladı. Standart yetkilerle çalışan SpaceSniffer yaklaşık 230,6 saniye sonra hata verdi ve taramayı tamamlayamadı. Hataya kadar geçen süre MFT tarama süresinin **en az 100 katıydı**.
 
 ## Hızlı başlangıç
 

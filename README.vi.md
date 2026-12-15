@@ -17,14 +17,14 @@ RustSizeSniffer là công cụ phân tích dung lượng đĩa trên Windows đ�
 
 | Biểu đồ cây | Biểu đồ hướng tâm |
 | :---: | :---: |
-| [![Biểu đồ cây](assets/treemap.png)](assets/treemap.png) | [![Biểu đồ hướng tâm](assets/sunburst.png)](assets/sunburst.png) |
+| [![Biểu đồ cây](assets/screenshots/vi/treemap.png)](assets/screenshots/vi/treemap.png) | [![Biểu đồ hướng tâm](assets/screenshots/vi/sunburst.png)](assets/screenshots/vi/sunburst.png) |
 
 Khi có đủ quyền, ứng dụng đọc bảng tệp chính (MFT) khi quét toàn bộ ổ NTFS. Trong các trường hợp khác, ứng dụng tự động duyệt thư mục.
 
 > [!TIP]
 > Một mẹo gần như vô dụng: quét với quyền quản trị viên có thể tiết kiệm khoảng 3 giây (đúng vậy, chỉ 3 giây).
 
-Trong [hai lần thử riêng trên cùng ổ đĩa](BENCHMARK.md), RustSizeSniffer hoàn tất quét MFT với quyền quản trị viên trong 2,151 giây. Với quyền thông thường, SpaceSniffer báo lỗi sau khoảng 230,6 giây và không hoàn tất. Thời gian chờ đến khi báo lỗi **ít nhất gấp 107 lần** thời gian quét MFT.
+Trong [hai lần thử riêng trên cùng ổ đĩa](BENCHMARK.md), RustSizeSniffer hoàn tất quét MFT với quyền quản trị viên trong 2,151 giây. Với quyền thông thường, SpaceSniffer báo lỗi sau khoảng 230,6 giây và không hoàn tất. Thời gian chờ đến khi báo lỗi **ít nhất gấp 100 lần** thời gian quét MFT.
 
 ## Bắt đầu nhanh
 

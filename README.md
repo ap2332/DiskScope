@@ -24,7 +24,7 @@ With sufficient access, full NTFS drive scans read the Master File Table (MFT). 
 > [!TIP]
 > A mostly useless tip: Scanning as administrator can save about 3 seconds (yes, 3 whole seconds).
 
-In [separate tests on the same drive](BENCHMARK.md), RustSizeSniffer finished an MFT scan as administrator in 2.151 s. With standard permissions, SpaceSniffer reported an error after about 230.6 s without finishing. The wait for the error was **at least 107×** the MFT scan time.
+In [separate tests on the same drive](BENCHMARK.md), RustSizeSniffer finished an MFT scan as administrator in 2.151 s. With standard permissions, SpaceSniffer reported an error after about 230.6 s without finishing. The wait for the error was **at least 100×** the MFT scan time.
 
 ## Quick start
 

@@ -17,14 +17,14 @@ RustSizeSniffer는 Rust로 개발한 Windows용 디스크 공간 분석 도구�
 
 | 트리맵 | 선버스트 |
 | :---: | :---: |
-| [![트리맵](assets/treemap.png)](assets/treemap.png) | [![선버스트](assets/sunburst.png)](assets/sunburst.png) |
+| [![트리맵](assets/screenshots/ko/treemap.png)](assets/screenshots/ko/treemap.png) | [![선버스트](assets/screenshots/ko/sunburst.png)](assets/screenshots/ko/sunburst.png) |
 
 권한이 있으면 NTFS 드라이브 전체 검사 시 마스터 파일 테이블(MFT)을 읽습니다. 그 외에는 자동으로 디렉터리를 탐색합니다.
 
 > [!TIP]
 > 별로 쓸모없는 팁: 관리자 권한으로 검사하면 약 3초(네, 딱 3초)를 아낄 수 있습니다.
 
-[같은 드라이브에서 별도로 테스트](BENCHMARK.md)한 결과 RustSizeSniffer는 관리자 권한으로 MFT 검사를 2.151초 만에 마쳤습니다. 일반 권한으로 실행한 SpaceSniffer는 약 230.6초 후 오류가 발생해 검사를 마치지 못했습니다. 오류가 나타나기까지 걸린 시간은 MFT 검사 시간의 **최소 107배**였습니다.
+[같은 드라이브에서 별도로 테스트](BENCHMARK.md)한 결과 RustSizeSniffer는 관리자 권한으로 MFT 검사를 2.151초 만에 마쳤습니다. 일반 권한으로 실행한 SpaceSniffer는 약 230.6초 후 오류가 발생해 검사를 마치지 못했습니다. 오류가 나타나기까지 걸린 시간은 MFT 검사 시간의 **최소 100배**였습니다.
 
 ## 빠른 시작
 

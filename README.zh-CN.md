@@ -17,14 +17,14 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 
 | 矩形树图 | 旭日图 |
 | :---: | :---: |
-| [![矩形树图](assets/treemap.png)](assets/treemap.png) | [![旭日图](assets/sunburst.png)](assets/sunburst.png) |
+| [![矩形树图](assets/screenshots/zh-CN/treemap.png)](assets/screenshots/zh-CN/treemap.png) | [![旭日图](assets/screenshots/zh-CN/sunburst.png)](assets/screenshots/zh-CN/sunburst.png) |
 
 扫描整个 NTFS 驱动器且权限足够时，优先读取主文件表（MFT）。其他情况自动使用目录扫描。
 
 > [!TIP]
 > 一个没什么用的小提示：以管理员身份扫描可以节省大约3秒钟（没错，就是3秒钟）。
 
-在[同一磁盘的两次测试](BENCHMARK.md)中，RustSizeSniffer 以管理员身份使用 MFT，2.151 秒完成扫描。SpaceSniffer 以普通权限扫描约 230.6 秒后报错，未能完成。等待报错的时间**至少是 MFT 扫描耗时的 107 倍**。
+在[同一磁盘的两次测试](BENCHMARK.md)中，RustSizeSniffer 以管理员身份使用 MFT，2.151 秒完成扫描。SpaceSniffer 以普通权限扫描约 230.6 秒后报错，未能完成。等待报错的时间**至少是 MFT 扫描耗时的 100 倍**。
 
 ## 快速入门
 

@@ -17,14 +17,14 @@ O RustSizeSniffer é um analisador de espaço em disco para Windows escrito em R
 
 | Mapa de árvore | Gráfico radial |
 | :---: | :---: |
-| [![Mapa de árvore](assets/treemap.png)](assets/treemap.png) | [![Gráfico radial](assets/sunburst.png)](assets/sunburst.png) |
+| [![Mapa de árvore](assets/screenshots/pt-BR/treemap.png)](assets/screenshots/pt-BR/treemap.png) | [![Gráfico radial](assets/screenshots/pt-BR/sunburst.png)](assets/screenshots/pt-BR/sunburst.png) |
 
 Com as permissões necessárias, a análise de uma unidade NTFS inteira lê a tabela de arquivos mestre (MFT). Nos demais casos, o aplicativo percorre as pastas automaticamente.
 
 > [!TIP]
 > Uma dica quase inútil: analisar como administrador pode economizar cerca de 3 segundos (sim, 3 segundos inteiros).
 
-Em [testes separados na mesma unidade](BENCHMARK.md), o RustSizeSniffer concluiu a análise MFT como administrador em 2,151 s. Com permissões comuns, o SpaceSniffer apresentou um erro após cerca de 230,6 s sem concluir a análise. A espera pelo erro foi **pelo menos 107 vezes** a duração da análise MFT.
+Em [testes separados na mesma unidade](BENCHMARK.md), o RustSizeSniffer concluiu a análise MFT como administrador em 2,151 s. Com permissões comuns, o SpaceSniffer apresentou um erro após cerca de 230,6 s sem concluir a análise. A espera pelo erro foi **pelo menos 100 vezes** a duração da análise MFT.
 
 ## Início rápido
 
