@@ -1,0 +1,61 @@
+scope,application,version,access,backend,timer,trial,ms,files,directories,skipped,read_errors,status
+volume,RustSizeSniffer,1.1.5,admin,mft,internal,1,2755,976374,185588,532,0,complete
+volume,RustSizeSniffer,1.1.5,admin,mft,internal,2,2392,976375,185588,532,0,complete
+volume,RustSizeSniffer,1.1.5,admin,mft,internal,3,2326,976375,185588,532,0,complete
+volume,RustSizeSniffer,1.1.5,standard,standard,internal,1,7476,971475,181422,130,337,complete
+volume,RustSizeSniffer,1.1.5,standard,standard,internal,2,6052,971476,181422,130,337,complete
+volume,RustSizeSniffer,1.1.5,standard,standard,internal,3,6429,971479,181422,130,337,complete
+volume,RustSizeSniffer,1.1.5,standard,standard,launch-to-json,1,5981,990253,,,337,complete
+volume,SquirrelDisk,2.6.1,standard,unverified,launch-to-json,1,4490,990308,,,,complete
+volume,RustSizeSniffer,1.1.5,standard,standard,launch-to-json,2,6081,990256,,,337,complete
+volume,SquirrelDisk,2.6.1,standard,unverified,launch-to-json,2,4498,990317,,,,complete
+volume,RustSizeSniffer,1.1.5,standard,standard,launch-to-json,3,5699,990279,,,337,complete
+volume,SquirrelDisk,2.6.1,standard,unverified,launch-to-json,3,5258,990337,,,,complete
+folder,RustSizeSniffer,1.1.5,standard-launch,standard,launch-to-json,1,146,25601,257,1,0,complete
+folder,RustSizeSniffer,1.1.5,standard,standard,internal,1,20,25601,257,1,0,complete
+folder,SquirrelDisk,2.6.1,standard-launch,unverified,launch-to-json,1,321,25601,,,,complete
+folder,WizTree,4.34,standard-launch,unverified,launch-to-csv,1,1289,25601,257,,,complete
+folder,WinDirStat,2.9.3,standard-launch,unverified,launch-to-csv,1,2370,25601,257,,,complete
+folder,SpaceSniffer,2.1.0.21,standard-launch,unverified,launch-to-snapshot,1,4728,,,,,complete
+folder,RustSizeSniffer,1.1.5,standard-launch,standard,launch-to-json,2,147,25601,257,1,0,complete
+folder,RustSizeSniffer,1.1.5,standard,standard,internal,2,31,25601,257,1,0,complete
+folder,SquirrelDisk,2.6.1,standard-launch,unverified,launch-to-json,2,363,25601,,,,complete
+folder,WizTree,4.34,standard-launch,unverified,launch-to-csv,2,994,25601,257,,,complete
+folder,WinDirStat,2.9.3,standard-launch,unverified,launch-to-csv,2,2159,25601,257,,,complete
+folder,SpaceSniffer,2.1.0.21,standard-launch,unverified,launch-to-snapshot,2,4403,,,,,complete
+folder,RustSizeSniffer,1.1.5,standard-launch,standard,launch-to-json,3,128,25601,257,1,0,complete
+folder,RustSizeSniffer,1.1.5,standard,standard,internal,3,15,25601,257,1,0,complete
+folder,SquirrelDisk,2.6.1,standard-launch,unverified,launch-to-json,3,299,25601,,,,complete
+folder,WizTree,4.34,standard-launch,unverified,launch-to-csv,3,1230,25601,257,,,complete
+folder,WinDirStat,2.9.3,standard-launch,unverified,launch-to-csv,3,2772,25601,257,,,complete
+folder,SpaceSniffer,2.1.0.21,standard-launch,unverified,launch-to-snapshot,3,3656,,,,,complete
+folder,TreeSize Free,4.8.1.610,standard,unverified,launch-to-count,1,2327,25601,257,,,observed
+folder,TreeSize Free,4.8.1.610,standard,unverified,launch-to-count,2,1943,25601,257,,,observed
+folder,TreeSize Free,4.8.1.610,standard,unverified,launch-to-count,3,2039,25601,257,,,observed
+volume,TreeSize Free,4.8.1.610,standard,unverified,launch-to-status,1,16709,990456,,,337,observed
+volume,TreeSize Free,4.8.1.610,standard,unverified,launch-to-status,2,13641,990463,,,337,excluded-timeout
+volume,TreeSize Free,4.8.1.610,standard,unverified,launch-to-status,3,14885,990494,,,337,observed
+folder,eDirStat,2.2.0,standard,standard,internal,1,41.0663,25602,257,,,complete
+folder,eDirStat,2.2.0,standard,standard,launch-to-report,1,345,25602,257,,,complete
+folder,eDirStat,2.2.0,standard,standard,internal,2,12.9103,25602,257,,,complete
+folder,eDirStat,2.2.0,standard,standard,launch-to-report,2,170,25602,257,,,complete
+folder,eDirStat,2.2.0,standard,standard,internal,3,14.6468,25602,257,,,complete
+folder,eDirStat,2.2.0,standard,standard,launch-to-report,3,188,25602,257,,,complete
+volume,eDirStat,2.2.0,standard,standard,internal,1,9555.0472,995500,186438,,,complete
+volume,eDirStat,2.2.0,standard,standard,launch-to-report,1,9744,995500,186438,,,complete
+volume,eDirStat,2.2.0,standard,standard,internal,2,6510.861,995512,186438,,,complete
+volume,eDirStat,2.2.0,standard,standard,launch-to-report,2,6715,995512,186438,,,complete
+volume,eDirStat,2.2.0,standard,standard,internal,3,5710.8031,995511,186438,,,complete
+volume,eDirStat,2.2.0,standard,standard,launch-to-report,3,5901,995511,186438,,,complete
+volume,eDirStat,2.2.0,admin,mft,internal,1,6926.3042,998350,190701,,,complete
+volume,eDirStat,2.2.0,admin,mft,launch-to-report,1,8106,998350,190701,,,complete
+volume,eDirStat,2.2.0,admin,mft,internal,2,3558.1102,998349,190701,,,complete
+volume,eDirStat,2.2.0,admin,mft,launch-to-report,2,4048,998349,190701,,,complete
+volume,eDirStat,2.2.0,admin,mft,internal,3,3024.7533,998348,190701,,,complete
+volume,eDirStat,2.2.0,admin,mft,launch-to-report,3,4045,998348,190701,,,complete
+volume,WizTree,4.34,admin,unverified,launch-to-csv,1,6153,1001901,190706,,,complete
+volume,WizTree,4.34,admin,unverified,launch-to-csv,2,5170,1001903,190715,,,complete
+volume,WizTree,4.34,admin,unverified,launch-to-csv,3,6611,1001902,190706,,,complete
+volume,WinDirStat,2.9.3,admin,unverified,launch-to-csv,1,8642,1001903,190706,,,complete
+volume,WinDirStat,2.9.3,admin,unverified,launch-to-csv,2,7262,1001905,190706,,,complete
+volume,WinDirStat,2.9.3,admin,unverified,launch-to-csv,3,7206,1001905,190706,,,complete
