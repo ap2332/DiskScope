@@ -70,3 +70,5 @@ cargo test --locked --release
 介面設計受 SpaceSniffer 與 TDP x-Ray Lite 啟發，多數程式碼由 AI 生成。
 
 [完整使用說明](使用說明.txt) · [專案授權](LICENSE.md) · [第三方授權](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+
+本專案的原創內容採雙授權，可擇一使用：[MIT-0 OR 0BSD](LICENSE.md)。

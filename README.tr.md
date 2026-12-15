@@ -70,3 +70,5 @@ cargo test --locked --release
 Arayüz SpaceSniffer ve TDP x-Ray Lite’tan esinlenmiştir. Kodun çoğu yapay zekâ ile üretilmiştir.
 
 [Tam kullanım kılavuzu](使用說明.txt) · [Proje lisansı](LICENSE.md) · [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+
+Projenin özgün içeriği için [MIT-0 OR 0BSD](LICENSE.md) lisanslarından birini seçebilirsiniz.

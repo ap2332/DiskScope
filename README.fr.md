@@ -70,3 +70,5 @@ L’exécutable est généré dans `target/release/rustsizesniffer.exe`. Pour un
 L’interface s’inspire de SpaceSniffer et de TDP x-Ray Lite. La plupart du code a été générée par IA.
 
 [Guide complet](使用說明.txt) · [Licence du projet](LICENSE.md) · [Mentions relatives aux tiers](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+
+Le contenu original du projet est proposé sous [MIT-0 OR 0BSD](LICENSE.md), au choix.

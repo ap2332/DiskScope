@@ -70,3 +70,5 @@ Die ausführbare Datei liegt unter `target/release/rustsizesniffer.exe`. Für ei
 Die Oberfläche ist von SpaceSniffer und TDP x-Ray Lite inspiriert. Der Großteil des Codes wurde mit KI erzeugt.
 
 [Vollständige Anleitung](使用說明.txt) · [Projektlizenz](LICENSE.md) · [Hinweise zu Drittanbietern](THIRD-PARTY-NOTICES.txt) · [BBH Bartle, Google Sans & Noto Sans (OFL)](fonts/README.md)
+
+Die eigenen Projektinhalte stehen wahlweise unter [MIT-0 OR 0BSD](LICENSE.md).
