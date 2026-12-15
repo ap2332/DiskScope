@@ -24,7 +24,7 @@ Al analizar una unidad NTFS completa con permisos suficientes, se lee la tabla m
 > [!TIP]
 > Un consejo casi inútil: escanear como administrador puede ahorrarte unos 3 segundos (sí, 3 segundos enteros).
 
-En la [prueba de la unidad completa](BENCHMARK.md), SpaceSniffer se detuvo con un error. La espera hasta el error fue **al menos 43 veces** la mediana del tiempo que tardó RustSizeSniffer en completar un análisis estándar.
+En [pruebas separadas en la misma unidad](BENCHMARK.md), RustSizeSniffer completó el análisis MFT como administrador en 2,151 s. Con permisos normales, SpaceSniffer mostró un error tras unos 230,6 s sin terminar. La espera hasta el error fue **al menos 107 veces** la duración del análisis MFT.
 
 ## Inicio rápido
 

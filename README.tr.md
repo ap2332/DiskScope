@@ -24,7 +24,7 @@ Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. 
 > [!TIP]
 > Pek işe yaramayan bir ipucu: Yönetici olarak tarama yaparsanız yaklaşık 3 saniye kazanabilirsiniz (evet, tam 3 saniye).
 
-[Tam sürücü testinde](BENCHMARK.md) SpaceSniffer bir hatayla durdu. Hata görünene kadar geçen süre, RustSizeSniffer’ın standart taramayı tamamlama süresinin medyanının **en az 43 katıydı**.
+[Aynı sürücüde ayrı ayrı yapılan testlerde](BENCHMARK.md) RustSizeSniffer yönetici yetkileriyle MFT taramasını 2,151 saniyede tamamladı. Standart yetkilerle çalışan SpaceSniffer yaklaşık 230,6 saniye sonra hata verdi ve taramayı tamamlayamadı. Hataya kadar geçen süre MFT tarama süresinin **en az 107 katıydı**.
 
 ## Hızlı başlangıç
 

@@ -24,7 +24,7 @@ Avec les droits nécessaires, l’analyse d’un volume NTFS entier lit la table
 > [!TIP]
 > Une astuce presque inutile : lancer l’analyse en tant qu’administrateur peut vous faire gagner environ 3 secondes (oui, 3 secondes entières).
 
-Lors du [test sur le disque entier](BENCHMARK.md), SpaceSniffer s’est arrêté sur une erreur. Le délai avant l’erreur a représenté **au moins 43 fois** la durée médiane d’une analyse standard complète avec RustSizeSniffer.
+Lors de [tests distincts sur le même disque](BENCHMARK.md), RustSizeSniffer a terminé l’analyse MFT en 2,151 s avec les droits administrateur. Avec des droits standard, SpaceSniffer a signalé une erreur après environ 230,6 s sans terminer. Le délai avant l’erreur a représenté **au moins 107 fois** la durée de l’analyse MFT.
 
 ## Démarrage rapide
 

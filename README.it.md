@@ -24,7 +24,7 @@ Con i permessi necessari, la scansione di un’intera unità NTFS legge la tabel
 > [!TIP]
 > Un consiglio quasi inutile: eseguire la scansione come amministratore può farti risparmiare circa 3 secondi (sì, ben 3 secondi).
 
-Nel [test dell’intera unità](BENCHMARK.md), SpaceSniffer si è fermato con un errore. Il tempo di attesa prima dell’errore è stato **almeno 43 volte** il tempo mediano impiegato da RustSizeSniffer per completare la scansione standard.
+In [prove separate sulla stessa unità](BENCHMARK.md), RustSizeSniffer ha completato la scansione MFT come amministratore in 2,151 s. Con permessi standard, SpaceSniffer ha segnalato un errore dopo circa 230,6 s senza completare la scansione. L’attesa prima dell’errore è stata **almeno 107 volte** la durata della scansione MFT.
 
 ## Avvio rapido
 

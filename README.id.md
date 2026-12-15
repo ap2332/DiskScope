@@ -24,7 +24,7 @@ Jika izin memadai, pemindaian seluruh drive NTFS membaca tabel berkas utama (MFT
 > [!TIP]
 > Kiat yang nyaris tak berguna: memindai sebagai administrator bisa menghemat sekitar 3 detik (ya, 3 detik saja).
 
-Dalam [pengujian seluruh drive](BENCHMARK.md), SpaceSniffer berhenti karena kesalahan. Waktu tunggu hingga munculnya kesalahan **setidaknya 43 kali** median waktu yang diperlukan RustSizeSniffer untuk menyelesaikan pemindaian standar.
+Dalam [pengujian terpisah pada drive yang sama](BENCHMARK.md), RustSizeSniffer menyelesaikan pemindaian MFT sebagai administrator dalam 2,151 detik. Dengan izin biasa, SpaceSniffer menampilkan kesalahan setelah sekitar 230,6 detik tanpa menyelesaikan pemindaian. Waktu tunggu hingga munculnya kesalahan **setidaknya 107 kali** durasi pemindaian MFT.
 
 ## Mulai cepat
 

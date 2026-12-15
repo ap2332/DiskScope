@@ -24,7 +24,7 @@ Bei ausreichenden Rechten liest ein vollständiger NTFS-Scan die Master File Tab
 > [!TIP]
 > Ein fast nutzloser Tipp: Mit Administratorrechten sparst du beim Scannen etwa 3 Sekunden (ja, ganze 3 Sekunden).
 
-Im [Test des gesamten Laufwerks](BENCHMARK.md) brach SpaceSniffer mit einem Fehler ab. Bis zur Fehlermeldung verging **mindestens das 43-Fache** der mittleren Dauer eines abgeschlossenen RustSizeSniffer-Standardscans (Median).
+Bei [getrennten Tests auf demselben Laufwerk](BENCHMARK.md) schloss RustSizeSniffer den MFT-Scan mit Administratorrechten in 2,151 s ab. SpaceSniffer meldete mit Standardrechten nach etwa 230,6 s einen Fehler und beendete den Scan nicht. Die Wartezeit bis zum Fehler betrug **mindestens das 107-Fache** der MFT-Scanzeit.
 
 ## Schnellstart
 
