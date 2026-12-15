@@ -4,7 +4,7 @@
 
 RustSizeSniffer es un analizador de espacio en disco para Windows escrito en Rust. Su mapa de árbol interactivo muestra el tamaño de archivos y carpetas para localizar lo que más espacio ocupa.
 
-[**Descargar RustSizeSniffer 1.0.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
+[**Descargar RustSizeSniffer 1.1.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
 
 ## ⚠️ Si Windows SmartScreen impide abrir la aplicación
 
@@ -30,7 +30,7 @@ En [pruebas separadas en la misma unidad](BENCHMARK.md), RustSizeSniffer complet
 
 El primer menú de la barra permite elegir entre 15 idiomas. RustSizeSniffer usa el idioma de Windows si está disponible y recuerda tu elección.
 
-1. Abre `RustSizeSniffer-1.0.1.exe`.
+1. Abre `RustSizeSniffer-1.1.0.exe`.
 2. En la barra de herramientas, haz clic en **Elegir ubicación…**.
 3. Selecciona una unidad o carpeta y haz clic en **Analizar**.
 
@@ -42,7 +42,7 @@ Elige **Anillos** para ver un nivel por anillo. El ángulo indica la proporción
 
 El menú de ruta muestra un nombre por nivel desde la raíz del análisis hasta la carpeta actual. Elige un nivel para volver a él.
 
-**Raíz** vuelve al inicio del análisis. El filtro oculta el espacio libre y sin leer hasta que lo borres. **Equilibrado** hace más visibles los elementos pequeños en ambos gráficos sin alterar los tamaños ni los porcentajes.
+**Raíz** vuelve al inicio del análisis. El filtro oculta el espacio libre y sin leer hasta que lo borres. **Raíz cuadrada** hace más visibles los elementos pequeños en ambos gráficos sin alterar los tamaños ni los porcentajes.
 
 | Acción | Resultado |
 | --- | --- |

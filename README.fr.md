@@ -4,7 +4,7 @@
 
 RustSizeSniffer est un analyseur d’espace disque pour Windows écrit en Rust. Sa carte arborescente interactive montre la taille des fichiers et des dossiers pour repérer facilement les éléments les plus volumineux.
 
-[**Télécharger RustSizeSniffer 1.0.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
+[**Télécharger RustSizeSniffer 1.1.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
 
 ## ⚠️ Si Windows SmartScreen bloque le démarrage
 
@@ -30,7 +30,7 @@ Lors de [tests distincts sur le même disque](BENCHMARK.md), RustSizeSniffer a t
 
 Le premier menu de la barre d’outils propose 15 langues. RustSizeSniffer utilise la langue de Windows si elle est prise en charge et mémorise votre choix.
 
-1. Ouvrez `RustSizeSniffer-1.0.1.exe`.
+1. Ouvrez `RustSizeSniffer-1.1.0.exe`.
 2. Dans la barre d’outils, cliquez sur **Choisir un emplacement…**.
 3. Sélectionnez un lecteur ou un dossier, puis cliquez sur **Analyser**.
 
@@ -42,7 +42,7 @@ Choisissez **Anneaux** pour afficher un niveau par anneau. L’angle indique la 
 
 Le menu du chemin affiche un nom par niveau, du point de départ au dossier actuel. Sélectionnez un niveau pour y revenir.
 
-**Racine** revient au point de départ de l’analyse. Le filtre masque l’espace libre et non lu tant qu’il est actif. **Équilibré** rend les petits éléments plus visibles dans les deux graphiques sans modifier les tailles ni les pourcentages.
+**Racine** revient au point de départ de l’analyse. Le filtre masque l’espace libre et non lu tant qu’il est actif. **Racine carrée** rend les petits éléments plus visibles dans les deux graphiques sans modifier les tailles ni les pourcentages.
 
 | Action | Résultat |
 | --- | --- |

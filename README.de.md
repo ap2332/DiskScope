@@ -4,7 +4,7 @@
 
 RustSizeSniffer ist ein in Rust geschriebener Speicherplatzanalysator für Windows. Eine interaktive Treemap zeigt die Größe von Dateien und Ordnern, damit große Speicherverbraucher leicht auffallen.
 
-[**RustSizeSniffer 1.0.1 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
+[**RustSizeSniffer 1.1.0 herunterladen (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
 
 ## ⚠️ Wenn Windows SmartScreen den Start verhindert
 
@@ -30,7 +30,7 @@ Bei [getrennten Tests auf demselben Laufwerk](BENCHMARK.md) schloss RustSizeSnif
 
 Im ersten Menü der Symbolleiste stehen 15 Sprachen zur Auswahl. RustSizeSniffer übernimmt anfangs die Windows-Anzeigesprache, sofern unterstützt, und merkt sich deine Wahl.
 
-1. Öffne `RustSizeSniffer-1.0.1.exe`.
+1. Öffne `RustSizeSniffer-1.1.0.exe`.
 2. Klicke in der Symbolleiste auf **Scanort wählen…**.
 3. Wähle ein Laufwerk oder einen Ordner und klicke auf **Scannen**.
 
@@ -42,7 +42,7 @@ Wähle **Ringdiagramm** für einen Ring pro Ebene. Der Winkel zeigt den Anteil a
 
 Das Pfadmenü zeigt vom Scan-Ausgangspunkt bis zum aktuellen Ordner einen Namen pro Ebene. Wähle eine Ebene, um dorthin zurückzukehren.
 
-**Stamm** führt zum Scan-Ausgangspunkt zurück. Ein aktiver Filter blendet freien und ungelesenen Speicher aus. **Ausgewogen** macht kleine Einträge in beiden Diagrammen besser sichtbar. Größen und Prozentwerte bleiben unverändert.
+**Stamm** führt zum Scan-Ausgangspunkt zurück. Ein aktiver Filter blendet freien und ungelesenen Speicher aus. **Quadratwurzel** macht kleine Einträge in beiden Diagrammen besser sichtbar. Größen und Prozentwerte bleiben unverändert.
 
 | Aktion | Ergebnis |
 | --- | --- |

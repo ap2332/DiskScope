@@ -1,5 +1,8 @@
 use rustsizesniffer::i18n::tr;
 mod chart;
+mod zoom;
+use zoom::Zoom;
+type Layout = (Rect, Vec<SpaceTile>, Vec<Tile>);
 mod sunburst;
 
 use std::{
@@ -74,7 +77,7 @@ pub struct RustSizeSniffer {
     current: usize,
     used_mft: bool,
     show_admin_tip: bool,
-    transition: Option<(std::time::Instant, bool)>,
+    transition: Option<Zoom>,
     logo: Option<egui::TextureHandle>,
     selected: Option<usize>,
     query: String,
@@ -93,7 +96,7 @@ pub struct RustSizeSniffer {
     volume: Option<Volume>,
     show_space: bool,
     space_choice: Option<bool>,
-    layout: Option<(Rect, Vec<SpaceTile>, Vec<Tile>)>,
+    layout: Option<Layout>,
 }
 
 impl RustSizeSniffer {
@@ -290,7 +293,10 @@ impl RustSizeSniffer {
         if node.dir {
             if self.current != id {
                 let up = Self::ancestors(self.tree.as_ref().unwrap(), self.current).contains(&id);
-                self.transition = Some((std::time::Instant::now(), up));
+                self.transition = self
+                    .layout
+                    .take()
+                    .map(|layout| Zoom::new(self.current, up, self.view, self.layers, layout));
             }
             self.current = id;
             self.context_tile = None;
@@ -305,13 +311,15 @@ impl RustSizeSniffer {
 
     fn scan_controls(&mut self, ui: &mut egui::Ui, owner: Option<isize>) {
         let enabled = self.job.is_none() && self.recycling.is_none();
-        if ui
-            .add_enabled(
+        let choose = if enabled && self.tree.is_none() {
+            iridescent_button(ui, tr().choose)
+        } else {
+            ui.add_enabled(
                 enabled,
                 egui::Button::new(tr().choose).fill(Color32::from_gray(70)),
             )
-            .clicked()
-        {
+        };
+        if choose.clicked() {
             match shell::choose_folder(owner) {
                 Ok(Some(path)) => {
                     self.root = path;
@@ -470,12 +478,12 @@ impl RustSizeSniffer {
             }
             ui.separator();
             if ui
-                .selectable_label(self.scale == map::Scale::Power, tr().balanced)
+                .selectable_label(self.scale == map::Scale::SquareRoot, tr().square_root)
                 .clicked()
             {
                 self.scale = match self.scale {
-                    map::Scale::Linear => map::Scale::Power,
-                    map::Scale::Power => map::Scale::Linear,
+                    map::Scale::Linear => map::Scale::SquareRoot,
+                    map::Scale::SquareRoot => map::Scale::Linear,
                 };
                 self.layout = None;
                 self.context_tile = None;
@@ -752,6 +760,7 @@ impl eframe::App for RustSizeSniffer {
                     }
                     ui.heading(concat!("RustSizeSniffer ", env!("CARGO_PKG_VERSION")));
                     ui.label("ap2332 · Codex");
+                    ui.label(env!("CARGO_PKG_LICENSE"));
                     ui.hyperlink("https://github.com/ap2332/RustSizeSniffer");
                     ui.separator();
                     for (family, license) in [
@@ -759,10 +768,7 @@ impl eframe::App for RustSizeSniffer {
                             "RustSizeSniffer · MIT-0",
                             include_str!("../LICENSE-mit-0.md"),
                         ),
-                        (
-                            "RustSizeSniffer · 0BSD",
-                            include_str!("../LICENSE-0bsd.md"),
-                        ),
+                        ("RustSizeSniffer · 0BSD", include_str!("../LICENSE-0bsd.md")),
                         (tr().third_party, include_str!("../THIRD-PARTY-NOTICES.txt")),
                     ] {
                         ui.collapsing(family, |ui| {
@@ -918,29 +924,57 @@ impl eframe::App for RustSizeSniffer {
                 self.breadcrumbs(ui, field_width);
             });
             self.filter_row(ui);
-            if let Some((when, up)) = self.transition {
-                let t = (when.elapsed().as_secs_f32() / 0.19).min(1.);
-                let left = (1. - t).powi(3);
-                let center = ui.available_rect_before_wrap().center();
-                let scale = 1. - 0.075 * left;
-                let offset = egui::vec2(0., if up { -10. } else { 10. }) * left;
-                let transform =
-                    egui::emath::TSTransform::new(center.to_vec2() * (1. - scale) + offset, scale);
-                ui.with_visual_transform(transform, |ui| {
-                    ui.set_opacity(1. - 0.45 * left);
-                    self.draw_chart(ui, transform);
-                });
-                if t >= 1. {
-                    self.transition = None;
-                }
-                ctx.request_repaint();
-            } else {
-                self.chart(ui);
-            }
+            self.chart(ui);
         });
     }
 }
 
+fn iridescent_button(ui: &mut egui::Ui, label: &str) -> egui::Response {
+    // Insert the gradient behind a native button to preserve focus and accessibility.
+    let background = ui.painter().add(egui::Shape::Noop);
+    let response = ui.add(
+        egui::Button::new(RichText::new(label).strong().color(BASE))
+            .fill(Color32::TRANSPARENT)
+            .stroke(Stroke::NONE),
+    );
+    let r = response.rect;
+    let mut mesh = egui::Mesh::default();
+    let stops = [
+        [255, 151, 153],
+        [255, 202, 139],
+        [249, 239, 151],
+        [146, 239, 197],
+        [136, 216, 255],
+        [192, 176, 255],
+        [255, 166, 225],
+    ];
+    let mut stripe = |x: f32, edge: f32, [red, green, blue]: [u8; 3]| {
+        let color = Color32::from_rgb(red, green, blue)
+            .lerp_to_gamma(Color32::WHITE, if response.hovered() { 0.23 } else { 0. });
+        let k = mesh.vertices.len() as u32;
+        mesh.colored_vertex(egui::pos2(x, r.top() + edge), color);
+        mesh.colored_vertex(egui::pos2(x, r.bottom() - edge), color);
+        if k > 0 {
+            mesh.add_triangle(k - 2, k - 1, k);
+            mesh.add_triangle(k, k - 1, k + 1);
+        }
+    };
+    stripe(r.left(), 2., stops[0]);
+    for (i, color) in stops.into_iter().enumerate() {
+        let x = egui::lerp(
+            (r.left() + 2.0)..=(r.right() - 2.0),
+            i as f32 / (stops.len() - 1) as f32,
+        );
+        stripe(x, 0., color);
+    }
+    stripe(r.right(), 2., stops[stops.len() - 1]);
+    ui.painter().set(background, egui::Shape::mesh(mesh));
+    if response.has_focus() {
+        ui.painter()
+            .rect_stroke(r.expand(1.), 2., Stroke::new(1., TEXT), StrokeKind::Outside);
+    }
+    response
+}
 fn hatch(painter: &egui::Painter, rect: Rect) {
     if rect.width() < 3.0 {
         return;
@@ -1116,10 +1150,19 @@ mod click_tests {
         assert_eq!(bytes(1 << 20), "1.0 MB");
         assert_eq!(bytes(1 << 30), "1.0 GB");
         let mut app = fixture();
+        let ctx = egui::Context::default();
+        let draw = |app: &mut RustSizeSniffer| {
+            let _ = ctx.run(Default::default(), |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| app.chart(ui));
+            });
+        };
+        draw(&mut app);
         app.enter(1);
-        assert!(!app.transition.unwrap().1);
+        assert!(!app.transition.as_ref().unwrap().up);
+        draw(&mut app);
         app.enter(0);
-        assert!(app.transition.unwrap().1);
+        assert!(app.transition.as_ref().unwrap().up);
+        draw(&mut app);
     }
     fn fixture() -> RustSizeSniffer {
         let mut app = RustSizeSniffer::with_root("fixture".into());

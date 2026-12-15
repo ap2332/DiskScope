@@ -15,6 +15,7 @@ pub struct SpaceTile {
     pub bytes: u64,
 }
 
+#[derive(Clone, Copy)]
 pub struct Tile {
     pub angles: Option<(f32, f32)>,
     pub rect: Rect,
@@ -35,7 +36,7 @@ struct Weight {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scale {
     Linear,
-    Power,
+    SquareRoot,
 }
 
 impl Scale {
@@ -44,7 +45,7 @@ impl Scale {
         let bytes = item.bytes as f64;
         match self {
             Self::Linear => bytes,
-            Self::Power => bytes.powf(0.75),
+            Self::SquareRoot => bytes.sqrt(),
         }
     }
 }
@@ -543,7 +544,7 @@ mod tests {
     }
 
     #[test]
-    fn power_scale_increases_visibility_without_changing_bytes() {
+    fn square_root_scale_increases_visibility_without_changing_bytes() {
         let tree = Tree {
             root: PathBuf::new(),
             elapsed: Duration::ZERO,
@@ -555,7 +556,15 @@ mod tests {
         };
         let area = Rect::from_min_max(pos2(0., 0.), pos2(900., 600.));
         for layout in [visible, radial] {
-            let tiles = layout(&tree, area, &[1, 2], 1, &HashMap::new(), &[], Scale::Power);
+            let tiles = layout(
+                &tree,
+                area,
+                &[1, 2],
+                1,
+                &HashMap::new(),
+                &[],
+                Scale::SquareRoot,
+            );
             let small = tiles.iter().find(|t| t.id == Some(2)).unwrap();
             assert_eq!(small.bytes, 1024);
             assert_eq!(tiles.iter().map(|t| t.bytes).sum::<u64>(), 1025 * 1024);
@@ -563,7 +572,8 @@ mod tests {
                 || small.rect.area() / area.area(),
                 |(a, b)| (b - a) / std::f32::consts::TAU,
             );
-            assert!((0.003..0.006).contains(&fraction));
+            // sqrt(1024:1) = 32:1, allowing for the treemap border.
+            assert!((fraction - 1.0 / 33.0).abs() < 0.002);
         }
     }
 }

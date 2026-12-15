@@ -4,7 +4,7 @@
 
 RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用交互式矩形树图显示文件和文件夹的大小，方便找出占用空间最多的项目。
 
-[**下载 RustSizeSniffer 1.0.1（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
+[**下载 RustSizeSniffer 1.1.0（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
 
 ## ⚠️ 如果 Windows SmartScreen 警告你无法打开此应用
 
@@ -30,7 +30,7 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 
 使用工具栏最左侧的菜单切换 15 种语言。初次启动时默认使用 Windows 显示语言，之后会记住你的选择。
 
-1. 打开 `RustSizeSniffer-1.0.1.exe`。
+1. 打开 `RustSizeSniffer-1.1.0.exe`。
 2. 在工具栏点击 **选择扫描位置…**。
 3. 选择驱动器或文件夹，再点击 **扫描**。
 
@@ -42,7 +42,7 @@ RustSizeSniffer 是用 Rust 开发的 Windows 磁盘空间分析工具。它用�
 
 右上角路径菜单仅列出扫描起点到当前位置的各级文件夹，每行显示一个名称。点击即可返回该级。
 
-**最顶层** 返回扫描起点。筛选时隐藏可用空间和未读取空间，清空筛选后恢复原设置。**平衡模式** 让两种图表中的小项目更醒目，容量与百分比仍按实际大小显示。
+**最顶层** 返回扫描起点。筛选时隐藏可用空间和未读取空间，清空筛选后恢复原设置。**平方根模式** 让两种图表中的小项目更醒目，容量与百分比仍按实际大小显示。
 
 | 操作 | 效果 |
 | --- | --- |

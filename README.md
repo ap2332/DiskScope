@@ -4,7 +4,7 @@
 
 RustSizeSniffer is a Windows disk space analyzer written in Rust. Its interactive treemap shows the sizes of files and folders, making it easy to find what takes up the most space.
 
-[**Download RustSizeSniffer 1.0.1 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
+[**Download RustSizeSniffer 1.1.0 (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
 
 ## ⚠️ If Windows SmartScreen prevents the app from opening
 
@@ -30,7 +30,7 @@ In [separate tests on the same drive](BENCHMARK.md), RustSizeSniffer finished an
 
 Use the first menu on the toolbar to switch between 15 languages. RustSizeSniffer starts in your Windows display language when supported and remembers your choice.
 
-1. Open `RustSizeSniffer-1.0.1.exe`.
+1. Open `RustSizeSniffer-1.1.0.exe`.
 2. Click **Select scan location…** on the toolbar.
 3. Select a drive or folder, then click **Scan**.
 
@@ -42,7 +42,7 @@ Choose **Sunburst** to see each folder level as a ring. The angle shows its shar
 
 The path menu shows one folder name per level, from the scan root to the current folder. Select a level to go back.
 
-**Root** returns to the scan location. Filtering hides free and unread space until you clear the filter. **Balanced** makes small items easier to see in both charts. Sizes and percentages stay accurate.
+**Root** returns to the scan location. Filtering hides free and unread space until you clear the filter. **Square root** scales rectangle areas and sector angles by the square root of each item’s size. This makes smaller items easier to see. Sizes and percentages stay accurate.
 
 | Action | Result |
 | --- | --- |

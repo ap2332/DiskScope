@@ -4,7 +4,7 @@
 
 RustSizeSniffer, Windows için Rust ile yazılmış bir disk alanı çözümleyicisidir. Etkileşimli ağaç haritası dosya ve klasörlerin boyutunu gösterir, böylece en çok yer kaplayan öğeleri bulmak kolaylaşır.
 
-[**RustSizeSniffer 1.0.1’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
+[**RustSizeSniffer 1.1.0’ı indir (Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
 
 ## ⚠️ Windows SmartScreen uygulamayı engellerse
 
@@ -30,7 +30,7 @@ Yeterli izin varsa tam NTFS sürücü taraması ana dosya tablosunu (MFT) okur. 
 
 Araç çubuğunun solundaki menüden 15 dil arasından seçim yapın. RustSizeSniffer destekleniyorsa Windows görüntüleme dilini kullanır ve seçiminizi hatırlar.
 
-1. `RustSizeSniffer-1.0.1.exe` dosyasını açın.
+1. `RustSizeSniffer-1.1.0.exe` dosyasını açın.
 2. Araç çubuğunda **Konum seç…** düğmesine tıklayın.
 3. Bir sürücü veya klasör seçip **Tara** düğmesine tıklayın.
 
@@ -42,7 +42,7 @@ Her düzeyi bir halkada görmek için **Halka grafik** seçeneğini seçin. Aç�
 
 Yol menüsü, tarama kökünden geçerli klasöre kadar her düzey için bir ad gösterir. Geri dönmek istediğiniz düzeyi seçin.
 
-**Kök** tarama başlangıcına döner. Etkin filtre boş ve okunamayan alanları gizler. **Dengeli** iki grafikte de küçük öğeleri daha görünür kılar. Boyutlar ve yüzdeler gerçek değerlerini korur.
+**Kök** tarama başlangıcına döner. Etkin filtre boş ve okunamayan alanları gizler. **Karekök** iki grafikte de küçük öğeleri daha görünür kılar. Boyutlar ve yüzdeler gerçek değerlerini korur.
 
 | İşlem | Sonuç |
 | --- | --- |

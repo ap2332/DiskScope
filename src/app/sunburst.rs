@@ -5,9 +5,12 @@ use std::f32::consts::TAU;
 pub(super) struct Chart {
     center: Pos2,
     hub: f32,
+    label_radius: f32,
     radius: f32,
     pitch: f32,
     space_radius: f32,
+    span: (f32, f32),
+    detail: f32,
     legend: Vec<(usize, Rect)>,
     total: u64,
 }
@@ -92,12 +95,32 @@ impl Chart {
         Self {
             center,
             hub,
+            label_radius: hub,
             radius,
             pitch,
+            span: (0., TAU),
+            detail: 1.,
             space_radius: hub + pitch * layers.min(levels) as f32,
             legend,
             total,
         }
+    }
+
+    // Spread the selected wedge over a full turn while its radial band
+    // opens into the destination rings. Keep the central label stationary.
+    pub(super) fn zoom_from(&mut self, parent: &Self, folder: &Tile, t: f32) {
+        let (a, b) = folder.angles.expect("radial folder");
+        self.span = (egui::lerp(a..=0., t), egui::lerp(b..=TAU, t));
+        let (inner, outer) = parent.radii(folder);
+        let height = self.radius - self.hub;
+        let new_inner = egui::lerp(inner..=self.hub, t);
+        let new_outer = egui::lerp(outer..=self.radius, t);
+        let factor = (new_outer - new_inner) / height;
+        self.pitch *= factor;
+        self.space_radius = new_inner + (self.space_radius - self.hub) * factor;
+        self.hub = new_inner;
+        self.radius = new_outer;
+        self.detail = t;
     }
 
     pub(super) fn in_hub(&self, p: Pos2) -> bool {
@@ -143,6 +166,26 @@ impl Chart {
         }
     }
 
+    fn sector(
+        &self,
+        mesh: &mut Mesh,
+        (a, b): (f32, f32),
+        (inner, outer): (f32, f32),
+        color: Color32,
+    ) {
+        let steps = ((b - a) * outer / 7.0).ceil().max(1.0) as usize;
+        for j in 0..=steps {
+            let d = direction(a + (b - a) * j as f32 / steps as f32);
+            let k = mesh.vertices.len() as u32;
+            mesh.colored_vertex(self.center + d * inner, color);
+            mesh.colored_vertex(self.center + d * outer, color);
+            if j > 0 {
+                mesh.add_triangle(k - 2, k - 1, k);
+                mesh.add_triangle(k, k - 1, k + 1);
+            }
+        }
+    }
+
     pub(super) fn draw(
         &self,
         p: &Painter,
@@ -153,11 +196,17 @@ impl Chart {
         selected: Option<usize>,
     ) {
         let mut mesh = Mesh::default();
+        if self.detail < 1.0 {
+            // Keep parent sectors from showing through gaps in the opening branch.
+            self.sector(&mut mesh, self.span, (self.hub, self.radius), BASE);
+        }
         let active =
             hover.or_else(|| selected.and_then(|id| tiles.iter().position(|t| t.id == Some(id))));
         let mut captions = Vec::new();
         for (i, t) in tiles.iter().enumerate() {
             let (a, b) = t.angles.unwrap();
+            let angle = |x: f32| egui::lerp(self.span.0..=self.span.1, x / TAU);
+            let (a, b) = (angle(a), angle(b));
             let (inner, outer) = self.radii(t);
             let mid = (inner + outer) * 0.5;
             let gap = if b - a >= TAU {
@@ -165,7 +214,6 @@ impl Chart {
             } else {
                 (0.65 / mid).min((b - a) * 0.13)
             };
-            let steps = ((b - a) * outer / 7.0).ceil().max(1.0) as usize;
             let color = fill(tree, t);
             let color = if active == Some(i) {
                 color.lerp_to_gamma(Color32::WHITE, 0.32)
@@ -173,16 +221,12 @@ impl Chart {
                 color
             };
             let pad = (self.pitch * 0.1).min(0.8);
-            for j in 0..=steps {
-                let d = direction(a + gap + (b - a - 2.0 * gap) * j as f32 / steps as f32);
-                let k = mesh.vertices.len() as u32;
-                mesh.colored_vertex(self.center + d * (inner + pad), color);
-                mesh.colored_vertex(self.center + d * (outer - pad), color);
-                if j > 0 {
-                    mesh.add_triangle(k - 2, k - 1, k);
-                    mesh.add_triangle(k, k - 1, k + 1);
-                }
-            }
+            self.sector(
+                &mut mesh,
+                (a + gap, b - gap),
+                (inner + pad, outer - pad),
+                color,
+            );
             // Inscribe the label in a disk that fits between both radii and both edges.
             let width = ((outer - inner).min(2.0 * mid * ((b - a).min(TAU * 0.5) * 0.5).sin())
                 - 9.0)
@@ -201,7 +245,13 @@ impl Chart {
         for (at, width, name, ink) in captions {
             text(p, at, width, 12.0, name, ink);
         }
-        p.circle_filled(self.center, (self.hub - 2.0).max(0.0), PANEL);
+        if self.detail < 0.65 {
+            return;
+        }
+        let mut details = p.clone();
+        details.multiply_opacity(((self.detail - 0.65) / 0.35).min(1.));
+        let p = &details;
+        p.circle_filled(self.center, (self.label_radius - 2.0).max(0.0), PANEL);
         let (name, size, detail) = if let Some(i) = active {
             let t = &tiles[i];
             (label(tree, t), t.bytes, self.percentage(t.bytes))
@@ -216,13 +266,13 @@ impl Chart {
                 },
             )
         };
-        let w = self.hub * 1.65;
+        let w = self.label_radius * 1.65;
         text(p, self.center - vec2(0.0, 22.0), w, 12.0, name, MUTED);
         text(
             p,
             self.center,
             w,
-            (self.hub * 0.24).clamp(13.0, 23.0),
+            (self.label_radius * 0.24).clamp(13.0, 23.0),
             bytes(size),
             TEXT,
         );
@@ -273,6 +323,30 @@ impl Chart {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn zoom_spreads_a_nested_sector_to_the_full_ring() {
+        let area = Rect::from_min_size(Pos2::ZERO, vec2(600., 600.));
+        let tile = Tile {
+            angles: Some((1., 2.)),
+            rect: area,
+            id: Some(2),
+            depth: 1,
+            space: None,
+            bytes: 123,
+            expanded: true,
+        };
+        let parent = Chart::new(area, &[tile], 2);
+        let (a, b) = parent.radii(&tile);
+        for t in [0., 0.5, 1.] {
+            let mut chart = Chart::new(area, &[], 1);
+            let (hub, radius) = (chart.hub, chart.radius);
+            chart.zoom_from(&parent, &tile, t);
+            assert_eq!(chart.span, (1. - t, 2. * (1. - t) + TAU * t));
+            assert!((chart.hub - (a * (1. - t) + hub * t)).abs() < 0.001);
+            assert!((chart.radius - (b * (1. - t) + radius * t)).abs() < 0.001);
+        }
+    }
+
     #[test]
     fn rounding_does_not_hide_nonzero_shares() {
         let mut chart = Chart::new(Rect::from_min_size(Pos2::ZERO, vec2(500., 500.)), &[], 3);

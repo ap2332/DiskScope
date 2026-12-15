@@ -4,7 +4,7 @@
 
 RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析ツールです。インタラクティブなツリーマップにファイルやフォルダーのサイズを表示し、容量を多く使っている項目を簡単に見つけられます。
 
-[**RustSizeSniffer 1.0.1 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.0.1/RustSizeSniffer-1.0.1.exe)
+[**RustSizeSniffer 1.1.0 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.0/RustSizeSniffer-1.1.0.exe)
 
 ## ⚠️ Windows SmartScreen でアプリを開けない場合
 
@@ -30,7 +30,7 @@ RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析�
 
 ツールバー左端のメニューで15言語を切り替えられます。初回は対応する Windows の表示言語が使われ、変更すると選択が保存されます。
 
-1. `RustSizeSniffer-1.0.1.exe` を開きます。
+1. `RustSizeSniffer-1.1.0.exe` を開きます。
 2. ツールバーの **スキャン先を選択…**をクリックします。
 3. ドライブまたはフォルダーを選び、**スキャン**をクリックします。
 
@@ -42,7 +42,7 @@ RustSizeSniffer は Rust で開発した Windows 向けディスク容量分析�
 
 右上のパスメニューにはスキャンの起点から現在のフォルダーまで、各階層の名前だけが並びます。選択するとその階層に戻れます。
 
-**最上位** でスキャンの起点に戻ります。絞り込み中は空き容量と未読込領域を非表示にします。**バランス表示** では両方のグラフで小さな項目が見やすくなり、容量と割合は実際の値のままです。
+**最上位** でスキャンの起点に戻ります。絞り込み中は空き容量と未読込領域を非表示にします。**平方根表示** では両方のグラフで小さな項目が見やすくなり、容量と割合は実際の値のままです。
 
 | 操作 | 結果 |
 | --- | --- |
