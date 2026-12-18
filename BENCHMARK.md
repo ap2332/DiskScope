@@ -159,3 +159,16 @@ The earlier SpaceSniffer full-drive test ended with **List index out of bounds (
 | RustSizeSniffer 1.0.1 | Standard | 6.096, 5.264, 5.260 | 5.264 |
 
 The **100×** reference in earlier documentation came from dividing the lower bound on time to error by a single 1.0.0 MFT scan (230.481 / 2.151 ≈ 107.15). It cannot establish a completed-scan speedup. Earlier isolated-session measurements of 23.33 s and 21.809 s were excluded. See the [archived test notes](https://github.com/ap2332/RustSizeSniffer/blob/971287d/BENCHMARK.md) for the original timing intervals and six-run folder test.
+
+## MFT optimization follow-up · 2026-12-19
+
+The 1.1.7 candidate finished faster in all seven pairs. Median scan time fell by **434 ms (21.4%)** on this PC.
+
+| Build | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Median |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.1.6 (ms) | 3740 | 2005 | 2105 | 2030 | 2022 | 2031 | 1978 | **2030** |
+| Candidate (ms) | 1626 | 1603 | 1596 | 1608 | 1570 | 1562 | 1576 | **1596** |
+
+Each pair used the same live NTFS system volume and elevated CLI command (`--scan C:\ 8`). The older build ran first in odd pairs and second in even pairs. Times are reported by the scanner and include the slower first run. All 14 scans confirmed MFT mode, reported zero read errors and skipped 524 entries. File counts varied from 1,038,451 to 1,038,529 as the volume changed. These results apply to this workload.
+
+In a separate seven-pair test, the experimental standard scanner took 5,684 ms at the median versus 5,640 ms for 1.1.6. We kept the original standard scanner for 1.1.7.

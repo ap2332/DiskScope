@@ -1,6 +1,7 @@
 //! Read-only NTFS 3.x fast path. Any unsupported layout or inconsistent
 //! record discards the tentative index before the directory walker starts.
 use super::*;
+use std::collections::HashMap;
 use std::io::{Read, Seek, SeekFrom};
 use std::os::windows::ffi::OsStringExt;
 use std::path::{Component, Prefix};
@@ -108,7 +109,11 @@ fn runs(attr: &[u8], cluster: u64, limit: u64) -> Option<VecDeque<(u64, u64)>> {
     (vcn == quad(attr, 24)?.checked_add(1)?).then_some(result)
 }
 
-fn read_index(disk: &mut (impl Read + Seek), root: &Path, p: &Progress) -> Option<Vec<Node>> {
+fn read_index(
+    disk: &mut (impl Read + Seek + Send),
+    root: &Path,
+    p: &Progress,
+) -> Option<Vec<Node>> {
     let mut boot = [0; 4096];
     disk.read_exact(&mut boot).ok()?;
     if &boot[3..11] != b"NTFS    " {
@@ -156,67 +161,107 @@ fn read_index(disk: &mut (impl Read + Seek), root: &Path, p: &Progress) -> Optio
         return None;
     }
     let mut index = Index::default();
+    // Cap reservations even if the volume reports an implausible record count.
+    let capacity = (total / size).min(1 << 20) as usize;
+    index.nodes.try_reserve(capacity).ok()?;
+    index.parents.try_reserve(capacity).ok()?;
     index.nodes.push(node(root.as_os_str().to_owned(), true, 0));
-    let mut buffer = vec![0; 2 * 1024 * 1024];
-    let mut offset = 0;
-    let mut carry = 0usize;
-    while offset < total {
-        let list = extents.remove(&offset)?;
-        for (pos, len) in list {
-            if offset == total {
-                break;
-            }
-            let mut left = len.min(total - offset);
-            disk.seek(SeekFrom::Start(pos)).ok()?;
-            while left != 0 {
-                if p.cancel.load(Relaxed) {
-                    return None;
-                }
-                // A record can straddle non-contiguous runs on small clusters.
-                let chunk = left.min((buffer.len() - carry) as u64);
-                let end = carry + chunk as usize;
-                disk.read_exact(&mut buffer[carry..end]).ok()?;
-                let first_id = offset / size;
-                offset += chunk;
-                for (i, record) in buffer[..end].chunks_exact_mut(size as usize).enumerate() {
-                    let id = first_id + i as u64;
-                    if record[..4] == [0; 4] && record.iter().all(|b| *b == 0) {
-                        continue;
+    // The reader owns the volume cursor. At most one read can be in flight.
+    std::thread::scope(|scope| {
+        let (request, jobs) = std::sync::mpsc::channel::<(Option<u64>, Vec<u8>, usize, usize)>();
+        let (reply, ready) = std::sync::mpsc::channel();
+        std::thread::Builder::new()
+            .spawn_scoped(scope, move || {
+                for (pos, mut buf, begin, end) in jobs {
+                    if let Some(at) = pos {
+                        if disk.seek(SeekFrom::Start(at)).is_err() {
+                            break;
+                        }
                     }
-                    if &record[..4] != b"FILE" {
+                    if disk.read_exact(&mut buf[begin..end]).is_err() || reply.send(buf).is_err() {
+                        break;
+                    }
+                }
+            })
+            .ok()?;
+        const BLOCK: usize = 2 * 1024 * 1024;
+        let mut spare = vec![0; BLOCK];
+        let mut buffer = vec![0; BLOCK];
+        let mut offset = 0;
+        let mut carry = 0usize;
+        while offset < total {
+            let list = extents.remove(&offset)?;
+            for (pos, len) in list {
+                if offset == total {
+                    break;
+                }
+                let mut left = len.min(total - offset);
+                let end = carry + left.min((BLOCK - carry) as u64) as usize;
+                request.send((Some(pos), buffer, carry, end)).ok()?;
+                buffer = std::mem::take(&mut spare);
+                while left != 0 {
+                    if p.cancel.load(Relaxed) {
                         return None;
                     }
-                    if word(record, 22)? & 1 == 0 {
-                        continue;
+                    // A record can straddle non-contiguous runs on small clusters.
+                    let chunk = left.min((buffer.len() - carry) as u64);
+                    let end = carry + chunk as usize;
+                    let filled = ready.recv().ok()?;
+                    spare = std::mem::replace(&mut buffer, filled);
+                    if left > chunk {
+                        // A full block ends on a record boundary, even with a carried prefix.
+                        request
+                            .send((
+                                None,
+                                std::mem::take(&mut spare),
+                                0,
+                                (left - chunk).min(BLOCK as u64) as usize,
+                            ))
+                            .ok()?;
                     }
-                    fixup(record)?;
-                    if id == 5 {
-                        index.dirs.insert(((word(record, 16)? as u64) << 48) | 5, 0);
-                    }
-                    let base = quad(record, 32)?;
-                    if base != 0 && base == reference {
-                        attributes(record, |kind, a| {
-                            if kind == 0x80 && a[9] == 0 {
-                                let at = quad(a, 16)?.checked_mul(cluster)?;
-                                if at >= offset
-                                    && extents.insert(at, runs(a, cluster, limit)?).is_some()
-                                {
-                                    return None;
+                    let first_id = offset / size;
+                    offset += chunk;
+                    for (i, record) in buffer[..end].chunks_exact_mut(size as usize).enumerate() {
+                        let id = first_id + i as u64;
+                        if record[..4] == [0; 4] && record.iter().all(|b| *b == 0) {
+                            continue;
+                        }
+                        if &record[..4] != b"FILE" {
+                            return None;
+                        }
+                        if word(record, 22)? & 1 == 0 {
+                            continue;
+                        }
+                        fixup(record)?;
+                        if id == 5 {
+                            index.dirs.insert(((word(record, 16)? as u64) << 48) | 5, 0);
+                        }
+                        let base = quad(record, 32)?;
+                        if base != 0 && base == reference {
+                            attributes(record, |kind, a| {
+                                if kind == 0x80 && a[9] == 0 {
+                                    let at = quad(a, 16)?.checked_mul(cluster)?;
+                                    if at >= offset
+                                        && extents.insert(at, runs(a, cluster, limit)?).is_some()
+                                    {
+                                        return None;
+                                    }
                                 }
-                            }
-                            Some(())
-                        })?;
-                    } else if id >= 16 && (base == 0 || base & MASK >= 16) {
-                        index.record(id, base, record)?;
+                                Some(())
+                            })?;
+                        } else if id >= 16 && (base == 0 || base & MASK >= 16) {
+                            index.record(id, base, record)?;
+                        }
                     }
+                    carry = end % size as usize;
+                    buffer.copy_within(end - carry..end, 0);
+                    left -= chunk;
                 }
-                carry = end % size as usize;
-                buffer.copy_within(end - carry..end, 0);
-                left -= chunk;
             }
         }
-    }
-    index.finish(p)
+        drop(request);
+        index.finish(p)
+    })
 }
 
 #[derive(Default)]
@@ -224,7 +269,7 @@ struct Entry {
     dir: bool,
     reparse: bool,
     bytes: Option<u64>,
-    names: Vec<(u64, OsString)>,
+    names: smallvec::SmallVec<[(u64, OsString); 1]>,
     has_base: bool,
     split: bool,
 }
@@ -360,18 +405,27 @@ impl Index {
         // Sequence numbers prevent stale links to reused records. Only walk
         // from the root, excluding disconnected cycles and reparse subtrees.
         let mut order = vec![0];
-        let mut dirs = 0;
+        let mut files = 0usize;
         let mut i = 0;
         while i < order.len() {
             let n: &Node = &nodes[order[i]];
             if i % 8192 == 0 && p.cancel.load(Relaxed) {
                 return None;
             }
-            dirs += usize::from(n.dir);
-            order.extend_from_slice(&n.children);
+            let mut bytes = 0u64;
+            for &child in &n.children {
+                if nodes[child].dir {
+                    order.push(child);
+                } else {
+                    files += 1;
+                    bytes = bytes.checked_add(nodes[child].bytes)?;
+                }
+            }
+            nodes[order[i]].bytes = bytes;
             i += 1;
         }
-        if order.len() == 1 && nodes.len() > 1 {
+        let dirs = order.len();
+        if dirs + files == 1 && nodes.len() > 1 {
             return None;
         }
         for &id in order[1..].iter().rev() {
@@ -379,9 +433,9 @@ impl Index {
             nodes[parent].bytes = nodes[parent].bytes.checked_add(nodes[id].bytes)?;
         }
         p.dirs.store(dirs as u64, Relaxed);
-        p.files.store((order.len() - dirs) as u64, Relaxed);
+        p.files.store(files as u64, Relaxed);
         p.skipped
-            .store(self.skipped + (nodes.len() - order.len()) as u64, Relaxed);
+            .store(self.skipped + (nodes.len() - dirs - files) as u64, Relaxed);
         p.logical_bytes.store(nodes[0].bytes, Relaxed);
         p.pending_dirs.store(0, Relaxed);
         Some(nodes)
@@ -432,7 +486,7 @@ mod tests {
                         dir,
                         has_base: true,
                         bytes: Some(10),
-                        names: vec![(parent, "x".into())],
+                        names: smallvec::smallvec![(parent, "x".into())],
                         ..Default::default()
                     },
                 )

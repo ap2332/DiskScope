@@ -4,7 +4,7 @@
 
 RustSizeSniffer — Windows の容量を使っているファイルやフォルダーを見つける、軽量でインストール不要のツールです。ダウンロードして開くだけで使えます。
 
-[**RustSizeSniffer 1.1.6 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.6/RustSizeSniffer-1.1.6.exe)
+[**RustSizeSniffer 1.1.7 をダウンロード（Windows x64）**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.7/RustSizeSniffer-1.1.7.exe)
 
 ## ⚠️ Windows SmartScreen でアプリを開けない場合
 
@@ -30,7 +30,7 @@ RustSizeSniffer — Windows の容量を使っているファイルやフォル�
 
 ツールバー左端のメニューで15言語を切り替えられます。初回は対応する Windows の表示言語が使われ、変更すると選択が保存されます。
 
-1. `RustSizeSniffer-1.1.6.exe` を開きます。
+1. `RustSizeSniffer-1.1.7.exe` を開きます。
 2. ツールバーの **スキャン先を選択…**をクリックします。
 3. ドライブまたはフォルダーを選び、**スキャン**をクリックします。
 

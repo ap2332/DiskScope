@@ -4,7 +4,7 @@
 
 RustSizeSniffer — 저장 공간을 차지하는 파일과 폴더를 찾아주는 가벼운 Windows용 무설치 도구입니다. 내려받아 실행하면 바로 사용할 수 있습니다.
 
-[**RustSizeSniffer 1.1.6 내려받기(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.6/RustSizeSniffer-1.1.6.exe)
+[**RustSizeSniffer 1.1.7 내려받기(Windows x64)**](https://github.com/ap2332/RustSizeSniffer/releases/download/v1.1.7/RustSizeSniffer-1.1.7.exe)
 
 ## ⚠️ Windows SmartScreen이 앱 실행을 차단하는 경우
 
@@ -30,7 +30,7 @@ RustSizeSniffer — 저장 공간을 차지하는 파일과 폴더를 찾아주�
 
 도구 모음 왼쪽 메뉴에서 15개 언어 중 하나를 선택하세요. 처음에는 지원되는 Windows 표시 언어를 사용하며 이후에는 선택한 언어를 기억합니다.
 
-1. `RustSizeSniffer-1.1.6.exe`를 엽니다.
+1. `RustSizeSniffer-1.1.7.exe`를 엽니다.
 2. 도구 모음에서 **검사 위치 선택…**을 클릭합니다.
 3. 드라이브나 폴더를 선택한 뒤 **검사**을 클릭합니다.
 
